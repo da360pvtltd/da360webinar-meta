@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Lock, Minus } from "lucide-react";
 import { toast } from "sonner";
+import { PriceTag } from "./PriceTag";
 
 export function BookingForm() {
   const [loading, setLoading] = useState(false);
