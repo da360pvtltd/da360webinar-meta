@@ -30,6 +30,7 @@ function Index() {
       <Header />
       <main className="pb-24">
         <Hero />
+        <VideoSection />
         <SocialProof />
         <Testimonial />
         <ToolsGrid />
