@@ -39,22 +39,7 @@ export function Hero() {
           </div>
 
           <div className="relative">
-            <div className="relative aspect-[4/5] sm:aspect-[5/5] rounded-2xl overflow-hidden ring-1 ring-white/10 shadow-2xl">
-              <img
-                src={mentorHero}
-                alt="Workshop mentor"
-                className="absolute inset-0 h-full w-full object-cover"
-                width={896}
-                height={896}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-dark-surface/60 via-transparent to-transparent" />
-              <button
-                aria-label="Play intro"
-                className="absolute inset-0 m-auto h-20 w-20 rounded-full bg-background/95 grid place-items-center shadow-glow hover:scale-110 transition-transform"
-              >
-                <Play className="h-8 w-8 text-primary fill-primary ml-1" />
-              </button>
-            </div>
+            <BookingForm />
           </div>
         </div>
       </div>
