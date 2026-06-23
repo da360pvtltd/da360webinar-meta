@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Clock, Calendar, Hourglass } from "lucide-react";
 import { BookingForm } from "./BookingForm";
+import { PriceTag } from "./PriceTag";
 
 export function Hero() {
   return (
@@ -31,7 +32,10 @@ export function Hero() {
             </div>
 
             <div className="mt-8">
-              <Button variant="hero" size="xl">Claim your spot →</Button>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button variant="hero" size="xl">Claim your spot →</Button>
+                <PriceTag />
+              </div>
               <p className="mt-3 text-xs text-dark-surface-foreground/60">
                 ★★★★★ Rated 4.6/5 by 3,730+ learners
               </p>

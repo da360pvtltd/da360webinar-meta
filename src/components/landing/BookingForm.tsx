@@ -57,15 +57,18 @@ export function BookingForm() {
           placeholder="+91 98xxxxxxxx"
         />
 
-        <Button
-          type="submit"
-          variant="hero"
-          size="xl"
-          className="w-full"
-          disabled={loading}
-        >
-          {loading ? "Reserving..." : "Book Your Seat Now →"}
-        </Button>
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <Button
+            type="submit"
+            variant="hero"
+            size="xl"
+            className="flex-1"
+            disabled={loading}
+          >
+            {loading ? "Reserving..." : "Book Your Seat Now →"}
+          </Button>
+          <PriceTag className="justify-center sm:justify-start" />
+        </div>
       </form>
 
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs">
