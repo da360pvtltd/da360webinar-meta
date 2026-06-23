@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Clock, Calendar, Hourglass, Play } from "lucide-react";
-import mentorHero from "@/assets/mentor-hero.jpg";
+import { Clock, Calendar, Hourglass } from "lucide-react";
+import { BookingForm } from "./BookingForm";
 
 export function Hero() {
   return (
