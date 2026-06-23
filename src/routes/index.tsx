@@ -1,29 +1,44 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Header } from "@/components/landing/Header";
+import { Hero } from "@/components/landing/Hero";
+import { SocialProof } from "@/components/landing/SocialProof";
+import { Testimonial } from "@/components/landing/Testimonial";
+import { ToolsGrid } from "@/components/landing/ToolsGrid";
+import { SkillStack } from "@/components/landing/SkillStack";
+import { Mentor } from "@/components/landing/Mentor";
+import { Influencers } from "@/components/landing/Influencers";
+import { FAQ } from "@/components/landing/FAQ";
+import { StickyCTA } from "@/components/landing/StickyCTA";
+import { Footer } from "@/components/landing/Footer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Your App" },
-      { name: "description", content: "Replace this with a one-sentence description of your app." },
-      { property: "og:title", content: "Your App" },
-      { property: "og:description", content: "Replace this with a one-sentence description of your app." },
+      { title: "AIgnite — Master ChatGPT & 15+ AI Tools in 3 Hours" },
+      { name: "description", content: "Join 10M+ professionals in a live 3-hour workshop. Master ChatGPT and 15+ essential AI tools to automate work and future-proof your career." },
+      { property: "og:title", content: "AIgnite — Master ChatGPT & 15+ AI Tools in 3 Hours" },
+      { property: "og:description", content: "Live workshop with 10M+ learners. Automate tedious work and master AI in just 3 hours." },
     ],
   }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <Header />
+      <main className="pb-24">
+        <Hero />
+        <SocialProof />
+        <Testimonial />
+        <ToolsGrid />
+        <SkillStack />
+        <Mentor />
+        <Influencers />
+        <FAQ />
+      </main>
+      <Footer />
+      <StickyCTA />
     </div>
   );
 }
