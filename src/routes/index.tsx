@@ -49,7 +49,5 @@ function Index() {
       <Footer />
       <StickyCTA />
     </div>
-
-    </div>
   );
 }
