@@ -15,10 +15,10 @@ import { Footer } from "@/components/landing/Footer";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "AIgnite — Master ChatGPT & 15+ AI Tools in 3 Hours" },
-      { name: "description", content: "Join 10M+ professionals in a live 3-hour workshop. Master ChatGPT and 15+ essential AI tools to automate work and future-proof your career." },
-      { property: "og:title", content: "AIgnite — Master ChatGPT & 15+ AI Tools in 3 Hours" },
-      { property: "og:description", content: "Live workshop with 10M+ learners. Automate tedious work and master AI in just 3 hours." },
+      { title: "AIgnite — Master ChatGPT & Essential AI Tools in 3 Hours" },
+      { name: "description", content: "Join 10000+ learners in a live 3-hour workshop. Master ChatGPT and essential AI tools to automate work and future-proof your career." },
+      { property: "og:title", content: "AIgnite — Master ChatGPT & Essential AI Tools in 3 Hours" },
+      { property: "og:description", content: "Live workshop with 10000+ learners. Automate tedious work and master AI in just 3 hours." },
     ],
   }),
   component: Index,
