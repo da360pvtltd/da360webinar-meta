@@ -30,7 +30,7 @@ const tools: Tool[] = [
     name: "ChatGPT",
     tagline: "AI Writing & Strategy",
     description: "Draft ad copy, brainstorm angles, and refine your campaign messaging in seconds.",
-    logo: "https://cdn.simpleicons.org/openai/000000",
+    logo: chatgptAsset.url,
     accent: "dark",
   },
   {
