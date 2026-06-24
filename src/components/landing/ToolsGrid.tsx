@@ -1,11 +1,8 @@
-import { Sparkles, Briefcase, Palette, Bot, MessageSquare } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-
 type Tool = {
   name: string;
   tagline: string;
   description: string;
-  icon: LucideIcon;
+  logo: string;
   featured?: boolean;
   accent: "primary" | "accent" | "dark";
 };
@@ -15,7 +12,7 @@ const tools: Tool[] = [
     name: "Meta Business Suite",
     tagline: "Campaign Management",
     description: "Plan, schedule, and manage your Meta pages, ads, and insights from one place.",
-    icon: Briefcase,
+    logo: "https://cdn.simpleicons.org/meta/0866FF",
     featured: true,
     accent: "primary",
   },
@@ -23,31 +20,32 @@ const tools: Tool[] = [
     name: "Canva",
     tagline: "Creative Design",
     description: "Build scroll-stopping creatives, carousels, and story ads without a design team.",
-    icon: Palette,
+    logo: "https://cdn.simpleicons.org/canva/00C4CC",
     accent: "accent",
   },
   {
     name: "ChatGPT",
     tagline: "AI Writing & Strategy",
     description: "Draft ad copy, brainstorm angles, and refine your campaign messaging in seconds.",
-    icon: MessageSquare,
+    logo: "https://cdn.simpleicons.org/openai/000000",
     accent: "dark",
   },
   {
     name: "Manus",
     tagline: "Autonomous AI Agent",
     description: "Delegate research, reporting, and campaign prep to an agent that works end-to-end.",
-    icon: Bot,
+    logo: "https://www.google.com/s2/favicons?domain=manus.im&sz=128",
     accent: "primary",
   },
   {
     name: "Meta AI",
     tagline: "Ad Optimization",
     description: "Leverage AI-powered recommendations to improve targeting, bidding, and performance.",
-    icon: Sparkles,
+    logo: "https://cdn.simpleicons.org/meta/0866FF",
     accent: "accent",
   },
 ];
+
 
 const accentClasses = {
   primary: {
@@ -81,9 +79,10 @@ export function ToolsGrid() {
             <div className="md:col-span-2 lg:col-span-1 lg:row-span-2 group rounded-3xl border border-border bg-gradient-to-br from-secondary to-secondary/40 p-7 lg:p-8 hover:bg-secondary/80 hover:border-primary/30 transition-all flex flex-col justify-between">
               <div>
                 <div
-                  className={`h-14 w-14 rounded-2xl grid place-items-center ring-1 ${accentClasses[featured.accent].iconBg}`}
+                  className={`h-14 w-14 rounded-2xl grid place-items-center ring-1 bg-background ${accentClasses[featured.accent].iconBg}`}
                 >
-                  <featured.icon className="h-6 w-6" />
+                  <img src={featured.logo} alt={`${featured.name} logo`} className="h-8 w-8 object-contain" loading="lazy" />
+
                 </div>
                 <p className="mt-6 text-xs font-bold tracking-[0.15em] uppercase text-muted-foreground">
                   Featured Tool
@@ -113,10 +112,11 @@ export function ToolsGrid() {
               className={`group rounded-3xl border border-border bg-secondary/60 p-6 lg:p-7 hover:bg-secondary hover:shadow-soft transition-all ${accentClasses[tool.accent].hoverBorder}`}
             >
               <div
-                className={`h-12 w-12 rounded-xl grid place-items-center ring-1 ${accentClasses[tool.accent].iconBg}`}
+                className={`h-12 w-12 rounded-xl grid place-items-center ring-1 bg-background ${accentClasses[tool.accent].iconBg}`}
               >
-                <tool.icon className="h-5 w-5" />
+                <img src={tool.logo} alt={`${tool.name} logo`} className="h-7 w-7 object-contain" loading="lazy" />
               </div>
+
               <h3 className="mt-5 text-xl font-bold">{tool.name}</h3>
               <p className="mt-1 font-medium text-foreground/80">{tool.tagline}</p>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{tool.description}</p>
