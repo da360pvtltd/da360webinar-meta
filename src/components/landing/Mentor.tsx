@@ -3,12 +3,10 @@ import mentorAsset from "@/assets/mentor.jpeg.asset.json";
 const mentorPortrait = mentorAsset.url;
 
 const stats = [
-  { value: "10000+", label: "Learners mentored" },
-  { value: "$5M", label: "Seed funding raised" },
-  { value: "400%", label: "Year-on-year growth" },
-  { value: "$27M", label: "Klook India revenue" },
-  { value: "1M+", label: "Instagram following" },
-  { value: "600K+", label: "LinkedIn following" },
+  { value: "5Cr+", label: "Budget Spent" },
+  { value: "80+", label: "Campaigns" },
+  { value: "15,000+", label: "Leads Generated" },
+  { value: "25+", label: "Platforms Leveraged" },
 ];
 
 export function Mentor() {
@@ -22,7 +20,7 @@ export function Mentor() {
             <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-cream">
               <img
                 src={mentorPortrait}
-                alt="Vaibhav Sisinty - your workshop mentor"
+                alt="Sathiyaseelan S - your workshop mentor"
                 loading="lazy"
                 width={768}
                 height={1024}
@@ -31,29 +29,42 @@ export function Mentor() {
             </div>
           </div>
 
-          <div className="space-y-5 text-base sm:text-lg leading-relaxed text-foreground/85">
+          <div className="space-y-6 text-base sm:text-lg leading-relaxed text-foreground/85">
+            <div>
+              <p className="text-xs font-bold tracking-[0.2em] text-primary">YOUR MENTOR</p>
+              <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-foreground">
+                SATHIYASEELAN S
+              </h3>
+              <div className="mt-2 inline-flex items-center gap-2">
+                <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold">
+                  Performance Marketer
+                </span>
+              </div>
+            </div>
+
             <p>
-              Hey Folks, I'm <strong className="text-foreground">Vaibhav Sisinty</strong>, and I'm super excited to be your mentor for this workshop.
+              Performance Marketing Specialist with proven expertise in driving sales, app installs, and lead generation across diverse industries. Over the past <strong className="text-foreground">3 years</strong>, I've managed and optimized high-budget campaigns exceeding <strong className="text-foreground">₹5Cr per month</strong>, consistently maximizing ROAS.
             </p>
             <p>
-              I've helped <strong className="text-foreground">10000+</strong> learners master AI and LinkedIn through AIgnite—the platform I founded in 2021. Backed early by Sequoia (Peak XV) and Owl Ventures with <strong className="text-foreground">$5M</strong> in funding, we've since grown <strong className="text-foreground">400%</strong> year-on-year entirely on our own steam.
-            </p>
-            <p>
-              Before this, I scaled Uber from hundreds to millions of daily trips across India and LATAM, then grew Klook's India & Middle East business to <strong className="text-foreground">$27M</strong> in just 12 months.
-            </p>
-            <p>
-              Today, I've built a following of <strong className="text-foreground">1M+</strong> on Instagram and <strong className="text-foreground">600K+</strong> on LinkedIn, teaching modern professionals how to leverage AI for real outcomes.
+              My core strength lies in <strong className="text-foreground">Google Ads</strong> and <strong className="text-foreground">Meta Ads</strong>, where I craft data-driven strategies, execute high-impact campaigns, and scale winning results for sustained growth.
             </p>
 
-            <div className="grid grid-cols-3 gap-3 pt-4">
-              {stats.map((s) => (
-                <div key={s.label} className="rounded-xl bg-secondary/70 border border-border p-4 text-center">
-                  <div className="text-xl sm:text-2xl font-bold text-primary">{s.value}</div>
-                  <div className="text-[11px] text-muted-foreground mt-1 leading-tight">{s.label}</div>
-                </div>
-              ))}
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <h4 className="text-xl font-bold text-foreground">Success in Figures</h4>
+                <span className="text-xs font-semibold text-primary">Numbers Tell My Story</span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {stats.map((s) => (
+                  <div key={s.label} className="rounded-xl bg-secondary/70 border border-border p-4 text-center">
+                    <div className="text-xl sm:text-2xl font-bold text-primary">{s.value}</div>
+                    <div className="text-[11px] text-muted-foreground mt-1 leading-tight">{s.label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
