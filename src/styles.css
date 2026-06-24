@@ -63,6 +63,14 @@
   --primary-foreground: oklch(0.99 0 0);
   --primary-glow: oklch(0.68 0.24 25);
 
+  /* Ruby accent spectrum */
+  --ruby-darkest: oklch(0.22 0.07 20);
+  --ruby-darker: oklch(0.25 0.09 22);
+  --ruby-dark: oklch(0.32 0.13 24);
+  --ruby-mid: oklch(0.45 0.17 24);
+  --ruby: oklch(0.58 0.22 25);
+  --ruby-glow: oklch(0.68 0.24 25);
+
   /* Warm beige #F5EBDD */
   --secondary: oklch(0.94 0.025 75);
   --secondary-foreground: oklch(0.18 0.01 30);
