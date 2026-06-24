@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+import da360Logo from "@/assets/da360-logo.svg.asset.json";
 
 const footerLinks = [
   { label: "Privacy Policy", href: "https://www.digitalacademy360.com/da360-privacy-policy" },
