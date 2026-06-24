@@ -16,7 +16,9 @@ export function Header() {
           <a href="#faq" className="hover:text-foreground transition-colors">FAQ</a>
         </nav>
         <div className="flex items-center gap-2 md:gap-3">
-          <Button variant="outline" size="sm" className="hidden sm:inline-flex">Login</Button>
+          <a href="https://wa.me/9035354441" target="_blank" rel="noopener noreferrer">
+            <Button variant="outline" size="sm" className="hidden sm:inline-flex">Call us</Button>
+          </a>
           <Button variant="outline" size="sm">Apply as Mentor</Button>
         </div>
       </div>
