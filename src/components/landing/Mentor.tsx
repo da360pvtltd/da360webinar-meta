@@ -1,4 +1,4 @@
-import mentorAsset from "@/assets/mentor.jpeg.asset.json";
+import mentorAsset from "@/assets/mentor-cropped.png.asset.json";
 
 const mentorPortrait = mentorAsset.url;
 
