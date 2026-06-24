@@ -7,6 +7,7 @@ import { Testimonial } from "@/components/landing/Testimonial";
 import { ToolsGrid } from "@/components/landing/ToolsGrid";
 import { SkillStack } from "@/components/landing/SkillStack";
 import { Mentor } from "@/components/landing/Mentor";
+import { Venue } from "@/components/landing/Venue";
 
 import { FAQ } from "@/components/landing/FAQ";
 import { StickyCTA } from "@/components/landing/StickyCTA";
