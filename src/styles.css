@@ -35,6 +35,11 @@
   --color-cream: var(--cream);
   --color-beige: var(--beige);
 
+  --color-hero-surface: var(--hero-surface);
+  --color-hero-surface-foreground: var(--hero-surface-foreground);
+  --color-hero-cta: var(--hero-cta);
+  --color-hero-cta-foreground: var(--hero-cta-foreground);
+
   --font-display: "DM Sans", system-ui, sans-serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
 }
