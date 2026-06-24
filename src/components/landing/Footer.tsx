@@ -56,6 +56,14 @@ export function Footer() {
             <a href="#" className="hover:text-dark-surface-foreground">Privacy Policy</a>
             <a href="#" className="hover:text-dark-surface-foreground">Refund Policy</a>
             <a href="#" className="hover:text-dark-surface-foreground">Terms & Conditions</a>
+            <a
+              href="https://wa.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary hover:text-primary/80"
+            >
+              WhatsApp us →
+            </a>
           </div>
         </div>
       </div>
