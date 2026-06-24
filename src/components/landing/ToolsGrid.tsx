@@ -1,4 +1,4 @@
-type Tool = {
+import canvaAsset from "@/assets/canva.png.asset.json";
   name: string;
   tagline: string;
   description: string;
