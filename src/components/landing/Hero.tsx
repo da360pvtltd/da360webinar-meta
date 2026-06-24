@@ -28,6 +28,7 @@ export function Hero() {
               <Pill icon={<Hourglass className="h-4 w-4" />} label="3 HOURS" />
               <Pill icon={<Calendar className="h-4 w-4" />} label="STARTS 11TH JULY" />
               <Pill icon={<Clock className="h-4 w-4" />} label="10AM TO 1PM" />
+              <Pill icon={<MapPin className="h-4 w-4" />} label="OFFLINE WORKSHOP" />
             </div>
 
             <div className="mt-8">
