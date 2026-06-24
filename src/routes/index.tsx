@@ -9,7 +9,6 @@ import { Testimonial } from "@/components/landing/Testimonial";
 import { ToolsGrid } from "@/components/landing/ToolsGrid";
 import { SkillStack } from "@/components/landing/SkillStack";
 import { Mentor } from "@/components/landing/Mentor";
-import { BookingForm } from "@/components/landing/BookingForm";
 import { WorkshopFor } from "@/components/landing/WorkshopFor";
 import { Venue } from "@/components/landing/Venue";
 
@@ -44,7 +43,6 @@ function Index() {
         <ToolsGrid />
         <SkillStack />
         <Mentor />
-        <BookingForm />
         <WorkshopFor />
         <Venue />
         <FAQ />
