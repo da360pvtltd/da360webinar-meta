@@ -36,7 +36,7 @@ export function Hero() {
                 <Button variant="hero" size="xl">Claim your spot →</Button>
                 <PriceTag />
               </div>
-              <p className="mt-3 text-xs text-dark-surface-foreground/60">
+              <p className="mt-3 text-xs text-white">
                 ★★★★★ Rated 4.6/5 by 3,730+ learners
               </p>
             </div>
