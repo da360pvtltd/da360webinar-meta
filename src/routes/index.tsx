@@ -13,7 +13,6 @@ import { Venue } from "@/components/landing/Venue";
 
 import { FAQ } from "@/components/landing/FAQ";
 import { Footer } from "@/components/landing/Footer";
-import { StickyCTA } from "@/components/landing/StickyCTA";
 
 
 
