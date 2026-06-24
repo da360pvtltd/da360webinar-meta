@@ -15,16 +15,14 @@ export function Mentor() {
       <div className="mx-auto max-w-7xl">
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">Meet your Mentor</h2>
 
-        <div className="mt-10 grid lg:grid-cols-2 gap-10 items-start">
-          <div className="rounded-3xl bg-secondary border border-border p-4">
-            <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-cream">
+        <div className="mt-10 grid lg:grid-cols-2 gap-10 items-stretch">
+          <div className="rounded-3xl bg-secondary border border-border p-4 h-full">
+            <div className="h-full min-h-[420px] rounded-2xl overflow-hidden bg-cream">
               <img
                 src={mentorPortrait}
                 alt="Sathiyaseelan S - your workshop mentor"
                 loading="lazy"
-                width={768}
-                height={1024}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-cover object-top"
               />
             </div>
           </div>
