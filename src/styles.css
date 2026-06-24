@@ -35,6 +35,13 @@
   --color-cream: var(--cream);
   --color-beige: var(--beige);
 
+  --color-ruby-darkest: var(--ruby-darkest);
+  --color-ruby-darker: var(--ruby-darker);
+  --color-ruby-dark: var(--ruby-dark);
+  --color-ruby-mid: var(--ruby-mid);
+  --color-ruby: var(--ruby);
+  --color-ruby-glow: var(--ruby-glow);
+
   --font-display: "DM Sans", system-ui, sans-serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
 }
