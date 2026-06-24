@@ -16,7 +16,7 @@ export function WorkshopFor() {
           Who Is This Workshop For?
         </h2>
         <p className="text-base md:text-lg text-muted-foreground mb-10 max-w-3xl">
-          Millions of business leaders, marketers, designers, and students use these AI tools and strategies to boost their performance and streamline their work.
+          Thousands of business owners, marketers, and freelancers use Meta Ads to generate leads, grow their brand, and scale their business profitably.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {audiences.map((item) => (
