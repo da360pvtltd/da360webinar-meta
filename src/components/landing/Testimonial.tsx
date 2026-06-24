@@ -1,36 +1,77 @@
-import { useState } from "react";
-import { Quote } from "lucide-react";
-
 const testimonials = [
-  { quote: "I'm not a tech person at all, but this workshop made everything click. Now I use AI for emails, content, and even presentations. Life-changing stuff.", name: "Jonathan P." },
-  { quote: "Saved me 15+ hours every single week. The frameworks are gold and the mentor knows exactly what working professionals need.", name: "Priya S." },
-  { quote: "Best 3 hours I've invested in my career this year. I built my first AI workflow during the session itself.", name: "Marcus L." },
-  { quote: "Finally, an AI training that's actually practical. No fluff, just tools I started using the next morning.", name: "Anika R." },
+  {
+    quote: "I came in knowing nothing about Meta Ads. By the end of the workshop, I had launched my first campaign and started getting real leads for my business.",
+    name: "Adarsh Gupta",
+    role: "Small Business Owner",
+    img: "https://confirmation.digitalacademy360.com/da360-admin/images/students/adarsh-gupta.png",
+  },
+  {
+    quote: "The targeting and creative strategy alone was worth 10x the price. My cost per lead dropped by more than half within the first week of applying it.",
+    name: "Amala Sharika",
+    role: "Performance Marketer",
+    img: "https://confirmation.digitalacademy360.com/da360-admin/images/students/amala-sharika.png",
+  },
+  {
+    quote: "Super practical, zero fluff. We actually built campaigns live in the session — no theory dumps. Best 3 hours I've spent on my marketing skills.",
+    name: "Khushi Surana",
+    role: "Freelance Marketer",
+    img: "https://confirmation.digitalacademy360.com/da360-admin/images/students/khushi-surana.png",
+  },
+  {
+    quote: "I finally understand how Meta Ads actually work — audiences, creatives, budgets, the whole funnel. Confident enough now to run ads for clients.",
+    name: "Krithik Kumar",
+    role: "Marketing Consultant",
+    img: "https://confirmation.digitalacademy360.com/da360-admin/images/students/krithik-kumar.png",
+  },
+  {
+    quote: "Loved how beginner-friendly the workshop was. The mentor broke down ad strategy so simply that I launched my first ad the same evening.",
+    name: "Megha Lodha",
+    role: "D2C Founder",
+    img: "https://confirmation.digitalacademy360.com/da360-admin/images/students/megha-lodha.png",
+  },
+  {
+    quote: "Easily the most actionable session I've attended. My ROAS doubled in the first month after applying the campaign structure they taught.",
+    name: "Sanjay HR",
+    role: "Growth Lead",
+    img: "https://confirmation.digitalacademy360.com/da360-admin/images/students/sanjay-hr.png",
+  },
 ];
 
 export function Testimonial() {
-  const [i, setI] = useState(1);
-  const t = testimonials[i];
   return (
     <section className="px-4 lg:px-8 mt-12">
-      <div className="mx-auto max-w-7xl relative rounded-3xl bg-secondary border border-border p-8 sm:p-14 lg:p-20 overflow-hidden">
-        <Quote className="absolute top-8 left-8 h-16 w-16 text-accent/40" />
-        <Quote className="absolute bottom-8 right-8 h-16 w-16 text-accent/40 rotate-180" />
-        <div className="relative max-w-3xl mx-auto text-center">
-          <p className="text-xl sm:text-2xl lg:text-3xl font-medium leading-snug text-foreground">
-            "{t.quote}"
+      <div className="mx-auto max-w-7xl">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">What Our Learners Say</h2>
+          <p className="mt-3 text-muted-foreground">
+            Real outcomes from real learners who took the workshop and started running Meta ads with confidence.
           </p>
-          <p className="mt-8 font-semibold text-foreground">{t.name}</p>
-          <div className="mt-5 flex justify-center gap-2">
-            {testimonials.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setI(idx)}
-                aria-label={`Testimonial ${idx + 1}`}
-                className={`h-2 rounded-full transition-all ${idx === i ? "w-8 bg-primary" : "w-2 bg-muted-foreground/30"}`}
-              />
-            ))}
-          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {testimonials.map((t) => (
+            <article
+              key={t.name}
+              className="rounded-2xl bg-secondary border border-border p-6 flex flex-col h-full hover:shadow-soft transition-shadow"
+            >
+              <p className="text-foreground/90 leading-relaxed text-[15px] flex-1">
+                "{t.quote}"
+              </p>
+              <div className="mt-6 pt-5 border-t border-border flex items-center gap-3">
+                <img
+                  src={t.img}
+                  alt={t.name}
+                  loading="lazy"
+                  className="h-11 w-11 rounded-full object-cover ring-1 ring-border"
+                />
+                <div>
+                  <p className="font-semibold text-foreground text-sm">{t.name}</p>
+                  <p className="text-xs text-muted-foreground">{t.role}</p>
+                </div>
+                <span className="ml-auto text-accent text-sm tracking-wider">★★★★★</span>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
