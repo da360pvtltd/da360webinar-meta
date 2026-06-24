@@ -34,6 +34,8 @@ function Index() {
       <main className="pb-24">
         <Hero />
         <VideoSection />
+        <RealPractitioners />
+        <WorkshopWorth />
         <SocialProof />
         <Testimonial />
         <ToolsGrid />
