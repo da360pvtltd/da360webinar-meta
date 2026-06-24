@@ -16,9 +16,9 @@ export function ToolsGrid() {
   return (
     <section id="tools" className="px-4 lg:px-8 mt-20">
       <div className="mx-auto max-w-7xl">
-        <p className="text-xs font-bold tracking-[0.2em] text-primary">CURRICULUM</p>
+        <p className="text-xs font-bold tracking-[0.2em] text-primary">{"\n"}</p>
         <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold max-w-2xl">
-          Learn 15+ Essential AI Tools
+          Learn Essential Tools
         </h2>
 
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
