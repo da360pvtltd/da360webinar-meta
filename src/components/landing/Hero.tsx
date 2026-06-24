@@ -39,7 +39,7 @@ export function Hero() {
                 >
                   Claim your spot →
                 </Button>
-                <PriceTag />
+                <PriceTag variant="light" />
               </div>
               <p className="mt-3 text-xs text-hero-surface-foreground/60">
                 ★★★★★ Rated 4.6/5 by 3,730+ learners
