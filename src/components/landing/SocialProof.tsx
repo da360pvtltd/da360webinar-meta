@@ -5,7 +5,7 @@ export function SocialProof() {
     <section className="px-4 lg:px-8 mt-12">
       <div className="mx-auto max-w-7xl grid lg:grid-cols-[1fr_360px] gap-5">
         <div className="rounded-3xl bg-secondary/70 border border-border p-8 lg:p-10 overflow-hidden">
-          <h2 className="text-3xl sm:text-4xl font-bold">10M+ Learners</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold">10000+ Learners</h2>
           <p className="mt-2 text-muted-foreground">have reaped benefits from our programs</p>
 
           <div className="mt-8 relative">
