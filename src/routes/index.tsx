@@ -12,7 +12,9 @@ import { Mentor } from "@/components/landing/Mentor";
 import { Venue } from "@/components/landing/Venue";
 
 import { FAQ } from "@/components/landing/FAQ";
+import { Footer } from "@/components/landing/Footer";
 import { StickyCTA } from "@/components/landing/StickyCTA";
+
 
 
 export const Route = createFileRoute("/")({
@@ -29,9 +31,9 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background text-foreground pb-40">
       <Header />
-      <main className="pb-24">
+      <main>
         <Hero />
         <VideoSection />
         <RealPractitioners />
@@ -44,7 +46,7 @@ function Index() {
         <Venue />
         <FAQ />
       </main>
-      
+      <Footer />
       <StickyCTA />
     </div>
   );
