@@ -152,30 +152,33 @@
 }
 
 @keyframes card-stack-cycle {
-  0%, 100% {
-    transform: translateY(0) scale(1);
+  0% {
+    transform: translate3d(0, 0, 40px) scale(1);
     opacity: 1;
-    z-index: 40;
   }
   20% {
-    transform: translateY(40px) scale(1);
+    transform: translate3d(0, 0, 40px) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(0, -20px, 20px) scale(0.95);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate3d(0, -40px, 0px) scale(0.88);
+    opacity: 0.4;
+  }
+  75% {
+    transform: translate3d(0, -60px, -20px) scale(0.82);
+    opacity: 0.2;
+  }
+  80% {
+    transform: translate3d(0, -60px, -20px) scale(0.82);
     opacity: 0;
-    z-index: 40;
   }
-  21% {
-    transform: translateY(-32px) scale(0.85);
-    opacity: 0;
-    z-index: 10;
-  }
-  33% {
-    transform: translateY(-24px) scale(0.88);
-    opacity: 0.55;
-    z-index: 20;
-  }
-  66% {
-    transform: translateY(-12px) scale(0.94);
-    opacity: 0.8;
-    z-index: 30;
+  100% {
+    transform: translate3d(0, 0, 40px) scale(1);
+    opacity: 1;
   }
 }
 
