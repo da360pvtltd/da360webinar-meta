@@ -14,8 +14,14 @@ export function SocialProof() {
     <section className="px-4 lg:px-8 mt-12">
       <div className="mx-auto max-w-7xl">
         <div className="rounded-3xl bg-secondary/70 border border-border p-8 lg:p-10 overflow-hidden">
-          <h2 className="text-3xl sm:text-4xl font-bold">10000+ Learners</h2>
-          <p className="mt-2 text-muted-foreground">have reaped benefits from our programs</p>
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold">10000+ Learners</h2>
+              <p className="mt-2 text-muted-foreground">have reaped benefits from our programs</p>
+            </div>
+            <CountriesCluster />
+          </div>
+
 
           <div className="mt-8 relative">
             <div className="flex gap-4 overflow-hidden mask-fade">
@@ -56,3 +62,35 @@ function LearnerCard({ name, img }: { name: string; img: string }) {
     </div>
   );
 }
+
+const countryCodes = [
+  "in","us","gb","ca","au","ae","sg","de","fr","nl",
+  "es","it","jp","kr","cn","br","mx","za","ng","ke",
+  "sa","qa","kw","om","bh","my","id","ph","th","vn",
+  "nz","ie","ch",
+];
+
+function CountriesCluster() {
+  const visible = countryCodes.slice(0, 10);
+  const extra = countryCodes.length - visible.length;
+  return (
+    <div className="flex flex-col items-start sm:items-end gap-2">
+      <div className="flex -space-x-2">
+        {visible.map((code) => (
+          <img
+            key={code}
+            src={`https://flagcdn.com/w80/${code}.png`}
+            alt={code}
+            loading="lazy"
+            className="h-8 w-8 rounded-full object-cover ring-2 ring-background"
+          />
+        ))}
+        <div className="h-8 min-w-8 px-2 rounded-full bg-foreground text-background text-xs font-bold grid place-items-center ring-2 ring-background">
+          +{extra}
+        </div>
+      </div>
+      <span className="text-sm font-semibold text-muted-foreground">33 Countries</span>
+    </div>
+  );
+}
+
