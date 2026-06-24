@@ -14,8 +14,14 @@ export function SocialProof() {
     <section className="px-4 lg:px-8 mt-12">
       <div className="mx-auto max-w-7xl">
         <div className="rounded-3xl bg-secondary/70 border border-border p-8 lg:p-10 overflow-hidden">
-          <h2 className="text-3xl sm:text-4xl font-bold">10000+ Learners</h2>
-          <p className="mt-2 text-muted-foreground">have reaped benefits from our programs</p>
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold">10000+ Learners</h2>
+              <p className="mt-2 text-muted-foreground">have reaped benefits from our programs</p>
+            </div>
+            <CountriesCluster />
+          </div>
+
 
           <div className="mt-8 relative">
             <div className="flex gap-4 overflow-hidden mask-fade">
