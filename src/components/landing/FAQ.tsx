@@ -12,7 +12,7 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section className="px-4 lg:px-8 mt-24">
+    <section id="faq" className="px-4 lg:px-8 mt-24">
       <div className="mx-auto max-w-4xl">
         <p className="text-xs font-bold tracking-[0.2em] text-primary">MORE QUESTIONS?</p>
         <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold">Frequently Asked Questions</h2>

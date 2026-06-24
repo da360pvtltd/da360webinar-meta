@@ -9,8 +9,11 @@ export function Header() {
           <img src={logo} alt="AIgnite" className="h-8 md:h-10 w-auto" />
         </a>
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-foreground/80">
-          <a href="#tools" className="hover:text-foreground transition-colors">Upskill your Team</a>
-          <a href="#mentor" className="hover:text-foreground transition-colors">About</a>
+          <a href="#tools" className="hover:text-foreground transition-colors">What You'll Learn</a>
+          <a href="#mentor" className="hover:text-foreground transition-colors">Mentor</a>
+          <a href="#workshop-for" className="hover:text-foreground transition-colors">Who It's For</a>
+          <a href="#venue" className="hover:text-foreground transition-colors">Venue</a>
+          <a href="#faq" className="hover:text-foreground transition-colors">FAQ</a>
         </nav>
         <div className="flex items-center gap-2 md:gap-3">
           <Button variant="outline" size="sm" className="hidden sm:inline-flex">Login</Button>
