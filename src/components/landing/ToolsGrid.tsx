@@ -79,9 +79,10 @@ export function ToolsGrid() {
             <div className="md:col-span-2 lg:col-span-1 lg:row-span-2 group rounded-3xl border border-border bg-gradient-to-br from-secondary to-secondary/40 p-7 lg:p-8 hover:bg-secondary/80 hover:border-primary/30 transition-all flex flex-col justify-between">
               <div>
                 <div
-                  className={`h-14 w-14 rounded-2xl grid place-items-center ring-1 ${accentClasses[featured.accent].iconBg}`}
+                  className={`h-14 w-14 rounded-2xl grid place-items-center ring-1 bg-background ${accentClasses[featured.accent].iconBg}`}
                 >
-                  <featured.icon className="h-6 w-6" />
+                  <img src={featured.logo} alt={`${featured.name} logo`} className="h-8 w-8 object-contain" loading="lazy" />
+
                 </div>
                 <p className="mt-6 text-xs font-bold tracking-[0.15em] uppercase text-muted-foreground">
                   Featured Tool
