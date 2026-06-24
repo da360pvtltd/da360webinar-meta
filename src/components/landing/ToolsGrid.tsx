@@ -78,7 +78,7 @@ export function ToolsGrid() {
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {featured && (
-            <div className="md:row-span-2 group rounded-3xl border border-border bg-gradient-to-br from-secondary to-secondary/40 p-7 lg:p-8 hover:bg-secondary/80 hover:border-primary/30 transition-all flex flex-col justify-between">
+            <div className="md:col-span-2 lg:col-span-1 lg:row-span-2 group rounded-3xl border border-border bg-gradient-to-br from-secondary to-secondary/40 p-7 lg:p-8 hover:bg-secondary/80 hover:border-primary/30 transition-all flex flex-col justify-between">
               <div>
                 <div
                   className={`h-14 w-14 rounded-2xl grid place-items-center ring-1 ${accentClasses[featured.accent].iconBg}`}
