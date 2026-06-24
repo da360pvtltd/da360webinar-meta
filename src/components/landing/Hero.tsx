@@ -48,7 +48,7 @@ export function Hero() {
           </div>
 
           <div className="relative">
-            <div className="relative aspect-[4/3] rounded-[2rem] overflow-hidden bg-hero-surface-foreground/10 ring-1 ring-hero-surface-foreground/10 shadow-2xl">
+            <div className="relative aspect-[3/4] rounded-[2rem] overflow-hidden bg-hero-surface-foreground/10 ring-1 ring-hero-surface-foreground/10 shadow-2xl">
               <img
                 src={mentorHero}
                 alt="Workshop mentor preview"
