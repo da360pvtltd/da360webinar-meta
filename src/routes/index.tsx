@@ -37,7 +37,7 @@ function Index() {
         <ToolsGrid />
         <SkillStack />
         <Mentor />
-        
+        <Venue />
         <FAQ />
       </main>
       <Footer />
