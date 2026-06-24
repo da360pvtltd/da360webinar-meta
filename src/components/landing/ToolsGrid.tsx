@@ -1,11 +1,8 @@
-import { Sparkles, Briefcase, Palette, Bot, MessageSquare } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-
 type Tool = {
   name: string;
   tagline: string;
   description: string;
-  icon: LucideIcon;
+  logo: string;
   featured?: boolean;
   accent: "primary" | "accent" | "dark";
 };
@@ -15,7 +12,7 @@ const tools: Tool[] = [
     name: "Meta Business Suite",
     tagline: "Campaign Management",
     description: "Plan, schedule, and manage your Meta pages, ads, and insights from one place.",
-    icon: Briefcase,
+    logo: "https://cdn.simpleicons.org/meta/0866FF",
     featured: true,
     accent: "primary",
   },
@@ -23,31 +20,32 @@ const tools: Tool[] = [
     name: "Canva",
     tagline: "Creative Design",
     description: "Build scroll-stopping creatives, carousels, and story ads without a design team.",
-    icon: Palette,
+    logo: "https://cdn.simpleicons.org/canva/00C4CC",
     accent: "accent",
   },
   {
     name: "ChatGPT",
     tagline: "AI Writing & Strategy",
     description: "Draft ad copy, brainstorm angles, and refine your campaign messaging in seconds.",
-    icon: MessageSquare,
+    logo: "https://cdn.simpleicons.org/openai/000000",
     accent: "dark",
   },
   {
     name: "Manus",
     tagline: "Autonomous AI Agent",
     description: "Delegate research, reporting, and campaign prep to an agent that works end-to-end.",
-    icon: Bot,
+    logo: "https://www.google.com/s2/favicons?domain=manus.im&sz=128",
     accent: "primary",
   },
   {
     name: "Meta AI",
     tagline: "Ad Optimization",
     description: "Leverage AI-powered recommendations to improve targeting, bidding, and performance.",
-    icon: Sparkles,
+    logo: "https://cdn.simpleicons.org/meta/0866FF",
     accent: "accent",
   },
 ];
+
 
 const accentClasses = {
   primary: {
