@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { Clock, Calendar, Hourglass } from "lucide-react";
-import { BookingForm } from "./BookingForm";
+import { Clock, Calendar, Hourglass, Play } from "lucide-react";
 import { PriceTag } from "./PriceTag";
+import mentorAsset from "@/assets/mentor.jpeg.asset.json";
+
 
 export function Hero() {
   return (
