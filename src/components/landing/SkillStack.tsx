@@ -1,30 +1,56 @@
-import { Check } from "lucide-react";
-
 const skills = [
-  "Prompt engineering frameworks that actually work in production",
-  "Building no-code AI workflows to automate repetitive tasks",
-  "Using AI for research, summarization, and decision-making",
-  "Creating long-form content, scripts, and social posts in minutes",
-  "Designing professional decks, docs, and spreadsheets with AI",
-  "Spinning up websites, landing pages, and tools without code",
+  {
+    title: "Launch your first Meta Ads campaign",
+    description: "Learn to plan, set up and launch a high-performing campaign from scratch.",
+    tags: ["Campaign Setup", "Ad Manager"],
+  },
+  {
+    title: "Target the right audience",
+    description: "Find, research and target the right audience that's most likely to buy.",
+    tags: ["Audience Research", "Custom Audiences"],
+  },
+  {
+    title: "Create high-converting ad creatives",
+    description: "Design and write scroll-stopping ads that get clicks and drive results.",
+    tags: ["Creative Strategy", "Ad Copy & Design"],
+  },
+  {
+    title: "Track, optimize & scale for results",
+    description: "Read ad data, optimize campaigns and scale winning ads profitably.",
+    tags: ["Performance Tracking", "Scaling Strategy"],
+  },
 ];
 
 export function SkillStack() {
   return (
     <section className="px-4 lg:px-8 mt-20">
       <div className="mx-auto max-w-7xl">
-        <p className="text-xs font-bold tracking-[0.2em] text-primary">SKILL STACK</p>
-        <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold max-w-3xl">
-          Walk away with a complete AI toolkit
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-center max-w-4xl mx-auto leading-tight">
+          Walk out with the skillset of a Meta Ads expert,{" "}
+          <span className="text-primary">not just another beginner.</span>
         </h2>
 
-        <div className="mt-10 grid md:grid-cols-2 gap-x-10 gap-y-4">
-          {skills.map((s) => (
-            <div key={s} className="flex items-start gap-3 py-3 border-b border-border/60">
-              <span className="mt-0.5 h-6 w-6 shrink-0 rounded-full bg-primary text-primary-foreground grid place-items-center">
-                <Check className="h-3.5 w-3.5" strokeWidth={3} />
-              </span>
-              <p className="text-foreground/85">{s}</p>
+        <div className="mt-12 grid md:grid-cols-2 gap-5">
+          {skills.map((s, i) => (
+            <div
+              key={s.title}
+              className="rounded-2xl border border-border bg-secondary/40 p-7 lg:p-8 hover:bg-secondary/70 hover:border-primary/30 transition-all"
+            >
+              <p className="text-3xl font-bold text-primary">
+                {String(i + 1).padStart(2, "0")}
+              </p>
+              <h3 className="mt-4 text-xl font-bold">{s.title}</h3>
+              <p className="mt-2 text-muted-foreground">{s.description}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {s.tags.map((t) => (
+                  <span
+                    key={t}
+                    className="px-3 py-1.5 rounded-full border border-border text-sm text-foreground/80 bg-background/40"
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
         </div>
