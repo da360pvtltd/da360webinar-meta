@@ -1,3 +1,5 @@
+import { TrendingUp } from "lucide-react";
+
 export function RealPractitioners() {
   const bars = [
     { height: "h-8", color: "bg-ruby-darker/40", delay: "0s" },
@@ -22,19 +24,7 @@ export function RealPractitioners() {
             <div className="flex flex-1 flex-col justify-center border-b border-white/5 p-8 md:border-b-0 md:border-r md:p-12">
               <div className="mb-6 flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/20 bg-primary/10 shadow-[0_0_15px_rgba(var(--color-primary),0.2)]">
-                  <svg
-                    className="h-5 w-5 text-primary"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2.5"
-                      d="M12 4v16m8-8H4"
-                    />
-                  </svg>
+                  <TrendingUp className="h-5 w-5 text-primary" strokeWidth={2.5} />
                 </div>
                 <span className="text-xs font-bold uppercase tracking-widest text-primary">
                   Industry Standard
