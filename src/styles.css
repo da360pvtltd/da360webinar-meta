@@ -35,11 +35,6 @@
   --color-cream: var(--cream);
   --color-beige: var(--beige);
 
-  --color-hero-surface: var(--hero-surface);
-  --color-hero-surface-foreground: var(--hero-surface-foreground);
-  --color-hero-cta: var(--hero-cta);
-  --color-hero-cta-foreground: var(--hero-cta-foreground);
-
   --font-display: "DM Sans", system-ui, sans-serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
 }
@@ -83,18 +78,11 @@
   --dark-surface: oklch(0.22 0.07 20);
   --dark-surface-foreground: oklch(0.97 0.01 75);
 
-  /* Hero workshop card — dark teal with green CTA */
-  --hero-surface: oklch(0.24 0.06 170);
-  --hero-surface-foreground: oklch(0.97 0.01 80);
-  --hero-cta: oklch(0.65 0.18 145);
-  --hero-cta-foreground: oklch(0.15 0.02 30);
-
   --cream: oklch(0.985 0.012 75);
   --beige: oklch(0.94 0.025 75);
 
   --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
   --gradient-dark: linear-gradient(135deg, oklch(0.22 0.07 20), oklch(0.16 0.06 18));
-  --gradient-hero: linear-gradient(135deg, oklch(0.24 0.06 170), oklch(0.18 0.05 168));
   --shadow-glow: 0 10px 40px -10px oklch(0.58 0.22 25 / 0.45);
   --shadow-soft: 0 4px 20px -4px oklch(0.22 0.07 20 / 0.08);
 
@@ -134,10 +122,6 @@
 
 @utility bg-gradient-dark {
   background-image: var(--gradient-dark);
-}
-
-@utility bg-gradient-hero {
-  background-image: var(--gradient-hero);
 }
 
 @utility shadow-glow {
