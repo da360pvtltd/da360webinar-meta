@@ -1,15 +1,35 @@
-import { TrendingUp } from "lucide-react";
+import { TrendingUp, Facebook, Linkedin, Youtube, Search } from "lucide-react";
+
+const platforms = [
+  {
+    name: "Google Ads",
+    metric: "ROAS 4.8x",
+    icon: Search,
+    iconBg: "bg-blue-500",
+  },
+  {
+    name: "Meta Ads",
+    metric: "CTR 3.2%",
+    icon: Facebook,
+    iconBg: "bg-[#1877F2]",
+  },
+  {
+    name: "LinkedIn Ads",
+    metric: "CPL ₹420",
+    icon: Linkedin,
+    iconBg: "bg-[#0A66C2]",
+  },
+  {
+    name: "YouTube Ads",
+    metric: "CPV ₹0.85",
+    icon: Youtube,
+    iconBg: "bg-[#FF0000]",
+  },
+];
 
 export function RealPractitioners() {
-  const bars = [
-    { height: "h-8", color: "bg-ruby-darker/40", delay: "0s" },
-    { height: "h-16", color: "bg-ruby-dark/60", delay: "0.1s" },
-    { height: "h-24", color: "bg-ruby", delay: "0.2s" },
-    { height: "h-12", color: "bg-ruby-mid/80", delay: "0.3s" },
-    { height: "h-20", color: "bg-primary", delay: "0.4s" },
-    { height: "h-14", color: "bg-ruby-dark/60", delay: "0.5s" },
-    { height: "h-10", color: "bg-ruby-darker/40", delay: "0.6s" },
-  ];
+  const duration = 8; // seconds, must match keyframe
+  const stagger = duration / platforms.length;
 
   return (
     <section className="px-4 lg:px-8 mt-16">
@@ -40,8 +60,8 @@ export function RealPractitioners() {
               </h2>
             </div>
 
-            {/* Visual / waveform side */}
-            <div className="relative flex w-full items-center justify-center overflow-hidden bg-black/40 p-8 md:w-1/3">
+            {/* Card stack side */}
+            <div className="relative flex w-full items-center justify-center overflow-hidden bg-black/40 p-8 md:w-2/5">
               {/* Decorative ruby grid */}
               <div
                 className="absolute inset-0 opacity-10"
@@ -51,14 +71,27 @@ export function RealPractitioners() {
                 }}
               />
 
-              <div className="relative flex h-24 items-end gap-1.5">
-                {bars.map((bar, i) => (
-                  <div
-                    key={i}
-                    className={`w-2 rounded-full ${bar.height} ${bar.color} animate-pulse`}
-                    style={{ animationDelay: bar.delay }}
-                  />
-                ))}
+              <div className="relative h-32 w-full max-w-[280px]">
+                {platforms.map((p, i) => {
+                  const Icon = p.icon;
+                  // Negative delay so cards start already staggered around the cycle
+                  const delay = -(i * stagger);
+                  return (
+                    <div
+                      key={p.name}
+                      className="animate-card-stack absolute inset-x-0 bottom-0 flex items-center gap-3 rounded-xl border border-white/10 bg-white/95 px-4 py-3 shadow-2xl backdrop-blur"
+                      style={{ animationDelay: `${delay}s` }}
+                    >
+                      <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${p.iconBg}`}>
+                        <Icon className="h-5 w-5 text-white" strokeWidth={2.5} fill="currentColor" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-medium text-neutral-500">{p.name}</p>
+                        <p className="truncate text-sm font-bold text-neutral-900">{p.metric}</p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
