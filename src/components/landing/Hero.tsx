@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { Clock, Calendar, Hourglass } from "lucide-react";
-import { BookingForm } from "./BookingForm";
+import { Clock, Calendar, Hourglass, Play } from "lucide-react";
 import { PriceTag } from "./PriceTag";
+import mentorAsset from "@/assets/mentor.jpeg.asset.json";
+
 
 export function Hero() {
   return (
@@ -42,8 +43,24 @@ export function Hero() {
           </div>
 
           <div className="relative">
-            <BookingForm />
+            <div className="relative aspect-[4/5] sm:aspect-[5/6] lg:aspect-[4/5] rounded-2xl overflow-hidden ring-1 ring-white/10 shadow-2xl">
+              <img
+                src={mentorAsset.url}
+                alt="Workshop mentor"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <button
+                type="button"
+                aria-label="Play intro video"
+                className="absolute inset-0 grid place-items-center group"
+              >
+                <span className="grid place-items-center h-16 w-16 rounded-full bg-background/30 backdrop-blur-md ring-1 ring-white/40 group-hover:bg-background/50 transition">
+                  <Play className="h-7 w-7 text-dark-surface-foreground fill-current ml-0.5" />
+                </span>
+              </button>
+            </div>
           </div>
+
         </div>
       </div>
     </section>
