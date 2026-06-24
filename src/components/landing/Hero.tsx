@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Clock, Calendar, Hourglass } from "lucide-react";
+import { Clock, Calendar, Hourglass, MapPin } from "lucide-react";
 import { BookingForm } from "./BookingForm";
 import { PriceTag } from "./PriceTag";
 
