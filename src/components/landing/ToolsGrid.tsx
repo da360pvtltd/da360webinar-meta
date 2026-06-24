@@ -12,10 +12,10 @@ type Tool = {
 
 const tools: Tool[] = [
   {
-    name: "ChatGPT",
-    tagline: "AI Writing & Strategy",
-    description: "Draft ad copy, brainstorm angles, and refine your campaign messaging in seconds.",
-    icon: MessageSquare,
+    name: "Meta Business Suite",
+    tagline: "Campaign Management",
+    description: "Plan, schedule, and manage your Meta pages, ads, and insights from one place.",
+    icon: Briefcase,
     featured: true,
     accent: "primary",
   },
@@ -27,10 +27,10 @@ const tools: Tool[] = [
     accent: "accent",
   },
   {
-    name: "Meta Business Suite",
-    tagline: "Campaign Management",
-    description: "Plan, schedule, and manage your Meta pages, ads, and insights from one place.",
-    icon: Briefcase,
+    name: "ChatGPT",
+    tagline: "AI Writing & Strategy",
+    description: "Draft ad copy, brainstorm angles, and refine your campaign messaging in seconds.",
+    icon: MessageSquare,
     accent: "dark",
   },
   {
