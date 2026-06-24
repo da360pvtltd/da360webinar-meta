@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Clock, Calendar, Hourglass } from "lucide-react";
+import { Clock, Calendar, Hourglass, MapPin } from "lucide-react";
 import { BookingForm } from "./BookingForm";
 import { PriceTag } from "./PriceTag";
 
@@ -28,6 +28,7 @@ export function Hero() {
               <Pill icon={<Hourglass className="h-4 w-4" />} label="3 HOURS" />
               <Pill icon={<Calendar className="h-4 w-4" />} label="STARTS 11TH JULY" />
               <Pill icon={<Clock className="h-4 w-4" />} label="10AM TO 1PM" />
+              <Pill icon={<MapPin className="h-4 w-4" />} label="OFFLINE WORKSHOP" />
             </div>
 
             <div className="mt-8">
