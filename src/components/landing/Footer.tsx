@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+import da360Logo from "@/assets/da360-logo.svg.asset.json";
 
 const footerLinks = [
   { label: "Privacy Policy", href: "https://www.digitalacademy360.com/da360-privacy-policy" },
@@ -19,11 +19,8 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-5 lg:px-8 py-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <a href="#" className="flex items-center gap-2 font-bold text-lg">
-              <span className="grid place-items-center h-8 w-8 rounded-lg bg-gradient-primary text-primary-foreground">
-                <Sparkles className="h-4 w-4" />
-              </span>
-              AIgnite
+            <a href="#" className="flex items-center">
+              <img src={da360Logo.url} alt="Digital Academy 360" className="h-10 w-auto" />
             </a>
             <span className="text-dark-surface-foreground/60 text-sm">
               © 2026 Sisinty Pvt. Ltd. All rights reserved
