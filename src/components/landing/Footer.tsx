@@ -20,7 +20,7 @@ export function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <a href="#" className="flex items-center">
-              <img src={da360Logo.url} alt="Digital Academy 360" className="h-10 w-auto" />
+              <img src={da360Logo.url} alt="Digital Academy 360" className="h-10 w-auto brightness-0 invert" />
             </a>
             <span className="text-dark-surface-foreground/60 text-sm">
               © 2026 Sisinty Pvt. Ltd. All rights reserved
