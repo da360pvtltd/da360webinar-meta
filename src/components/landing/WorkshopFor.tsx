@@ -10,7 +10,7 @@ const audiences = [
 
 export function WorkshopFor() {
   return (
-    <section id="workshop-for" className="py-16 md:py-24 bg-background">
+    <section id="workshop-for" className="pt-16 md:pt-24 pb-6 md:pb-8 bg-background">
       <div className="container mx-auto px-4 max-w-6xl">
         <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
           Who Is This Workshop For?
