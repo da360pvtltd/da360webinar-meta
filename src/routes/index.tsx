@@ -7,7 +7,7 @@ import { Testimonial } from "@/components/landing/Testimonial";
 import { ToolsGrid } from "@/components/landing/ToolsGrid";
 import { SkillStack } from "@/components/landing/SkillStack";
 import { Mentor } from "@/components/landing/Mentor";
-import { Influencers } from "@/components/landing/Influencers";
+
 import { FAQ } from "@/components/landing/FAQ";
 import { StickyCTA } from "@/components/landing/StickyCTA";
 import { Footer } from "@/components/landing/Footer";
@@ -36,7 +36,7 @@ function Index() {
         <ToolsGrid />
         <SkillStack />
         <Mentor />
-        <Influencers />
+        
         <FAQ />
       </main>
       <Footer />
