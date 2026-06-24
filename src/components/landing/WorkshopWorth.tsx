@@ -19,10 +19,10 @@ export function WorkshopWorth() {
           {steps.map((s) => (
             <div
               key={s.step}
-              className="rounded-2xl border border-border bg-secondary/60 p-6 flex items-center gap-3"
+              className="rounded-2xl border border-border bg-secondary/60 p-6"
             >
               <p className="text-xs font-bold tracking-[0.2em] text-muted-foreground">{s.step}</p>
-              <p className="text-base font-semibold text-foreground">{s.title}</p>
+              <p className="mt-3 text-lg font-semibold text-foreground">{s.title}</p>
             </div>
           ))}
         </div>
