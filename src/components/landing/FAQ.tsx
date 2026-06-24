@@ -1,12 +1,13 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 const faqs = [
-  { q: "Will this be live or pre-recorded?", a: "It's a fully live, interactive workshop. You'll be able to ask questions, get feedback, and build alongside the mentor in real time." },
-  { q: "Do I need any prior AI experience?", a: "Not at all. We start from the absolute basics and ramp up to advanced workflows—designed for complete beginners and seasoned professionals alike." },
-  { q: "What if I miss the live session?", a: "All registered participants get access to the full recording, slides, and resource bundle within 24 hours." },
-  { q: "Is there a certificate?", a: "Yes—you'll receive a shareable completion certificate that you can add to your LinkedIn profile and resume." },
-  { q: "What tools and software will I need?", a: "Just a laptop with a browser. We'll show you exactly which free and paid tools to use, with no software installation required." },
-  { q: "Is there a refund policy?", a: "Yes. If you attend the live session and don't find it valuable, write to us within 7 days for a full refund—no questions asked." },
+  { q: "Will this be live or pre-recorded?", a: "This is a live workshop, so you'll be learning in real time with step-by-step guidance, practical examples, and the chance to ask questions during the session." },
+  { q: "Is this workshop beginner-friendly?", a: "Yes — this workshop is designed for beginners, creators, freelancers, founders, and marketers who want to learn how Meta Ads actually work. You do not need prior ads experience to join." },
+  { q: "What will I learn in this workshop?", a: "You'll learn how to set up your first Meta ad campaign from scratch, understand campaign objectives, target the right audience, create ad creatives, read basic ad metrics, and improve your chances of getting results without wasting budget." },
+  { q: "Do I need a business, product, or brand to attend?", a: "No. You can join even if you're still exploring Meta Ads. The workshop will help you understand the system, and you can later apply it to your own business, freelance work, personal brand, or client projects." },
+  { q: "What do I need for the workshop?", a: "Just bring a laptop, a stable internet connection, and a notebook or notes app. Basic familiarity with Facebook / Instagram is helpful, but not required. If you already have a Meta Ads account or business page, that's a bonus — but not mandatory." },
+  { q: "Will you show how to run ads inside Meta Ads Manager?", a: "Yes. The workshop is focused on helping you understand how Meta Ads actually work in practice, including campaign structure, audience setup, creatives, and the logic behind launching your first campaign." },
+  { q: "What if I'm not technical?", a: "That's completely fine. This workshop is built to be simple, practical, and beginner-friendly. You'll be guided through the process in a way that's easy to follow, even if you've never run an ad before." },
 ];
 
 export function FAQ() {
