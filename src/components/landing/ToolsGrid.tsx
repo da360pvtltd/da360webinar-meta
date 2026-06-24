@@ -22,7 +22,7 @@ const tools: Tool[] = [
     name: "Canva",
     tagline: "Creative Design",
     description: "Build scroll-stopping creatives, carousels, and story ads without a design team.",
-    logo: "https://cdn.simpleicons.org/canva/00C4CC",
+    logo: canvaAsset.url,
     accent: "accent",
   },
   {
