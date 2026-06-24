@@ -19,7 +19,9 @@ export function Header() {
           <a href="https://wa.me/9035354441" target="_blank" rel="noopener noreferrer">
             <Button variant="outline" size="sm" className="hidden sm:inline-flex">Call us</Button>
           </a>
-          <Button variant="outline" size="sm">Apply as Mentor</Button>
+          <a href="#book">
+            <Button variant="outline" size="sm">Book your seat</Button>
+          </a>
         </div>
       </div>
     </header>
