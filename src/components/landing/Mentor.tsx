@@ -1,4 +1,6 @@
-import mentorPortrait from "@/assets/mentor-portrait.jpg";
+import mentorAsset from "@/assets/mentor.jpeg.asset.json";
+
+const mentorPortrait = mentorAsset.url;
 
 const stats = [
   { value: "10000+", label: "Learners mentored" },
