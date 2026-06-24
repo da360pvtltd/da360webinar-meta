@@ -112,10 +112,11 @@ export function ToolsGrid() {
               className={`group rounded-3xl border border-border bg-secondary/60 p-6 lg:p-7 hover:bg-secondary hover:shadow-soft transition-all ${accentClasses[tool.accent].hoverBorder}`}
             >
               <div
-                className={`h-12 w-12 rounded-xl grid place-items-center ring-1 ${accentClasses[tool.accent].iconBg}`}
+                className={`h-12 w-12 rounded-xl grid place-items-center ring-1 bg-background ${accentClasses[tool.accent].iconBg}`}
               >
-                <tool.icon className="h-5 w-5" />
+                <img src={tool.logo} alt={`${tool.name} logo`} className="h-7 w-7 object-contain" loading="lazy" />
               </div>
+
               <h3 className="mt-5 text-xl font-bold">{tool.name}</h3>
               <p className="mt-1 font-medium text-foreground/80">{tool.tagline}</p>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{tool.description}</p>
