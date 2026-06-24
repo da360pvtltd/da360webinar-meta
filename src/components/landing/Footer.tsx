@@ -1,12 +1,12 @@
 import { Sparkles } from "lucide-react";
 
 const footerLinks = [
-  { label: "Privacy Policy", href: "#" },
-  { label: "Terms and Conditions", href: "#" },
-  { label: "Refund Policy", href: "#" },
+  { label: "Privacy Policy", href: "https://www.digitalacademy360.com/da360-privacy-policy" },
+  { label: "Terms and Conditions", href: "https://www.digitalacademy360.com/terms-conditions" },
+  { label: "Refund Policy", href: "https://www.digitalacademy360.com/refund-policy" },
   {
     label: "WhatsApp us →",
-    href: "https://wa.me/",
+    href: "https://wa.me/9035354441",
     target: "_blank",
     rel: "noopener noreferrer",
     highlight: true,
