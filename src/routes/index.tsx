@@ -13,7 +13,7 @@ import { Venue } from "@/components/landing/Venue";
 
 import { FAQ } from "@/components/landing/FAQ";
 import { StickyCTA } from "@/components/landing/StickyCTA";
-import { Footer } from "@/components/landing/Footer";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,7 +44,7 @@ function Index() {
         <Venue />
         <FAQ />
       </main>
-      <Footer />
+      
       <StickyCTA />
     </div>
   );
