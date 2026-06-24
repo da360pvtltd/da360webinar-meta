@@ -14,7 +14,7 @@ export function Footer() {
               AIgnite
             </a>
             <p className="mt-5 max-w-md text-dark-surface-foreground/70">
-              Helping 10M+ professionals master AI, automate work, and build remarkable careers.
+              Helping 10000+ professionals master AI, automate work, and build remarkable careers.
             </p>
             <div className="mt-6 flex gap-3">
               {[Instagram, Linkedin, Youtube, Twitter].map((Icon, i) => (

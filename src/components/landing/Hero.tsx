@@ -21,7 +21,7 @@ export function Hero() {
               Get ready to create your first ads in <span className="text-accent">Meta</span>.
             </h1>
             <p className="mt-5 text-base sm:text-lg text-dark-surface-foreground/75 max-w-xl leading-relaxed">
-              Join this live beginner-friendly workshop and learn how to plan, set up, and launch your first Meta ads with confidence. Discover the fundamentals of targeting, creatives, campaign setup, and ad strategy—all in one practical session.
+              Learn to run high-Performing Meta ads, reach the right audience, and grow their business all in one live workshop
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">

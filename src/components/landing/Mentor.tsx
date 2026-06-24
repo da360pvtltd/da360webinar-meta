@@ -1,7 +1,7 @@
 import mentorPortrait from "@/assets/mentor-portrait.jpg";
 
 const stats = [
-  { value: "10M+", label: "Learners mentored" },
+  { value: "10000+", label: "Learners mentored" },
   { value: "$5M", label: "Seed funding raised" },
   { value: "400%", label: "Year-on-year growth" },
   { value: "$27M", label: "Klook India revenue" },
@@ -34,7 +34,7 @@ export function Mentor() {
               Hey Folks, I'm <strong className="text-foreground">Vaibhav Sisinty</strong>, and I'm super excited to be your mentor for this workshop.
             </p>
             <p>
-              I've helped <strong className="text-foreground">10M+</strong> learners master AI and LinkedIn through AIgnite—the platform I founded in 2021. Backed early by Sequoia (Peak XV) and Owl Ventures with <strong className="text-foreground">$5M</strong> in funding, we've since grown <strong className="text-foreground">400%</strong> year-on-year entirely on our own steam.
+              I've helped <strong className="text-foreground">10000+</strong> learners master AI and LinkedIn through AIgnite—the platform I founded in 2021. Backed early by Sequoia (Peak XV) and Owl Ventures with <strong className="text-foreground">$5M</strong> in funding, we've since grown <strong className="text-foreground">400%</strong> year-on-year entirely on our own steam.
             </p>
             <p>
               Before this, I scaled Uber from hundreds to millions of daily trips across India and LATAM, then grew Klook's India & Middle East business to <strong className="text-foreground">$27M</strong> in just 12 months.
