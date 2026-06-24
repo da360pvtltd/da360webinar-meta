@@ -5,7 +5,7 @@ import { PriceTag } from "./PriceTag";
 
 export function Hero() {
   return (
-    <section className="px-4 lg:px-8 pt-6 lg:pt-10">
+    <section id="book" className="px-4 lg:px-8 pt-6 lg:pt-10">
       <div className="mx-auto max-w-7xl relative overflow-hidden rounded-3xl bg-gradient-dark text-dark-surface-foreground p-6 sm:p-10 lg:p-14">
         <div className="absolute inset-0 grid-pattern opacity-70 pointer-events-none" />
         <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl pointer-events-none" />
