@@ -5,6 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Lock, Minus } from "lucide-react";
 import { toast } from "sonner";
 import { PriceTag } from "./PriceTag";
+import razorpayLogo from "@/assets/razorpay-logo.png.asset.json";
 
 export function BookingForm() {
   const [loading, setLoading] = useState(false);
@@ -73,7 +74,8 @@ export function BookingForm() {
       </form>
 
       <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs">
-        <span className="rounded-full bg-background text-foreground px-3 py-1 font-semibold">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-background text-foreground px-3 py-1 font-semibold">
+          <img src={razorpayLogo.url} alt="Razorpay" className="h-4 w-4 object-contain" />
           Razorpay
         </span>
         <span className="inline-flex items-center gap-1.5 text-dark-surface-foreground/80">
