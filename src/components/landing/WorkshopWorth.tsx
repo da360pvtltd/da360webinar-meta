@@ -22,7 +22,7 @@ export function WorkshopWorth() {
               className="rounded-2xl border border-border bg-secondary/60 p-6"
             >
               <p className="text-xs font-bold tracking-[0.2em] text-muted-foreground">{s.step}</p>
-              <p className="mt-3 text-lg font-semibold text-foreground">{s.title}</p>
+              <p className="mt-3 text-lg font-semibold text-foreground whitespace-nowrap">{s.title}</p>
             </div>
           ))}
         </div>
