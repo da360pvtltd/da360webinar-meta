@@ -18,17 +18,16 @@ export function Hero() {
               Live Workshop · Limited Seats
             </span>
             <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] text-dark-surface-foreground">
-              Master ChatGPT & <span className="text-accent">15+ AI Tools</span> in Just 3 Hours
+              Get ready to create your first ads in <span className="text-accent">Meta</span>.
             </h1>
             <p className="mt-5 text-base sm:text-lg text-dark-surface-foreground/75 max-w-xl leading-relaxed">
-              Join 10M+ professionals who've transformed their productivity, automated tedious work,
-              and future-proofed their careers—all in one live workshop.
+              Join this live beginner-friendly workshop and learn how to plan, set up, and launch your first Meta ads with confidence. Discover the fundamentals of targeting, creatives, campaign setup, and ad strategy—all in one practical session.
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
               <Pill icon={<Hourglass className="h-4 w-4" />} label="3 HOURS" />
-              <Pill icon={<Calendar className="h-4 w-4" />} label="STARTS 23RD JUN" />
-              <Pill icon={<Clock className="h-4 w-4" />} label="7PM TO 10PM" />
+              <Pill icon={<Calendar className="h-4 w-4" />} label="STARTS 11TH JULY" />
+              <Pill icon={<Clock className="h-4 w-4" />} label="10AM TO 1PM" />
             </div>
 
             <div className="mt-8">
