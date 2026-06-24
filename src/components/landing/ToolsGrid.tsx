@@ -1,4 +1,5 @@
 import canvaAsset from "@/assets/canva.png.asset.json";
+import chatgptAsset from "@/assets/chatgpt.png.asset.json";
 
 type Tool = {
   name: string;
