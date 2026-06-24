@@ -55,7 +55,7 @@ const accentClasses = {
     hoverBorder: "group-hover:border-primary/40",
   },
   accent: {
-    iconBg: "bg-accent/15 text-amber-700 ring-accent/30",
+    iconBg: "bg-accent/15 text-accent ring-accent/30",
     hoverBorder: "group-hover:border-accent/40",
   },
   dark: {
