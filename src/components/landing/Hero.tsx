@@ -5,22 +5,22 @@ import { PriceTag } from "./PriceTag";
 
 export function Hero() {
   return (
-    <section id="book" className="px-4 lg:px-8 py-3 lg:py-4 min-h-[calc(100vh-64px)] md:min-h-[calc(100vh-80px)] flex items-center">
-      <div className="mx-auto max-w-7xl w-full relative overflow-hidden rounded-3xl bg-gradient-dark text-dark-surface-foreground p-4 sm:p-5 lg:p-6">
+    <section id="book" className="px-4 lg:px-10 py-4 lg:py-6 min-h-[calc(100vh-64px)] md:min-h-[calc(100vh-80px)] flex items-center">
+      <div className="mx-auto max-w-7xl w-full relative overflow-hidden rounded-3xl bg-gradient-dark text-dark-surface-foreground p-5 sm:p-6 lg:p-8">
         <div className="absolute inset-0 grid-pattern opacity-70 pointer-events-none" />
         <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-accent/20 blur-3xl pointer-events-none" />
 
-        <div className="relative grid lg:grid-cols-2 gap-5 lg:gap-6 items-center">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 text-primary-foreground border border-primary/30 px-2.5 py-0.5 text-[11px] font-medium">
+        <div className="relative grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+          <div className="flex flex-col justify-center h-full">
+            <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 text-primary-foreground border border-primary/30 px-2.5 py-0.5 text-[11px] font-medium w-fit">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
               Live Workshop · Limited Seats
             </span>
-            <h1 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.05] text-dark-surface-foreground">
+            <h1 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.05] text-dark-surface-foreground max-w-lg">
               Get ready to create your first ads in <span className="text-accent">Meta</span>.
             </h1>
-            <p className="mt-2 text-sm text-dark-surface-foreground/75 max-w-xl leading-relaxed">
+            <p className="mt-2 text-sm text-dark-surface-foreground/75 max-w-md leading-relaxed">
               Learn to run high-performing Meta ads, reach the right audience, and grow your business all in one live workshop.
             </p>
 
@@ -42,8 +42,10 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative">
-            <BookingForm />
+          <div className="relative flex items-start justify-center lg:justify-end">
+            <div className="w-full max-w-md">
+              <BookingForm />
+            </div>
           </div>
         </div>
       </div>
