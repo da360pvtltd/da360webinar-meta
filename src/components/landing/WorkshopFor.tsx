@@ -1,11 +1,11 @@
 import { Diamond } from "lucide-react";
 
 const audiences = [
-  "Marketers & Content Creators",
-  "Founders & Entrepreneurs",
+  "Students & Job Seekers",
   "Working Professionals",
   "Freelancers & Consultants",
-  "Students & Job Seekers",
+  "Founders & Entrepreneurs",
+  "Marketers & Content Creators",
 ];
 
 export function WorkshopFor() {
