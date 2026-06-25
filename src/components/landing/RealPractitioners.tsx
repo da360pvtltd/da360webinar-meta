@@ -28,7 +28,7 @@ const platforms = [
 ];
 
 export function RealPractitioners() {
-  const duration = 8; // seconds, must match keyframe
+  const duration = 16; // seconds, must match keyframe
   const stagger = duration / platforms.length;
 
   return (
