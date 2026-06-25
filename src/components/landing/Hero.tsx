@@ -17,21 +17,24 @@ export function Hero() {
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
               Live Workshop · Limited Seats
             </span>
-            <h1 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold leading-[1.05] text-dark-surface-foreground max-w-lg">
-              Get ready to create your first ads in <span className="text-accent">Meta</span>.
-            </h1>
-            <p className="mt-2 text-sm text-dark-surface-foreground/75 max-w-md leading-relaxed">
-              Learn to run high-performing Meta ads, reach the right audience, and grow your business all in one live workshop.
-            </p>
 
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-4 space-y-3">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight text-dark-surface-foreground max-w-xl">
+                Get ready to create your first ads in <span className="text-accent">Meta.</span>
+              </h1>
+              <p className="text-sm sm:text-base text-dark-surface-foreground/75 max-w-md leading-relaxed">
+                Learn to run high-performing Meta ads, reach the right audience, and grow your business all in one live workshop.
+              </p>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
               <Pill icon={<Hourglass className="h-3 w-3" />} label="3 HOURS" />
               <Pill icon={<Calendar className="h-3 w-3" />} label="STARTS 11TH JULY" />
               <Pill icon={<Clock className="h-3 w-3" />} label="10AM TO 1PM" />
               <Pill icon={<MapPin className="h-3 w-3" />} label="OFFLINE WORKSHOP" />
             </div>
 
-            <div className="mt-4">
+            <div className="mt-5">
               <div className="flex flex-wrap items-center gap-3">
                 <Button variant="hero" size="default">Claim your spot →</Button>
                 <PriceTag />
