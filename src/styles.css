@@ -160,25 +160,26 @@
   Cycle: 16s total, 4 cards, stagger = 4s.
 */
 @keyframes card-stack-cycle {
-  /* Front — held for ~3.5s so the user can read it */
-  0%   { transform: translateY(0)     scale(1);    opacity: 1; z-index: 40; }
-  25%  { transform: translateY(0)     scale(1);    opacity: 1; z-index: 40; }
-  /* Front slides down and fades out */
-  30%  { transform: translateY(36px)  scale(1);    opacity: 0; z-index: 40; }
-  /* Snap to back position while still invisible */
-  31%  { transform: translateY(-22px) scale(0.86); opacity: 0; z-index: 10; }
-  /* Fade in at back */
-  35%  { transform: translateY(-22px) scale(0.86); opacity: 1; z-index: 20; }
+  /* Cycle starts with the card at the BACK of the stack (just appeared). */
+  0%   { transform: translateY(-22px) scale(0.86); opacity: 1; z-index: 20; }
   /* Hold at back */
-  50%  { transform: translateY(-22px) scale(0.86); opacity: 1; z-index: 20; }
+  22%  { transform: translateY(-22px) scale(0.86); opacity: 1; z-index: 20; }
   /* Move forward to middle */
-  55%  { transform: translateY(-12px) scale(0.93); opacity: 1; z-index: 30; }
+  25%  { transform: translateY(-12px) scale(0.93); opacity: 1; z-index: 30; }
   /* Hold at middle */
-  75%  { transform: translateY(-12px) scale(0.93); opacity: 1; z-index: 30; }
+  47%  { transform: translateY(-12px) scale(0.93); opacity: 1; z-index: 30; }
   /* Move forward to front */
-  80%  { transform: translateY(0)     scale(1);    opacity: 1; z-index: 40; }
-  /* Hold front into loop */
-  100% { transform: translateY(0)     scale(1);    opacity: 1; z-index: 40; }
+  50%  { transform: translateY(0)     scale(1);    opacity: 1; z-index: 40; }
+  /* Hold at front — reading time */
+  72%  { transform: translateY(0)     scale(1);    opacity: 1; z-index: 40; }
+  /* Slide down + fade out */
+  78%  { transform: translateY(40px)  scale(1);    opacity: 0; z-index: 40; }
+  /* Hidden (waiting offstage) */
+  96%  { transform: translateY(40px)  scale(1);    opacity: 0; z-index: 5; }
+  /* Snap to back position, still invisible */
+  97%  { transform: translateY(-22px) scale(0.86); opacity: 0; z-index: 20; }
+  /* Fade in at back, ready to repeat */
+  100% { transform: translateY(-22px) scale(0.86); opacity: 1; z-index: 20; }
 }
 
 @utility animate-card-stack {
