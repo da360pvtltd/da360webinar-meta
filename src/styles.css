@@ -151,37 +151,36 @@
   box-shadow: var(--shadow-soft);
 }
 
+/*
+  Card stack rotation — replicates the "social proof" stack motion:
+  3 cards visible at once (back / middle / front). The front card slides
+  down + fades out, the stack shifts forward, and a new card fades in
+  at the back. Cards are fully opaque so they cleanly occlude each other.
+
+  Cycle: 16s total, 4 cards, stagger = 4s.
+*/
 @keyframes card-stack-cycle {
-  0% {
-    transform: translate3d(0, 0, 40px) scale(1);
-    opacity: 1;
-  }
-  20% {
-    transform: translate3d(0, 0, 40px) scale(1);
-    opacity: 1;
-  }
-  25% {
-    transform: translate3d(0, -20px, 20px) scale(0.95);
-    opacity: 0.6;
-  }
-  50% {
-    transform: translate3d(0, -40px, 0px) scale(0.88);
-    opacity: 0.4;
-  }
-  75% {
-    transform: translate3d(0, -60px, -20px) scale(0.82);
-    opacity: 0.2;
-  }
-  80% {
-    transform: translate3d(0, -60px, -20px) scale(0.82);
-    opacity: 0;
-  }
-  100% {
-    transform: translate3d(0, 0, 40px) scale(1);
-    opacity: 1;
-  }
+  /* Front — held for ~3.5s so the user can read it */
+  0%   { transform: translateY(0)     scale(1);    opacity: 1; z-index: 40; }
+  25%  { transform: translateY(0)     scale(1);    opacity: 1; z-index: 40; }
+  /* Front slides down and fades out */
+  30%  { transform: translateY(36px)  scale(1);    opacity: 0; z-index: 40; }
+  /* Snap to back position while still invisible */
+  31%  { transform: translateY(-22px) scale(0.86); opacity: 0; z-index: 10; }
+  /* Fade in at back */
+  35%  { transform: translateY(-22px) scale(0.86); opacity: 1; z-index: 20; }
+  /* Hold at back */
+  50%  { transform: translateY(-22px) scale(0.86); opacity: 1; z-index: 20; }
+  /* Move forward to middle */
+  55%  { transform: translateY(-12px) scale(0.93); opacity: 1; z-index: 30; }
+  /* Hold at middle */
+  75%  { transform: translateY(-12px) scale(0.93); opacity: 1; z-index: 30; }
+  /* Move forward to front */
+  80%  { transform: translateY(0)     scale(1);    opacity: 1; z-index: 40; }
+  /* Hold front into loop */
+  100% { transform: translateY(0)     scale(1);    opacity: 1; z-index: 40; }
 }
 
 @utility animate-card-stack {
-  animation: card-stack-cycle 8s ease-in-out infinite;
+  animation: card-stack-cycle 16s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
