@@ -20,50 +20,50 @@ export function BookingForm() {
   };
 
   return (
-    <div className="relative rounded-2xl bg-dark-surface/95 border border-primary/20 p-5 sm:p-6 shadow-glow">
-      <div className="flex items-center justify-center gap-2 rounded-full border border-primary/40 bg-primary/5 px-3 py-2 text-[11px] font-bold tracking-wider text-primary">
+    <div className="relative rounded-2xl bg-dark-surface/95 border border-primary/20 p-4 sm:p-5 shadow-glow">
+      <div className="flex items-center justify-center gap-2 rounded-full border border-primary/40 bg-primary/5 px-3 py-1.5 text-[10px] font-bold tracking-wider text-primary">
         <Minus className="h-3 w-3" />
         ONLY · IN-PERSON · JP NAGAR, BANGALORE
       </div>
 
-      <div className="mt-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-2 text-center text-xs font-semibold text-primary">
+      <div className="mt-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-center text-xs font-semibold text-primary">
         5 seats left
       </div>
 
-      <div className="mt-3 grid grid-cols-3 gap-2">
+      <div className="mt-2.5 grid grid-cols-3 gap-2">
         {[
-          { n: 1, t: "Fill your details" },
+          { n: 1, t: "Fill details" },
           { n: 2, t: "Pay via Razorpay" },
-          { n: 3, t: "Get WhatsApp confirmation" },
+          { n: 3, t: "WhatsApp confirmation" },
         ].map((s) => (
           <div
             key={s.n}
-            className="rounded-xl border border-white/10 bg-white/5 p-2.5 text-center"
+            className="rounded-lg border border-white/10 bg-white/5 p-2 text-center"
           >
-            <div className="mx-auto h-6 w-6 rounded-full bg-primary grid place-items-center text-primary-foreground text-[11px] font-bold">
+            <div className="mx-auto h-5 w-5 rounded-full bg-primary grid place-items-center text-primary-foreground text-[10px] font-bold">
               {s.n}
             </div>
-            <p className="mt-1.5 text-[10px] sm:text-[11px] font-semibold text-dark-surface-foreground leading-tight">
+            <p className="mt-1 text-[10px] font-semibold text-dark-surface-foreground leading-tight">
               {s.t}
             </p>
           </div>
         ))}
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+      <form onSubmit={handleSubmit} className="mt-3 space-y-2.5">
         <Field id="name" label="Full name" placeholder="e.g. Priya Sharma" />
         <Field id="email" label="Email address" type="email" placeholder="you@example.com" />
         <Field
           id="whatsapp"
-          label="WhatsApp number (for venue reminders)"
+          label="WhatsApp number"
           placeholder="+91 98xxxxxxxx"
         />
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
           <Button
             type="submit"
             variant="hero"
-            size="lg"
+            size="default"
             className="flex-1"
             disabled={loading}
           >
@@ -73,14 +73,14 @@ export function BookingForm() {
         </div>
       </form>
 
-      <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-background text-foreground px-3 py-1 font-semibold">
           <img src={razorpayLogo.url} alt="Razorpay" className="h-4 w-4 object-contain" />
           Razorpay
         </span>
         <span className="inline-flex items-center gap-1.5 text-dark-surface-foreground/80">
           <Lock className="h-3.5 w-3.5" />
-          100% Secure Payment
+          100% Secure
         </span>
       </div>
 
@@ -95,13 +95,13 @@ export function BookingForm() {
         ))}
       </div>
 
-      <p className="mt-3 text-center text-[11px] text-dark-surface-foreground/70">
-        You'll get confirmation instantly on WhatsApp & email
+      <p className="mt-2 text-center text-[10px] text-dark-surface-foreground/70">
+        Instant confirmation on WhatsApp & email
       </p>
-      <p className="mt-1 text-center text-[10px] text-dark-surface-foreground/55">
+      <p className="text-center text-[10px] text-dark-surface-foreground/55">
         Full refund if you cancel 48 hours before the event.
       </p>
-      <div className="mt-3 border-t border-white/10 pt-2 text-center text-[10px] text-dark-surface-foreground/50">
+      <div className="mt-2 border-t border-white/10 pt-1.5 text-center text-[10px] text-dark-surface-foreground/50">
         We never share your details. No spam, ever.
       </div>
     </div>
@@ -120,8 +120,8 @@ function Field({
   placeholder?: string;
 }) {
   return (
-    <div className="space-y-1.5">
-      <Label htmlFor={id} className="text-dark-surface-foreground text-sm font-semibold">
+    <div className="space-y-1">
+      <Label htmlFor={id} className="text-dark-surface-foreground text-xs font-semibold">
         {label}
       </Label>
       <Input
@@ -129,7 +129,7 @@ function Field({
         type={type}
         placeholder={placeholder}
         required
-        className="h-12 rounded-xl border-white/10 bg-white/5 text-dark-surface-foreground placeholder:text-dark-surface-foreground/40 focus-visible:ring-primary"
+        className="h-10 rounded-xl border-white/10 bg-white/5 text-dark-surface-foreground placeholder:text-dark-surface-foreground/40 focus-visible:ring-primary"
       />
     </div>
   );
