@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
 import { VideoSection } from "@/components/landing/VideoSection";
+import { BonusCard } from "@/components/landing/BonusCard";
 import { RealPractitioners } from "@/components/landing/RealPractitioners";
 import { WorkshopWorth } from "@/components/landing/WorkshopWorth";
 import { SocialProof } from "@/components/landing/SocialProof";
@@ -36,6 +37,7 @@ function Index() {
       <main>
         <Hero />
         <VideoSection />
+        <BonusCard />
         <RealPractitioners />
         <WorkshopWorth />
         <SocialProof />
