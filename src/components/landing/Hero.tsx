@@ -11,30 +11,30 @@ export function Hero() {
         <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-accent/20 blur-3xl pointer-events-none" />
 
-        <div className="relative grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
+        <div className="relative grid lg:grid-cols-[1.35fr_1fr] gap-6 lg:gap-10 items-center">
           <div className="flex flex-col justify-center h-full">
             <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 text-primary-foreground border border-primary/30 px-2.5 py-0.5 text-[11px] font-medium w-fit">
               <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
               Live Workshop · Limited Seats
             </span>
 
-            <div className="mt-4 space-y-3">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight text-dark-surface-foreground max-w-xl">
+            <div className="mt-5 space-y-4">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight text-dark-surface-foreground">
                 Get ready to create your first ads in <span className="text-accent">Meta.</span>
               </h1>
-              <p className="text-sm sm:text-base text-dark-surface-foreground/75 max-w-md leading-relaxed">
+              <p className="text-sm sm:text-base lg:text-lg text-dark-surface-foreground/75 leading-relaxed">
                 Learn to run high-performing Meta ads, reach the right audience, and grow your business all in one live workshop.
               </p>
             </div>
 
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-2">
               <Pill icon={<Hourglass className="h-3 w-3" />} label="3 HOURS" />
               <Pill icon={<Calendar className="h-3 w-3" />} label="STARTS 11TH JULY" />
               <Pill icon={<Clock className="h-3 w-3" />} label="10AM TO 1PM" />
               <Pill icon={<MapPin className="h-3 w-3" />} label="OFFLINE WORKSHOP" />
             </div>
 
-            <div className="mt-5">
+            <div className="mt-6">
               <div className="flex flex-wrap items-center gap-3">
                 <Button variant="hero" size="default">Claim your spot →</Button>
                 <PriceTag />
@@ -45,8 +45,8 @@ export function Hero() {
             </div>
           </div>
 
-          <div className="relative flex items-start justify-center lg:justify-end">
-            <div className="w-full max-w-md">
+          <div className="relative flex items-center justify-center lg:justify-end">
+            <div className="w-full max-w-[420px]">
               <BookingForm />
             </div>
           </div>
