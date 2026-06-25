@@ -46,6 +46,7 @@ function Index() {
         <ToolsGrid />
         <SkillStack />
         <Mentor />
+        <MentorBooking />
         <WorkshopFor />
         <Venue />
         <FAQ />
