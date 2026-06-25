@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Lock, Minus } from "lucide-react";
+import { Lock, MapPin, Flame } from "lucide-react";
 import { toast } from "sonner";
 import { PriceTag } from "./PriceTag";
 import razorpayLogo from "@/assets/razorpay-logo.png.asset.json";
@@ -21,45 +21,45 @@ export function BookingForm() {
 
   return (
     <div className="relative rounded-2xl bg-dark-surface/95 border border-primary/20 p-4 sm:p-5 shadow-glow">
-      <div className="flex items-center justify-center gap-2 rounded-full border border-primary/40 bg-primary/5 px-3 py-1.5 text-[10px] font-bold tracking-wider text-primary">
-        <Minus className="h-3 w-3" />
-        ONLY · IN-PERSON · JP NAGAR, BANGALORE
+      {/* Top status bar — single row */}
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-primary/30 bg-primary/10 px-3 py-2">
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-primary">
+          <MapPin className="h-3 w-3" />
+          IN-PERSON · JP NAGAR, BLR
+        </span>
+        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-primary">
+          <Flame className="h-3 w-3" />
+          5 seats left
+        </span>
       </div>
 
-      <div className="mt-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1.5 text-center text-xs font-semibold text-primary">
-        5 seats left
-      </div>
-
-      <div className="mt-2.5 grid grid-cols-3 gap-2">
+      {/* Steps */}
+      <div className="mt-3 flex items-center gap-2">
         {[
           { n: 1, t: "Fill details" },
           { n: 2, t: "Pay via Razorpay" },
-          { n: 3, t: "WhatsApp confirmation" },
-        ].map((s) => (
-          <div
-            key={s.n}
-            className="rounded-lg border border-white/10 bg-white/5 p-2 text-center"
-          >
-            <div className="mx-auto h-5 w-5 rounded-full bg-primary grid place-items-center text-primary-foreground text-[10px] font-bold">
-              {s.n}
+          { n: 3, t: "WhatsApp confirm" },
+        ].map((s, i) => (
+          <div key={s.n} className="flex items-center gap-2 flex-1">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <div className="shrink-0 h-5 w-5 rounded-full bg-primary grid place-items-center text-primary-foreground text-[10px] font-bold">
+                {s.n}
+              </div>
+              <p className="text-[10px] font-semibold text-dark-surface-foreground/90 truncate">
+                {s.t}
+              </p>
             </div>
-            <p className="mt-1 text-[10px] font-semibold text-dark-surface-foreground leading-tight">
-              {s.t}
-            </p>
+            {i < 2 && <div className="flex-1 h-px bg-white/10" />}
           </div>
         ))}
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-3 space-y-2.5">
+      <form onSubmit={handleSubmit} className="mt-4 space-y-2.5">
         <Field id="name" label="Full name" placeholder="e.g. Priya Sharma" />
         <Field id="email" label="Email address" type="email" placeholder="you@example.com" />
-        <Field
-          id="whatsapp"
-          label="WhatsApp number"
-          placeholder="+91 98xxxxxxxx"
-        />
+        <Field id="whatsapp" label="WhatsApp number" placeholder="+91 98xxxxxxxx" />
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
           <Button
             type="submit"
             variant="hero"
@@ -73,37 +73,24 @@ export function BookingForm() {
         </div>
       </form>
 
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-background text-foreground px-3 py-1 font-semibold">
-          <img src={razorpayLogo.url} alt="Razorpay" className="h-4 w-4 object-contain" />
+      {/* Trust bar */}
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-background text-foreground px-2.5 py-0.5 text-[11px] font-semibold">
+          <img src={razorpayLogo.url} alt="Razorpay" className="h-3.5 w-3.5 object-contain" />
           Razorpay
         </span>
-        <span className="inline-flex items-center gap-1.5 text-dark-surface-foreground/80">
-          <Lock className="h-3.5 w-3.5" />
+        <span className="inline-flex items-center gap-1 text-[11px] text-dark-surface-foreground/70">
+          <Lock className="h-3 w-3" />
           100% Secure
+        </span>
+        <span className="text-[11px] text-dark-surface-foreground/50">
+          UPI · VISA · Mastercard · RuPay
         </span>
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-        {["UPI", "VISA", "Mastercard", "RuPay"].map((p) => (
-          <span
-            key={p}
-            className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[10px] font-medium text-dark-surface-foreground/80"
-          >
-            {p}
-          </span>
-        ))}
-      </div>
-
-      <p className="mt-2 text-center text-[10px] text-dark-surface-foreground/70">
-        Instant confirmation on WhatsApp & email
+      <p className="mt-2 text-center text-[10px] text-dark-surface-foreground/55 leading-relaxed">
+        Instant confirmation on WhatsApp & email · Full refund if cancelled 48h before
       </p>
-      <p className="text-center text-[10px] text-dark-surface-foreground/55">
-        Full refund if you cancel 48 hours before the event.
-      </p>
-      <div className="mt-2 border-t border-white/10 pt-1.5 text-center text-[10px] text-dark-surface-foreground/50">
-        We never share your details. No spam, ever.
-      </div>
     </div>
   );
 }
@@ -121,7 +108,7 @@ function Field({
 }) {
   return (
     <div className="space-y-1">
-      <Label htmlFor={id} className="text-dark-surface-foreground text-xs font-semibold">
+      <Label htmlFor={id} className="text-dark-surface-foreground/80 text-[11px] font-semibold uppercase tracking-wider">
         {label}
       </Label>
       <Input
