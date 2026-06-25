@@ -20,37 +20,37 @@ export function BookingForm() {
   };
 
   return (
-    <div className="relative rounded-3xl bg-dark-surface/95 border border-primary/20 p-6 sm:p-7 shadow-glow">
-      <div className="flex items-center justify-center gap-2 rounded-full border border-primary/40 bg-primary/5 px-4 py-2.5 text-[11px] sm:text-xs font-bold tracking-wider text-primary">
+    <div className="relative rounded-2xl bg-dark-surface/95 border border-primary/20 p-5 sm:p-6 shadow-glow">
+      <div className="flex items-center justify-center gap-2 rounded-full border border-primary/40 bg-primary/5 px-3 py-2 text-[11px] font-bold tracking-wider text-primary">
         <Minus className="h-3 w-3" />
         ONLY · IN-PERSON · JP NAGAR, BANGALORE
       </div>
 
-      <div className="mt-3 rounded-full border border-primary/30 bg-primary/10 px-4 py-2.5 text-center text-sm font-semibold text-primary">
+      <div className="mt-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-2 text-center text-xs font-semibold text-primary">
         5 seats left
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-2.5">
+      <div className="mt-3 grid grid-cols-3 gap-2">
         {[
           { n: 1, t: "Fill your details" },
-          { n: 2, t: "Pay securely via Razorpay" },
+          { n: 2, t: "Pay via Razorpay" },
           { n: 3, t: "Get WhatsApp confirmation" },
         ].map((s) => (
           <div
             key={s.n}
-            className="rounded-2xl border border-white/10 bg-white/5 p-3 text-center"
+            className="rounded-xl border border-white/10 bg-white/5 p-2.5 text-center"
           >
-            <div className="mx-auto h-7 w-7 rounded-full bg-primary grid place-items-center text-primary-foreground text-xs font-bold">
+            <div className="mx-auto h-6 w-6 rounded-full bg-primary grid place-items-center text-primary-foreground text-[11px] font-bold">
               {s.n}
             </div>
-            <p className="mt-2 text-[11px] sm:text-xs font-semibold text-dark-surface-foreground leading-tight">
+            <p className="mt-1.5 text-[10px] sm:text-[11px] font-semibold text-dark-surface-foreground leading-tight">
               {s.t}
             </p>
           </div>
         ))}
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-4 space-y-3">
         <Field id="name" label="Full name" placeholder="e.g. Priya Sharma" />
         <Field id="email" label="Email address" type="email" placeholder="you@example.com" />
         <Field
@@ -63,7 +63,7 @@ export function BookingForm() {
           <Button
             type="submit"
             variant="hero"
-            size="xl"
+            size="lg"
             className="flex-1"
             disabled={loading}
           >
@@ -73,7 +73,7 @@ export function BookingForm() {
         </div>
       </form>
 
-      <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-background text-foreground px-3 py-1 font-semibold">
           <img src={razorpayLogo.url} alt="Razorpay" className="h-4 w-4 object-contain" />
           Razorpay
@@ -84,24 +84,24 @@ export function BookingForm() {
         </span>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+      <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
         {["UPI", "VISA", "Mastercard", "RuPay"].map((p) => (
           <span
             key={p}
-            className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-dark-surface-foreground/80"
+            className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-[10px] font-medium text-dark-surface-foreground/80"
           >
             {p}
           </span>
         ))}
       </div>
 
-      <p className="mt-4 text-center text-xs text-dark-surface-foreground/70">
+      <p className="mt-3 text-center text-[11px] text-dark-surface-foreground/70">
         You'll get confirmation instantly on WhatsApp & email
       </p>
-      <p className="mt-1 text-center text-[11px] text-dark-surface-foreground/55">
+      <p className="mt-1 text-center text-[10px] text-dark-surface-foreground/55">
         Full refund if you cancel 48 hours before the event.
       </p>
-      <div className="mt-4 border-t border-white/10 pt-3 text-center text-[11px] text-dark-surface-foreground/50">
+      <div className="mt-3 border-t border-white/10 pt-2 text-center text-[10px] text-dark-surface-foreground/50">
         We never share your details. No spam, ever.
       </div>
     </div>
