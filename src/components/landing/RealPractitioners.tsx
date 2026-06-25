@@ -71,7 +71,7 @@ export function RealPractitioners() {
                 }}
               />
 
-              <div className="relative h-32 w-full max-w-[280px]" style={{ perspective: 2000, transformStyle: "preserve-3d" }}>
+              <div className="relative h-28 w-full max-w-[280px]">
                 {platforms.map((p, i) => {
                   const Icon = p.icon;
                   // Negative delay so cards start already staggered around the cycle
@@ -79,8 +79,8 @@ export function RealPractitioners() {
                   return (
                     <div
                       key={p.name}
-                      className="animate-card-stack absolute inset-x-0 bottom-0 flex items-center gap-3 rounded-xl border border-white/10 bg-white/95 px-4 py-3 shadow-2xl"
-                      style={{ animationDelay: `${delay}s`, willChange: "transform, opacity", transformStyle: "preserve-3d" }}
+                      className="animate-card-stack absolute inset-x-0 bottom-0 flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white px-4 py-3 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.25)]"
+                      style={{ animationDelay: `${delay}s`, willChange: "transform, opacity" }}
                     >
                       <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${p.iconBg}`}>
                         <Icon className="h-5 w-5 text-white" strokeWidth={2.5} fill="currentColor" />
