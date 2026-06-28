@@ -11,6 +11,7 @@ import { ToolsGrid } from "@/components/landing/ToolsGrid";
 import { SkillStack } from "@/components/landing/SkillStack";
 import { Mentor } from "@/components/landing/Mentor";
 import { MentorBooking } from "@/components/landing/MentorBooking";
+import { BonusResources } from "@/components/landing/BonusResources";
 import { WorkshopFor } from "@/components/landing/WorkshopFor";
 import { Venue } from "@/components/landing/Venue";
 
@@ -47,6 +48,7 @@ function Index() {
         <SkillStack />
         <Mentor />
         <MentorBooking />
+        <BonusResources />
         <WorkshopFor />
         <Venue />
         <FAQ />
