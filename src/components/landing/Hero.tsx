@@ -13,9 +13,8 @@ export function Hero() {
 
         <div className="relative grid lg:grid-cols-[1.35fr_1fr] gap-6 lg:gap-10 items-center">
           <div className="flex flex-col justify-center h-full">
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 text-primary-foreground border border-primary/30 px-2.5 py-0.5 text-[11px] font-medium w-fit">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-              Live Workshop · Limited Seats
+            <span className="inline-flex items-center rounded-full bg-transparent text-primary border border-primary/50 px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] uppercase w-fit">
+              Offline Seminar — Bangalore
             </span>
 
             <div className="mt-5 space-y-4">
