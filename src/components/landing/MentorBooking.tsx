@@ -2,7 +2,7 @@ import { CheckCircle2 } from "lucide-react";
 import { BookingForm } from "./BookingForm";
 
 const benefits = [
-  "Run high-performing Meta ads from day one",
+  "Run high-performing Meta Ads from day one",
   "Set up Meta Business Suite & Ads Manager step by step",
   "Target the right audience and lower your cost per lead",
   "Write scroll-stopping ad copy with AI tools",
