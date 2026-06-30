@@ -2,7 +2,7 @@ import { CheckCircle2 } from "lucide-react";
 import { BookingForm } from "./BookingForm";
 
 const benefits = [
-  "Run high-performing Meta ads from day one",
+  "Run high-performing Meta Ads from day one",
   "Set up Meta Business Suite & Ads Manager step by step",
   "Target the right audience and lower your cost per lead",
   "Write scroll-stopping ad copy with AI tools",
@@ -27,7 +27,7 @@ export function MentorBooking() {
               What You'll Walk Away With
             </span>
             <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.1] text-dark-surface-foreground">
-              Everything you need to launch your first <span className="text-accent">Meta ad</span>.
+              Everything you need to launch your first <span className="text-accent">Meta Ad</span>.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-dark-surface-foreground/75 max-w-xl leading-relaxed">
               A hands-on 3-hour workshop that takes you from zero to running profitable ad campaigns\u00a0 no prior experience needed.
