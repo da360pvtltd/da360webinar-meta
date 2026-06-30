@@ -52,9 +52,9 @@ export function RealPractitioners() {
               </div>
 
               <h2 className="font-display text-3xl font-extrabold leading-tight tracking-tight text-dark-surface-foreground md:text-4xl">
-                Learn Ads from{" "}
+                Learn Meta Ads from{" "}
                 <span className="bg-gradient-to-r from-primary to-ruby-dark bg-clip-text text-transparent">
-                  Practitioners Spending Real Budgets
+                  Practitioners Managing Real Ad Budgets
                 </span>
                 , not Course Sellers
               </h2>
