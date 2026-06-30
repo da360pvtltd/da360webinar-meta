@@ -12,7 +12,7 @@ const testimonials = [
     img: "https://confirmation.digitalacademy360.com/da360-admin/images/students/amala-sharika.png",
   },
   {
-    quote: "Super practical, zero fluff. We actually built campaigns live in the session — no theory dumps. Best 3 hours I've spent on my marketing skills.",
+    quote: "Super practical, zero fluff. We actually built campaigns live in the session,\u00a0 no theory dumps. Best 3 hours I've spent on my marketing skills.",
     name: "Khushi Surana",
     role: "Freelance Marketer",
     img: "https://confirmation.digitalacademy360.com/da360-admin/images/students/khushi-surana.png",
