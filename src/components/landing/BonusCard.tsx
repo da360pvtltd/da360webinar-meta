@@ -17,7 +17,7 @@ export function BonusCard() {
                 <span className="text-xs text-muted-foreground line-through">Worth ₹1999</span>
               </div>
               <h3 className="mt-1.5 text-lg sm:text-xl font-bold">Career Digital Playbook</h3>
-              <p className="text-sm text-muted-foreground">Hand-delivered at the venue</p>
+              <p className="text-sm text-muted-foreground whitespace-pre-wrap">Hand-delivered to you at the workshop.&nbsp;{"\n\n\n"}</p>
             </div>
           </div>
           <a
