@@ -46,7 +46,7 @@ export function MentorBooking() {
             </ul>
           </div>
 
-          <div className="relative h-full flex">
+          <div className="relative h-full flex w-full">
             <BookingForm className="h-full flex flex-col" />
           </div>
         </div>
