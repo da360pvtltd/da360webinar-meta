@@ -8,7 +8,7 @@ const benefits = [
   "Write scroll-stopping ad copy with AI tools",
   "Read analytics and scale winning campaigns",
   "Avoid the costly mistakes most beginners make",
-  "Get the Career Digital Playbook (worth ₹999) free",
+  "Get the Career Digital Playbook (worth ₹1999) free",
   "Lifetime access to workshop community",
 ];
 
