@@ -18,7 +18,7 @@ export function BonusResources() {
             You Get All Of This For <span className="text-primary">FREE</span> 👇
           </h2>
           <p className="mt-3 text-sm sm:text-base text-muted-foreground">
-            (Yes…the proven toolkit practitioners use to run profitable Meta ads — at absolutely no cost)
+            Yes, the proven toolkit practitioners use to run profitable Meta ads, at absolutely no extra cost.
           </p>
           <h3 className="mt-6 text-lg sm:text-xl font-bold">
             Bonus Resources Included With Your Seat
