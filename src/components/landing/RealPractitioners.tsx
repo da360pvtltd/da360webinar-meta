@@ -71,7 +71,7 @@ export function RealPractitioners() {
                 }}
               />
 
-              <div className="relative h-28 w-full max-w-[280px]">
+              <div className="relative h-20 w-full max-w-[280px] overflow-hidden">
                 {platforms.map((p, i) => {
                   const Icon = p.icon;
                   // Negative delay so cards start already staggered around the cycle
