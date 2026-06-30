@@ -15,7 +15,7 @@ export function VideoSection() {
         </p>
 
         <div className="mt-8 flex justify-center items-center">
-          <div className="relative h-[min(80vh,100vw)] aspect-[9/16] rounded-3xl overflow-hidden ring-1 ring-border shadow-2xl bg-black">
+          <div className="relative w-full max-w-5xl aspect-[16/9] rounded-3xl overflow-hidden ring-1 ring-border shadow-2xl bg-black">
             <video
               src={workshopIntro.url}
               controls
