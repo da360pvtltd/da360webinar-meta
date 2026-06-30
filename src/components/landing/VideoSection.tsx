@@ -14,14 +14,16 @@ export function VideoSection() {
           A quick walkthrough from your mentor on what this workshop covers and who it's for.
         </p>
 
-        <div className="mt-8 relative aspect-video rounded-3xl overflow-hidden ring-1 ring-border shadow-2xl bg-black">
-          <video
-            src={workshopIntro.url}
-            controls
-            playsInline
-            preload="metadata"
-            className="absolute inset-0 h-full w-full object-contain"
-          />
+        <div className="mt-8 flex justify-center items-center">
+          <div className="relative h-[min(80vh,100vw)] aspect-[9/16] rounded-3xl overflow-hidden ring-1 ring-border shadow-2xl bg-black">
+            <video
+              src={workshopIntro.url}
+              controls
+              playsInline
+              preload="metadata"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>
