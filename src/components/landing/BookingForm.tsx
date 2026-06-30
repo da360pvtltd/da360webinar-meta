@@ -117,7 +117,7 @@ function Field({
         type={type}
         placeholder={placeholder}
         required
-        className="h-10 rounded-xl border-white/10 bg-white/5 text-dark-surface-foreground placeholder:text-dark-surface-foreground/40 focus-visible:ring-primary"
+        className="h-12 sm:h-14 rounded-xl border-white/10 bg-white/5 text-dark-surface-foreground placeholder:text-dark-surface-foreground/40 focus-visible:ring-primary"
       />
     </div>
   );
