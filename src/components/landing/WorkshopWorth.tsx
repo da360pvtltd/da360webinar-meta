@@ -12,7 +12,7 @@ export function WorkshopWorth() {
           A Workshop Worth Your Time. Guaranteed
         </h2>
         <p className="mt-3 text-muted-foreground text-base sm:text-lg">
-          No strings attached — just pure learning
+          
         </p>
 
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
