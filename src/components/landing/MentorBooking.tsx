@@ -21,7 +21,7 @@ export function MentorBooking() {
         <div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-accent/20 blur-3xl pointer-events-none" />
 
         <div className="relative grid lg:grid-cols-2 gap-10 items-stretch">
-          <div>
+          <div className="flex flex-col justify-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 text-primary-foreground border border-primary/30 px-3 py-1 text-xs font-medium">
               <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
               What You'll Walk Away With
@@ -46,8 +46,8 @@ export function MentorBooking() {
             </ul>
           </div>
 
-          <div className="relative">
-            <BookingForm />
+          <div className="relative h-full flex">
+            <BookingForm className="h-full flex flex-col" />
           </div>
         </div>
       </div>
