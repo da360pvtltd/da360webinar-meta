@@ -3,7 +3,7 @@ import { CheckSquare } from "lucide-react";
 const resources = [
   "Meta Ads Checklist a step-by-step launch checklist for your first campaign",
   "Optimisation Checklist Template weekly checks to lower CPL and scale winners",
-  "Reporting Template — a ready-made sheet to report ad performance like a pro",
+  "Reporting Template\u00a0 a ready-made sheet to report ad performance like a pro",
   "Creative Prompt Pack — proven AI prompts for scroll-stopping ad copy & creatives",
   "Meta Ads Blueprint — the exact framework practitioners use to spend real budgets",
 ];
