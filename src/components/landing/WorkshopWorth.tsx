@@ -1,5 +1,5 @@
 const steps = [
-  { step: "STEP 1", title: "Register and attend\u00a0" },
+  { step: "STEP 1", title: "Register and Attend\u00a0" },
   { step: "STEP 2", title: "Dive into hands-on, practical learning" },
   { step: "STEP 3", title: "Walk away with real, actionable value" },
 ];
