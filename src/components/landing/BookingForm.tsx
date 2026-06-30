@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -7,7 +8,7 @@ import { toast } from "sonner";
 import { PriceTag } from "./PriceTag";
 import razorpayLogo from "@/assets/razorpay-logo.png.asset.json";
 
-export function BookingForm() {
+export function BookingForm({ className }: { className?: string }) {
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -20,7 +21,7 @@ export function BookingForm() {
   };
 
   return (
-    <div className="relative rounded-2xl bg-dark-surface/95 border border-primary/20 p-4 sm:p-5 shadow-glow">
+    <div className={cn("relative rounded-2xl bg-dark-surface/95 border border-primary/20 p-4 sm:p-5 shadow-glow h-full flex flex-col", className)}>
       {/* Top status bar — single row */}
       <div className="flex items-center justify-between gap-2 rounded-xl border border-primary/30 bg-primary/10 px-3 py-2">
         <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-primary">
@@ -54,7 +55,7 @@ export function BookingForm() {
         ))}
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-4 space-y-2.5">
+      <form onSubmit={handleSubmit} className="mt-4 flex-1 flex flex-col justify-between gap-3">
         <Field id="name" label="Full name" placeholder="e.g. Priya Sharma" />
         <Field id="email" label="Email address" type="email" placeholder="you@example.com" />
         <Field id="whatsapp" label="WhatsApp number" placeholder="+91 98xxxxxxxx" />
@@ -116,7 +117,7 @@ function Field({
         type={type}
         placeholder={placeholder}
         required
-        className="h-10 rounded-xl border-white/10 bg-white/5 text-dark-surface-foreground placeholder:text-dark-surface-foreground/40 focus-visible:ring-primary"
+        className="h-12 sm:h-14 rounded-xl border-white/10 bg-white/5 text-dark-surface-foreground placeholder:text-dark-surface-foreground/40 focus-visible:ring-primary"
       />
     </div>
   );
