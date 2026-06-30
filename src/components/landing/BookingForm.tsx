@@ -17,6 +17,7 @@ export function BookingForm({ className }: { className?: string }) {
     setTimeout(() => {
       setLoading(false);
       toast.success("Seat reserved! Redirecting to payment...");
+      window.location.href = "https://rzp.io/rzp/da360-meta-ads";
     }, 800);
   };
 
