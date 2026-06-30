@@ -52,8 +52,9 @@ export function BonusResources() {
               <span className="shrink-0 grid place-items-center h-7 w-7 rounded-md bg-foreground text-background">
                 <CheckSquare className="h-4 w-4" />
               </span>
-              <p className="text-sm leading-snug">
-                <span className="font-semibold">{r.title}</span>{" "}
+              <p className="text-sm leading-snug whitespace-pre-wrap">
+                <span className="font-semibold">{r.title}</span>
+                {["Meta Ads Checklist", "Creative Prompt Pack"].includes(r.title) ? "\n" : "\u00a0\n"}
                 {r.description}
               </p>
             </li>
