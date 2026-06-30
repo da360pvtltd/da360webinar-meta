@@ -90,7 +90,7 @@ export function BookingForm({ className }: { className?: string }) {
       </div>
 
       <p className="mt-2 text-center text-[10px] text-dark-surface-foreground/55 leading-relaxed">
-        Instant confirmation on WhatsApp & email · Full refund if cancelled 48h before
+        Instant confirmation on WhatsApp & Email · Full refund if cancelled at least 48 hrs before
       </p>
     </div>
   );
