@@ -21,7 +21,7 @@ export function BookingForm({ className }: { className?: string }) {
   };
 
   return (
-    <div className={cn("relative rounded-2xl bg-dark-surface/95 border border-primary/20 p-4 sm:p-5 shadow-glow h-full flex flex-col", className)}>
+    <div className={cn("relative w-full rounded-2xl bg-dark-surface/95 border border-primary/20 p-4 sm:p-5 shadow-glow h-full flex flex-col", className)}>
       {/* Top status bar — single row */}
       <div className="flex items-center justify-between gap-2 rounded-xl border border-primary/30 bg-primary/10 px-3 py-2">
         <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-primary">
