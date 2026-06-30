@@ -20,7 +20,7 @@ export function VideoSection() {
             controls
             playsInline
             preload="metadata"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-contain"
           />
         </div>
       </div>
