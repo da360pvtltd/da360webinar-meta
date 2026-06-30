@@ -43,7 +43,7 @@ function Index() {
         <RealPractitioners />
         <WorkshopWorth />
         <SocialProof />
-        <Testimonial />
+        <Testimonial /> 
         <ToolsGrid />
         <SkillStack />
         <Mentor />
