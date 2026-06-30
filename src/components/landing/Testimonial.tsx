@@ -18,7 +18,7 @@ const testimonials = [
     img: "https://confirmation.digitalacademy360.com/da360-admin/images/students/khushi-surana.png",
   },
   {
-    quote: "I finally understand how Meta Ads actually work — audiences, creatives, budgets, the whole funnel. Confident enough now to run ads for clients.",
+    quote: "I finally understand how Meta Ads actually work audiences, creatives, budgets, the whole funnel. Confident enough now to run ads for clients.",
     name: "Krithik Kumar",
     role: "Marketing Consultant",
     img: "https://confirmation.digitalacademy360.com/da360-admin/images/students/krithik-kumar.png",
