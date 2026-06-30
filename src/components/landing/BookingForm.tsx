@@ -6,19 +6,120 @@ import { Label } from "@/components/ui/label";
 import { Lock, MapPin, Flame } from "lucide-react";
 import { toast } from "sonner";
 import { PriceTag } from "./PriceTag";
-import razorpayLogo from "@/assets/razorpay-logo.png.asset.json";
+import razorpayLogo from "@/assets/razorpay-logo.png";
 
 export function BookingForm({ className }: { className?: string }) {
   const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const validateForm = ({
+    name,
+    email,
+    whatsapp,
+  }: {
+    name: string;
+    email: string;
+    whatsapp: string;
+  }) => {
+    if (!name.trim()) return "Name is required";
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(email)) {
+      return "Enter a valid email";
+    }
+
+    const phoneRegex = /^[6-9]\d{9}$/;
+
+    if (!phoneRegex.test(whatsapp)) {
+      return "Enter a valid WhatsApp number";
+    }
+
+    return null;
+  };
+
+  const getUTMParams = () => {
+    const params = new URLSearchParams(window.location.search);
+
+    return {
+      utm_source: params.get("utm_source") || "",
+      utm_medium: params.get("utm_medium") || "",
+      utm_campaign: params.get("utm_campaign") || "",
+      utm_term: params.get("utm_term") || "",
+      utm_content: params.get("utm_content") || "",
+    };
+  };
+
+  const getIP = async () => {
+    try {
+      const res = await fetch("https://api.ipify.org?format=json");
+      const data = await res.json();
+      return data.ip;
+    } catch {
+      return "";
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     setLoading(true);
-    setTimeout(() => {
+
+    const formData = new FormData(e.currentTarget);
+
+    const values = {
+      name: String(formData.get("name") || ""),
+      email: String(formData.get("email") || ""),
+      whatsapp: String(formData.get("whatsapp") || ""),
+    };
+
+    const error = validateForm(values);
+
+    if (error) {
+      toast.error(error);
       setLoading(false);
-      toast.success("Seat reserved! Redirecting to payment...");
-      window.location.href = "https://rzp.io/rzp/da360-meta-ads";
-    }, 800);
+      return;
+    }
+
+    const ip = await getIP();
+
+    const payload = {
+      name: values.name,
+      email: values.email,
+      phone: values.whatsapp,
+
+      ...getUTMParams(),
+
+      ip,
+      userAgent: navigator.userAgent,
+    };
+
+    console.log("Payload:", payload);
+
+    try {
+      const response = await fetch(
+        "https://script.google.com/macros/s/AKfycbwmzHaUxqwn6bQ2o5sjoOTHyvEKnBwPj9OORP51QPGZhIs3ukYzsJLN-PSZC-7OSUzE/exec",
+        {
+          method: "POST",
+          body: new URLSearchParams(payload as Record<string, string>),
+        }
+      );
+
+      const data = await response.json();
+
+      if (data.success) {
+        toast.success("Seat reserved! Redirecting to payment...");
+
+        // window.location.href =
+        //   "https://rzp.io/rzp/da360-meta-ads";
+      } else {
+        toast.error("Submission failed.");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Something went wrong.");
+    }
+
+    setLoading(false);
   };
 
   return (
@@ -57,9 +158,9 @@ export function BookingForm({ className }: { className?: string }) {
       </div>
 
       <form onSubmit={handleSubmit} className="mt-4 flex-1 flex flex-col justify-between gap-3">
-        <Field id="name" label="Full name" placeholder="e.g. Priya Sharma" />
-        <Field id="email" label="Email address" type="email" placeholder="you@example.com" />
-        <Field id="whatsapp" label="WhatsApp number" placeholder="+91 98xxxxxxxx" />
+        <Field id="name" name="name" label="Full name" placeholder="e.g. Priya Sharma" />
+        <Field id="email" name="email" label="Email address" type="email" placeholder="you@example.com" />
+        <Field id="whatsapp" name="whatsapp" label="WhatsApp number" placeholder="+91 98xxxxxxxx" />
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
           <Button
@@ -78,7 +179,7 @@ export function BookingForm({ className }: { className?: string }) {
       {/* Trust bar */}
       <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-background text-foreground px-2.5 py-0.5 text-[11px] font-semibold">
-          <img src={razorpayLogo.url} alt="Razorpay" className="h-3.5 w-3.5 object-contain" />
+          <img src={razorpayLogo} alt="Razorpay" className="h-3.5 w-3.5 object-contain" />
           Razorpay
         </span>
         <span className="inline-flex items-center gap-1 text-[11px] text-dark-surface-foreground/70">
@@ -99,11 +200,13 @@ export function BookingForm({ className }: { className?: string }) {
 
 function Field({
   id,
+  name,
   label,
   type = "text",
   placeholder,
 }: {
   id: string;
+  name: string;
   label: string;
   type?: string;
   placeholder?: string;
@@ -113,8 +216,10 @@ function Field({
       <Label htmlFor={id} className="text-dark-surface-foreground/80 text-[11px] font-semibold uppercase tracking-wider">
         {label}
       </Label>
+
       <Input
         id={id}
+        name={name}
         type={type}
         placeholder={placeholder}
         required

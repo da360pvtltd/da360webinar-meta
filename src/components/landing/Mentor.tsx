@@ -1,6 +1,6 @@
-import mentorAsset from "@/assets/mentor-cropped.png.asset.json";
+import mentorAsset from "@/assets/satya.jpeg";
 
-const mentorPortrait = mentorAsset.url;
+const mentorPortrait = mentorAsset;
 
 const stats = [
   { value: "5Cr+", label: "Budget Spent" },
@@ -17,7 +17,7 @@ export function Mentor() {
 
         <div className="mt-10 grid lg:grid-cols-2 gap-10 items-stretch">
           <div className="rounded-3xl bg-secondary border border-border p-4 h-full">
-            <div className="h-full min-h-[420px] rounded-2xl overflow-hidden bg-cream">
+            <div className="h-full min-h-[320px] rounded-2xl overflow-hidden bg-cream">
               <img
                 src={mentorPortrait}
                 alt="Sathiyaseelan S - your workshop mentor"

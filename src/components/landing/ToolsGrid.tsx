@@ -1,5 +1,5 @@
-import canvaAsset from "@/assets/canva.png.asset.json";
-import chatgptAsset from "@/assets/chatgpt.png.asset.json";
+import canvaAsset from "@/assets/canva.png";
+import chatgptAsset from "@/assets/chatgpt.png";
 
 type Tool = {
   name: string;
@@ -23,14 +23,14 @@ const tools: Tool[] = [
     name: "Canva",
     tagline: "Creative Design",
     description: "Build scroll-stopping creatives, carousels, and story ads without a design team.",
-    logo: canvaAsset.url,
+    logo: canvaAsset,
     accent: "accent",
   },
   {
     name: "ChatGPT",
     tagline: "AI Writing & Strategy",
     description: "Draft ad copy, brainstorm angles, and refine your campaign messaging in seconds.",
-    logo: chatgptAsset.url,
+    logo: chatgptAsset,
     accent: "dark",
   },
   {

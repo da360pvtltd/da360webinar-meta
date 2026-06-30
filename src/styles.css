@@ -185,3 +185,65 @@
 @utility animate-card-stack {
   animation: card-stack-cycle 16s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
+
+/* ===== Thank-you page ===== */
+.ty-page {
+  min-height: 100vh;
+  background: #0A0A0A;
+  color: #fff;
+  padding: 96px 24px 64px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.ty-card {
+  width: 100%;
+  max-width: 640px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 40px;
+}
+.ty-check {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--da-neon, #FF0033); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+  box-shadow: 0 0 30px rgba(255,0,51,0.4);
+}
+.ty-kicker {
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--da-neon, #FF0033); margin-bottom: 12px;
+}
+.ty-card h1 { font-size: 36px; line-height: 1.15; margin: 0 0 16px; font-family: var(--display); font-weight: 800; font-style: italic; letter-spacing: -0.02em; }
+.ty-sub { color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.6; margin: 0 0 28px; }
+.ty-details {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 28px;
+}
+.ty-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.08);
+  font-size: 14px;
+}
+.ty-row:last-child { border-bottom: none; }
+.ty-row span { color: rgba(255,255,255,0.6); padding-right: 30px; }
+.ty-row strong { color: #fff; font-weight: 500; }
+.ty-next h3 { font-size: 16px; margin: 0 0 12px; }
+.ty-next ol { padding-left: 18px; color: rgba(255,255,255,0.75); font-size: 14px; line-height: 1.7; }
+.ty-next a { color: var(--da-neon, #FF0033); text-decoration: underline; }
+.ty-actions {
+  display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+  margin-top: 28px;
+}
+.ty-back { color: rgba(255,255,255,0.6); font-size: 14px; text-decoration: none; }
+.ty-back:hover { color: #fff; }
+@media (max-width: 600px) {
+  .ty-page { padding: 64px 16px 48px; }
+  .ty-card { padding: 28px 22px; }
+  .ty-card h1 { font-size: 28px; }
+}
