@@ -1,12 +1,30 @@
 import { CheckSquare } from "lucide-react";
 
 const resources = [
-  "Meta Ads Checklist a step-by-step launch checklist for your first campaign",
-  "Optimisation Checklist Template weekly checks to lower CPL and scale winners",
-  "Reporting Template\u00a0 a ready-made sheet to report ad performance like a pro",
-  "Creative Prompt Pack proven AI prompts for scroll-stopping ad copy & creatives",
-  "Meta Ads Blueprint\u00a0 the exact framework practitioners use to spend real budgets",
-  "AI Tools Cheatsheet the exact ChatGPT, Canva & Meta AI tools to build campaigns faster",
+  {
+    title: "Meta Ads Checklist",
+    description: "A step-by-step launch checklist for your first campaign.",
+  },
+  {
+    title: "Optimization Checklist Template",
+    description: "Weekly checks to lower your CPL and scale winning campaigns.",
+  },
+  {
+    title: "Reporting Template",
+    description: "A ready-made reporting sheet for tracking ad performance like a pro.",
+  },
+  {
+    title: "Creative Prompt Pack",
+    description: "Proven AI prompts for creating scroll-stopping ad copy and creatives.",
+  },
+  {
+    title: "Meta Ads Blueprint",
+    description: "The exact framework practitioners use to manage real advertising budgets.",
+  },
+  {
+    title: "AI Tools Cheatsheet",
+    description: "The exact ChatGPT, Canva & Meta AI tools to build campaigns faster",
+  },
 ];
 
 export function BonusResources() {
@@ -28,13 +46,16 @@ export function BonusResources() {
         <ul className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {resources.map((r) => (
             <li
-              key={r}
+              key={r.title}
               className="flex items-start gap-3 rounded-2xl bg-background border border-border px-4 py-4 shadow-sm"
             >
               <span className="shrink-0 grid place-items-center h-7 w-7 rounded-md bg-foreground text-background">
                 <CheckSquare className="h-4 w-4" />
               </span>
-              <p className="text-sm leading-snug">{r}</p>
+              <p className="text-sm leading-snug">
+                <span className="font-semibold">{r.title}</span>{" "}
+                {r.description}
+              </p>
             </li>
           ))}
         </ul>
@@ -42,3 +63,4 @@ export function BonusResources() {
     </section>
   );
 }
+
