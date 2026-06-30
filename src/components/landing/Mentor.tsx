@@ -41,10 +41,10 @@ export function Mentor() {
             </div>
 
             <p>
-              Performance Marketing Specialist with proven expertise in driving sales, app installs, and lead generation across diverse industries. Over the past <strong className="text-foreground">3 years</strong>, I've managed and optimized high-budget campaigns exceeding <strong className="text-foreground">₹5Cr per month</strong>, consistently maximizing ROAS.
+              Performance Marketing Specialist with proven expertise in driving sales, app installs, and lead generation across multiple industries. Over the past <strong className="text-foreground">three years</strong>, I've managed and optimized campaigns with monthly ad spends exceeding <strong className="text-foreground">₹5 crore</strong>, consistently maximizing ROAS.
             </p>
             <p>
-              My core strength lies in <strong className="text-foreground">Google Ads</strong> and <strong className="text-foreground">Meta Ads</strong>, where I craft data-driven strategies, execute high-impact campaigns, and scale winning results for sustained growth.
+              My core strength lies in <strong className="text-foreground">Google Ads</strong> and <strong className="text-foreground">Meta Ads</strong>, where I develop data-driven strategies, execute high-impact campaigns, and scale winning campaigns for sustainable growth.
             </p>
 
             <div>
