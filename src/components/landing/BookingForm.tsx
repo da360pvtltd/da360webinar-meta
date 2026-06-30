@@ -39,7 +39,7 @@ export function BookingForm({ className }: { className?: string }) {
         {[
           { n: 1, t: "Fill details" },
           { n: 2, t: "Pay via Razorpay" },
-          { n: 3, t: "WhatsApp confirm" },
+          { n: 3, t: "WhatsApp confirmation" },
         ].map((s, i) => (
           <div key={s.n} className="flex items-center gap-2 flex-1">
             <div className="flex items-center gap-1.5 min-w-0">
