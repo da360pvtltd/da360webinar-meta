@@ -5,7 +5,7 @@ const resources = [
   "Optimisation Checklist Template weekly checks to lower CPL and scale winners",
   "Reporting Template\u00a0 a ready-made sheet to report ad performance like a pro",
   "Creative Prompt Pack proven AI prompts for scroll-stopping ad copy & creatives",
-  "Meta Ads Blueprint — the exact framework practitioners use to spend real budgets",
+  "Meta Ads Blueprint\u00a0 the exact framework practitioners use to spend real budgets",
 ];
 
 export function BonusResources() {
