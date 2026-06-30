@@ -30,7 +30,7 @@ export function MentorBooking() {
               Everything you need to launch your first <span className="text-accent">Meta ad</span>.
             </h2>
             <p className="mt-4 text-base sm:text-lg text-dark-surface-foreground/75 max-w-xl leading-relaxed">
-              A hands-on 3-hour workshop that takes you from zero to running profitable ad campaigns — no prior experience needed.
+              A hands-on 3-hour workshop that takes you from zero to running profitable ad campaigns\u00a0 no prior experience needed.
             </p>
 
             <ul className="mt-7 grid sm:grid-cols-2 gap-3">
