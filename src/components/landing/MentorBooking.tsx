@@ -14,16 +14,16 @@ const benefits = [
 
 export function MentorBooking() {
   return (
-    <section id="reserve" className="px-4 lg:px-8 py-12 lg:py-16">
-      <div className="mx-auto max-w-7xl relative overflow-hidden rounded-3xl bg-gradient-dark text-dark-surface-foreground p-6 sm:p-10 lg:p-14">
+    <section id="reserve" className="px-3 sm:px-4 lg:px-8 py-12 lg:py-16">
+      <div className="mx-auto max-w-7xl relative overflow-hidden rounded-3xl bg-gradient-dark text-dark-surface-foreground p-4 sm:p-10 lg:p-14">
         <div className="absolute inset-0 grid-pattern opacity-70 pointer-events-none" />
         <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-primary/30 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-accent/20 blur-3xl pointer-events-none" />
 
         <div className="relative grid lg:grid-cols-2 gap-10 items-stretch">
           <div className="flex flex-col justify-center">
-            <span className="inline-flex items-center gap-2 rounded-full bg-primary/15 text-primary-foreground border border-primary/30 px-3 py-1 text-xs font-medium">
-              <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/15 text-primary-foreground border border-primary/30 px-2 py-0.5 text-[10px] font-medium w-fit">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
               What You'll Walk Away With
             </span>
             <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-bold leading-[1.1] text-dark-surface-foreground">

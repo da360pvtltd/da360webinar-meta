@@ -93,8 +93,6 @@ export function BookingForm({ className }: { className?: string }) {
       userAgent: navigator.userAgent,
     };
 
-    console.log("Payload:", payload);
-
     try {
       const response = await fetch(
         "https://script.google.com/macros/s/AKfycbwmzHaUxqwn6bQ2o5sjoOTHyvEKnBwPj9OORP51QPGZhIs3ukYzsJLN-PSZC-7OSUzE/exec",
@@ -123,41 +121,42 @@ export function BookingForm({ className }: { className?: string }) {
   };
 
   return (
-    <div className={cn("relative w-full rounded-2xl bg-dark-surface/95 border border-primary/20 p-4 sm:p-5 shadow-glow h-full flex flex-col", className)}>
-      {/* Top status bar — single row */}
-      <div className="flex items-center justify-between gap-2 rounded-xl border border-primary/30 bg-primary/10 px-3 py-2">
+    <div className={cn("relative w-full rounded-2xl bg-dark-surface/95 border border-primary/20 p-3 sm:p-5 shadow-glow h-full flex flex-col", className)}>
+      {/* Top status bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 rounded-xl border border-primary/30 bg-primary/10 px-3 py-2">
         <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-primary">
-          <MapPin className="h-3 w-3" />
-          IN-PERSON · JP NAGAR, BLR
+          <MapPin className="h-3 w-3 shrink-0" />
+          <span className="truncate">IN-PERSON · JP NAGAR, BLR</span>
         </span>
         <span className="inline-flex items-center gap-1 text-[10px] font-bold text-primary">
-          <Flame className="h-3 w-3" />
+          <Flame className="h-3 w-3 shrink-0" />
           5 seats left
         </span>
       </div>
 
       {/* Steps */}
-      <div className="mt-3 flex items-center gap-2">
+      <div className="mt-3 flex items-center gap-1.5">
         {[
-          { n: 1, t: "Fill details" },
-          { n: 2, t: "Pay via Razorpay" },
-          { n: 3, t: "WhatsApp confirmation" },
+          { n: 1, t: "Fill details", s: "Details" },
+          { n: 2, t: "Pay via Razorpay", s: "Pay" },
+          { n: 3, t: "WhatsApp confirmation", s: "Confirm" },
         ].map((s, i) => (
-          <div key={s.n} className="flex items-center gap-2 flex-1">
+          <div key={s.n} className="flex items-center gap-1.5 flex-1 min-w-0">
             <div className="flex items-center gap-1.5 min-w-0">
               <div className="shrink-0 h-5 w-5 rounded-full bg-primary grid place-items-center text-primary-foreground text-[10px] font-bold">
                 {s.n}
               </div>
-              <p className="text-[10px] font-semibold text-dark-surface-foreground/90 truncate">
-                {s.t}
+              <p className="text-[10px] font-semibold text-dark-surface-foreground/90 truncate" title={s.t}>
+                <span className="sm:hidden">{s.s}</span>
+                <span className="hidden sm:inline">{s.t}</span>
               </p>
             </div>
-            {i < 2 && <div className="flex-1 h-px bg-white/10" />}
+            {i < 2 && <div className="flex-1 h-px bg-white/10 min-w-[6px]" />}
           </div>
         ))}
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-4 flex-1 flex flex-col justify-between gap-3">
+      <form onSubmit={handleSubmit} className="mt-4 flex flex-col justify-start gap-3">
         <Field id="name" name="name" label="Full name" placeholder="e.g. Priya Sharma" />
         <Field id="email" name="email" label="Email address" type="email" placeholder="you@example.com" />
         <Field id="whatsapp" name="whatsapp" label="WhatsApp number" placeholder="+91 98xxxxxxxx" />
@@ -177,13 +176,13 @@ export function BookingForm({ className }: { className?: string }) {
       </form>
 
       {/* Trust bar */}
-      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-xs">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-background text-foreground px-2.5 py-0.5 text-[11px] font-semibold">
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-x-2 gap-y-1.5 text-xs">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-background text-foreground px-2 py-0.5 text-[11px] font-semibold">
           <img src={razorpayLogo} alt="Razorpay" className="h-3.5 w-3.5 object-contain" />
           Razorpay
         </span>
         <span className="inline-flex items-center gap-1 text-[11px] text-dark-surface-foreground/70">
-          <Lock className="h-3 w-3" />
+          <Lock className="h-3 w-3 shrink-0" />
           100% Secure
         </span>
         <span className="text-[11px] text-dark-surface-foreground/50">
