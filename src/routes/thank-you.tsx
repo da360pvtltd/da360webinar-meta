@@ -47,15 +47,6 @@ function ThankYou() {
           This is a reminder that you are scheduled to attend the Meta ads  workshop on 11th July at 10:00 AM at Digital Academy 360, JP Nagar.
         </p>
 
-        <div className="ty-next">
-          <h3>Please note the following before attending:</h3>
-          <ol>
-            <li>Bring your laptop, as the session includes live, hands-on activities.</li>
-            <li>You will learn how to set up campaigns, generate leads, and scale a business using Meta Ads.</li>
-            <li>If you have any questions related to Meta Ads or digital marketing that you want addressed during the session, write them down and bring them with you.</li>
-          </ol>
-        </div>
-
         {/* ── Video ── */}
         <div style={{ width: '100%', margin: '1.5rem 0' }}>
           <div className="relative rounded-2xl overflow-hidden group">
@@ -82,6 +73,16 @@ function ThankYou() {
 </strong></div>
           <div className="ty-row"><strong>Please arrive a few minutes before the scheduled start time.</strong></div>
         </div>
+
+        <div className="ty-next">
+          <h3>Please note the following before attending:</h3>
+          <ul>
+            <li>Bring your laptop, as the session includes live, hands-on activities.</li>
+            <li>You will learn how to set up campaigns, generate leads, and scale a business using Meta Ads.</li>
+            <li>If you have any questions related to Meta Ads or digital marketing that you want addressed during the session, write them down and bring them with you.</li>
+          </ul>
+        </div>
+
 
         <div className="ty-actions">
           <a className="btn-hero" href="https://wa.me/919035354441" target="_blank" rel="noopener noreferrer">
