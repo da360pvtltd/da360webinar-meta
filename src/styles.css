@@ -234,8 +234,22 @@
 .ty-row span { color: rgba(255,255,255,0.6); padding-right: 30px; }
 .ty-row strong { color: #fff; font-weight: 500; }
 .ty-next h3 { font-size: 16px; margin: 0 0 12px; }
-.ty-next ol { padding-left: 18px; color: rgba(255,255,255,0.75); font-size: 14px; line-height: 1.7; }
-.ty-next a { color: var(--da-neon, #FF0033); text-decoration: underline; }
+.ty-next ul {
+  padding-left: 20px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  line-height: 1.7;
+  list-style-type: disc; /* Bullet points */
+}
+
+.ty-next li {
+  margin-bottom: 8px;
+}
+
+.ty-next a {
+  color: var(--da-neon, #FF0033);
+  text-decoration: underline;
+}
 .ty-actions {
   display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
   margin-top: 28px;
@@ -247,3 +261,14 @@
   .ty-card { padding: 28px 22px; }
   .ty-card h1 { font-size: 28px; }
 }
+
+.btn-hero {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #FF0033; color: #fff;
+  font-weight: 700; font-size: 15px; letter-spacing: -0.01em;
+  padding: 15px 30px; border-radius: var(--r);
+  text-decoration: none; transition: opacity 0.2s, transform 0.15s;
+}
+.btn-hero:hover { opacity: 0.88; transform: translateY(-2px); }
+.btn-hero svg { transition: transform 0.2s; }
+.btn-hero:hover svg { transform: translateX(4px); }
