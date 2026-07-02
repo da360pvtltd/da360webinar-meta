@@ -3,6 +3,7 @@ import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
 import { VideoSection } from "@/components/landing/VideoSection";
 import { BonusCard } from "@/components/landing/BonusCard";
+import { StickyCTA } from "@/components/landing/StickyCTA";
 import { RealPractitioners } from "@/components/landing/RealPractitioners";
 import { WorkshopWorth } from "@/components/landing/WorkshopWorth";
 import { SocialProof } from "@/components/landing/SocialProof";
@@ -53,6 +54,7 @@ function Index() {
         <Venue />
         <FAQ />
       </main>
+      <StickyCTA />
       <Footer />
     </div>
   );
