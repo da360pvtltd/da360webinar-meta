@@ -39,7 +39,7 @@ export function Hero() {
                 <PriceTag />
               </div>
               <p className="mt-2 text-[11px] text-white">
-                ★★★★★ Rated 4.6/5 by 3,730+ learners
+                ★★★★★ Rated 4.8/5 by 3,730+ learners
               </p>
             </div>
           </div>
