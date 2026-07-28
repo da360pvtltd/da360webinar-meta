@@ -28,7 +28,7 @@ export function Hero() {
 
             <div className="mt-5 flex flex-wrap gap-2">
               <Pill icon={<Hourglass className="h-3 w-3" />} label="3 HOURS" />
-              <Pill icon={<Calendar className="h-3 w-3" />} label="STARTS 11TH JULY" />
+              <Pill icon={<Calendar className="h-3 w-3" />} label="ON 8TH AUGUST" />
               <Pill icon={<Clock className="h-3 w-3" />} label="10AM TO 1PM" />
               <Pill icon={<MapPin className="h-3 w-3" />} label="OFFLINE WORKSHOP" />
             </div>
