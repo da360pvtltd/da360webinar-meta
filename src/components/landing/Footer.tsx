@@ -1,4 +1,4 @@
-import da360Logo from "@/assets/da360-logo.svg.asset.json";
+import da360Logo from "@/assets/logo-w.png";
 
 const footerLinks = [
   { label: "Privacy Policy", href: "https://www.digitalacademy360.com/da360-privacy-policy" },
@@ -20,7 +20,7 @@ export function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <a href="#" className="flex items-center">
-              <img src={da360Logo.url} alt="Digital Academy 360" className="h-10 w-auto brightness-0 invert" />
+              <img src={da360Logo} alt="Digital Academy 360" className="h-10 w-auto brightness-0 invert" />
             </a>
             <span className="text-dark-surface-foreground/60 text-sm">
               © 2026 Sisinty Pvt. Ltd. All rights reserved

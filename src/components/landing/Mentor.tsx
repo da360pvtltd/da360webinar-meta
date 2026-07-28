@@ -1,6 +1,6 @@
-import mentorAsset from "@/assets/mentor-cropped.png.asset.json";
+import mentorAsset from "@/assets/satya.jpeg";
 
-const mentorPortrait = mentorAsset.url;
+const mentorPortrait = mentorAsset;
 
 const stats = [
   { value: "5Cr+", label: "Budget Spent" },
@@ -16,18 +16,16 @@ export function Mentor() {
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold">Meet your Mentor</h2>
 
         <div className="mt-10 grid lg:grid-cols-2 gap-10 items-stretch">
-          <div className="rounded-3xl bg-secondary border border-border p-4 h-full">
-            <div className="h-full min-h-[420px] rounded-2xl overflow-hidden bg-cream">
-              <img
-                src={mentorPortrait}
-                alt="Sathiyaseelan S - your workshop mentor"
-                loading="lazy"
-                className="h-full w-full object-cover object-top"
-              />
-            </div>
-          </div>
+  <div className="rounded-3xl bg-secondary border border-border relative overflow-hidden min-h-[320px]">
+    <img
+      src={mentorPortrait}
+      alt="Sathiyaseelan S - your workshop mentor"
+      loading="lazy"
+      className="absolute inset-0 h-full w-full object-cover object-top"
+    />
+  </div>
 
-          <div className="space-y-6 text-base sm:text-lg leading-relaxed text-foreground/85">
+  <div className="space-y-6 text-base sm:text-lg leading-relaxed text-foreground/85">
             <div>
               <p className="text-xs font-bold tracking-[0.2em] text-primary">YOUR MENTOR</p>
               <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-foreground">

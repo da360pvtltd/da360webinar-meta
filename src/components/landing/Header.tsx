@@ -20,7 +20,7 @@ export function Header() {
             <Button variant="outline" size="sm" className="hidden sm:inline-flex">Call us</Button>
           </a>
           <a href="#book">
-            <Button variant="outline" size="sm">Book your seat</Button>
+            <Button variant="hero" size="sm">Book your seat</Button>
           </a>
         </div>
       </div>

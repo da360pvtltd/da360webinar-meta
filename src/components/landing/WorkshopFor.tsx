@@ -6,6 +6,7 @@ const audiences = [
   "Freelancers & Consultants",
   "Founders & Entrepreneurs",
   "Marketers & Content Creators",
+  "Business Owners",
 ];
 
 export function WorkshopFor() {
