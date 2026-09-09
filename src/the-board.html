@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    @layer base {
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        overscroll-behavior: none;
+      }
+
+      main> :first-child {
+        margin-top: 0 !important;
+      }
+
+      main> :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script
+    id="tailwind-config">tailwind.config = { darkMode: 'class', theme: { extend: { 'colors': { 'secondary-fixed-dim': '#cbc8a2', 'on-primary-fixed': '#241a00', 'on-tertiary': '#373100', 'surface-container-highest': '#2f3632', 'on-error': '#690005', 'on-primary-container': '#695200', 'on-tertiary-fixed-variant': '#504700', 'surface-container-lowest': '#09100c', 'on-primary-fixed-variant': '#584400', 'surface-container-high': '#242c27', 'error-container': '#93000a', 'tertiary-container': '#e0cc41', 'on-secondary': '#323216', 'tertiary-fixed': '#f9e457', 'outline-variant': '#4e4633', 'cream-pure': '#F9F8F5', 'surface-olive-subtle': '#1E2621', 'on-tertiary-container': '#605600', 'on-primary': '#3d2f00', 'secondary-fixed': '#e8e4bc', 'on-secondary-fixed': '#1d1c04', 'surface-dim': '#0e1511', 'amber-metallic': '#EAB308', 'primary': '#ffe5a0', 'surface-container-low': '#161d19', 'on-secondary-container': '#bdba95', 'surface-tint': '#f0c110', 'cream-subdued': '#C8C6BD', 'primary-fixed': '#ffe08b', 'inverse-on-surface': '#2b322e', 'on-tertiary-fixed': '#201c00', 'cream-muted': '#F0EEE9', 'background': '#0e1511', 'on-background': '#dde4de', 'tertiary': '#fde85b', 'on-surface': '#dde4de', 'error': '#ffb4ab', 'surface-charcoal': '#151C18', 'border-hairline-dark': 'rgba(255, 255, 255, 0.08)', 'inverse-primary': '#745b00', 'primary-fixed-dim': '#f0c110', 'primary-container': '#f5c518', 'outline': '#9a9078', 'surface-bright': '#343b36', 'inverse-surface': '#dde4de', 'secondary-container': '#4c4a2d', 'surface-variant': '#2f3632', 'on-secondary-fixed-variant': '#49482b', 'secondary': '#cbc8a2', 'border-hairline-cream': 'rgba(0, 0, 0, 0.06)', 'border-hairline-accent': 'rgba(245, 197, 24, 0.25)', 'surface-olive-rim': '#2A362E', 'on-surface-variant': '#d1c5ac', 'surface': '#0e1511', 'surface-container': '#1a211d', 'tertiary-fixed-dim': '#dbc83d', 'amber-vibrant': '#F5C518', 'canvas-obsidian': '#0D110F', 'on-error-container': '#ffdad6' }, 'borderRadius': { 'DEFAULT': '0.25rem', 'lg': '0.5rem', 'xl': '0.75rem', 'full': '9999px' }, 'spacing': { 'space-2xl': '3rem', 'margin-mobile': '1.25rem', 'margin-tablet': '2.5rem', 'space-3xl': '4rem', 'gutter-mobile': '1rem', 'space-xs': '0.5rem', 'space-xl': '2rem', 'space-sm': '0.75rem', 'space-5xl': '8rem', 'gutter-desktop': '2.5rem', 'space-4xl': '6rem', 'max-content-width': '88rem', 'space-lg': '1.5rem', 'margin-desktop': '4rem', 'space-md': '1rem', 'gutter-tablet': '1.5rem', 'space-2xs': '0.25rem' }, 'fontFamily': { 'body-sm': ['Hanken Grotesk'], 'title-lg': ['Space Grotesk'], 'body-lg': ['Hanken Grotesk'], 'headline-sm': ['Space Grotesk'], 'label-md': ['Space Grotesk'], 'headline-lg-mobile': ['Space Grotesk'], 'headline-lg': ['Space Grotesk'], 'headline-md': ['Space Grotesk'], 'body-md': ['Hanken Grotesk'], 'label-lg': ['Space Grotesk'], 'display-mobile': ['Space Grotesk'], 'display': ['Space Grotesk'], 'label-sm': ['Space Grotesk'], 'title-md': ['Hanken Grotesk'] }, 'fontSize': { 'body-sm': ['0.875rem', { 'lineHeight': '1.55', 'letterSpacing': '0.005em', 'fontWeight': '400' }], 'title-lg': ['1.25rem', { 'lineHeight': '1.4', 'letterSpacing': '-0.01em', 'fontWeight': '500' }], 'body-lg': ['1.125rem', { 'lineHeight': '1.65', 'letterSpacing': '-0.005em', 'fontWeight': '400' }], 'headline-sm': ['1.5rem', { 'lineHeight': '1.3', 'letterSpacing': '-0.015em', 'fontWeight': '500' }], 'label-md': ['0.75rem', { 'lineHeight': '1.2', 'letterSpacing': '0.1em', 'fontWeight': '600' }], 'headline-lg-mobile': ['2.125rem', { 'lineHeight': '1.18', 'letterSpacing': '-0.02em', 'fontWeight': '600' }], 'headline-lg': ['3rem', { 'lineHeight': '1.12', 'letterSpacing': '-0.03em', 'fontWeight': '600' }], 'headline-md': ['2rem', { 'lineHeight': '1.2', 'letterSpacing': '-0.02em', 'fontWeight': '600' }], 'body-md': ['1rem', { 'lineHeight': '1.6', 'letterSpacing': '0em', 'fontWeight': '400' }], 'label-lg': ['0.875rem', { 'lineHeight': '1.2', 'letterSpacing': '0.08em', 'fontWeight': '600' }], 'display-mobile': ['2.75rem', { 'lineHeight': '1.08', 'letterSpacing': '-0.03em', 'fontWeight': '700' }], 'display': ['4.5rem', { 'lineHeight': '1.02', 'letterSpacing': '-0.04em', 'fontWeight': '700' }], 'label-sm': ['0.6875rem', { 'lineHeight': '1.2', 'letterSpacing': '0.12em', 'fontWeight': '600' }], 'title-md': ['1.125rem', { 'lineHeight': '1.45', 'letterSpacing': '0em', 'fontWeight': '600' }] } } } };</script>
+</head>
+
+<body
+  class="bg-surface font-body-md text-body-md text-on-surface antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <header
+    class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-surface-charcoal/80 backdrop-blur-xl shadow-[0_24px_48px_-12px_rgba(0,0,0,0.65)]">
+    <div
+      class="h-20 max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop flex items-center justify-between gap-space-lg">
+      <div class="flex items-center gap-space-md"><img alt="The Board Company Logo" class="h-8 w-auto object-contain"
+          src="https://lh3.googleusercontent.com/aida/AEtjO1UU5OelzH94VcCBGYpO1-a3PmccTNEuAXffeHmqB4wEX69xUgvAQ9iMtMxYasaEu968moneog3ylJANTZOUiumGuO9pTQyYTJ0MycGrHTtBfkVoW_7_fdSmabKJvdJ_uxC_zm0wSVN4Dn3MqQ2F4CbWtLuifNKggvGiWWrVoInsXNZoeoN3QAVXeG6Peuzq6ZwduHzsqc4ylxgcO-qKh11ifL4usKCV0sq3NN_9-s_r-41AWPKoc96djOo" /><span
+          class="font-headline-sm text-headline-sm tracking-tight text-cream-pure uppercase font-semibold hidden sm:inline-block">The
+          Board Company</span></div>
+      <nav class="hidden lg:flex items-center gap-space-xl" data-active-classes="text-amber-vibrant font-semibold"><a
+          aria-current="page"
+          class="uppercase tracking-wider transition-colors duration-200 text-amber-vibrant font-semibold"
+          data-path="home" href="#">Home</a><a
+          class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-cream-pure transition-colors duration-200"
+          data-path="about" href="#">About</a><a
+          class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-cream-pure transition-colors duration-200"
+          data-path="services" href="#">Services</a><a
+          class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-cream-pure transition-colors duration-200"
+          data-path="projects" href="#">Projects</a><a
+          class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-cream-pure transition-colors duration-200"
+          data-path="our-process" href="#">Our Process</a><a
+          class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-cream-pure transition-colors duration-200"
+          data-path="blogs" href="#">Blogs</a></nav>
+      <div class="flex items-center gap-space-md"><a
+          class="hidden sm:inline-flex items-center justify-center bg-primary-container text-on-primary font-label-md text-label-md uppercase px-space-lg py-space-sm rounded-lg shadow-[0_0_24px_rgba(245,197,24,0.25)] hover:bg-primary-fixed hover:-translate-y-0.5 transition-all duration-200"
+          data-path="contact" href="#">[ ENQUIRE NOW ]</a>
+        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span
+            class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="w-full pt-20 bg-surface min-h-screen">
+    <div class="flex flex-col w-full selection:bg-amber-vibrant selection:text-canvas-obsidian text-on-surface">
+      <!-- ================================================================= -->
+      <!-- 1. FULL-SCREEN CINEMATIC HERO                                    -->
+      <!-- ================================================================= -->
+      <section
+        class="relative w-full min-h-[92vh] flex items-center overflow-hidden bg-canvas-obsidian -mt-20 pt-24 pb-16">
+        <!-- Split Background Image: dusk architectural photo with glowing 3D LED letters -->
+        <div class="absolute inset-0 z-0">
+          <img alt="The Board Company illuminated architectural facade signage at dusk"
+            class="w-full h-full object-cover object-center lg:object-right opacity-40 lg:opacity-60 scale-105 transition-transform duration-1000 ease-out"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB91U0HeTAuZjE_eZspMo4Q8GWZThCTLHgoxf6Eo_nJdqqLy4R6zN1kaaO5H9Fg4IpWidAvaNeqAhC_1ruApbn0fZ1p3Kvy00nqAd82-WL5HwKfo7GhaQY9-_NVbF_CGoBAGrfzRD1MG4ZkmPS5M39qSbp-Ots4S9z19LxOnteflDsmLPSNtZG-1XEZOznNU3GE-SVZ2a_O5mQJNYYupgtS4g3bwj5J3zxEL2CMc6mgeONRByUP5LJP" />
+          <!-- Vignette and Dark Scrim Gradients -->
+          <div class="absolute inset-0 bg-gradient-to-t from-canvas-obsidian via-canvas-obsidian/75 to-transparent">
+          </div>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-canvas-obsidian via-canvas-obsidian/85 lg:via-canvas-obsidian/60 to-transparent">
+          </div>
+        </div>
+        <!-- Editorial Vertical Technical Spine (Desktop) -->
+        <div
+          class="hidden xl:flex absolute right-12 top-1/2 -translate-y-1/2 z-20 flex-col items-center gap-space-lg pointer-events-none">
+          <span class="w-[1px] h-20 bg-amber-vibrant/40"></span>
+          <span
+            class="[writing-mode:vertical-rl] font-label-sm text-label-sm tracking-[0.3em] uppercase text-cream-subdued/70">
+            CUSTOM SIGNAGE • DESIGN • MANUFACTURE • INSTALL
+          </span>
+          <span class="w-[1px] h-20 bg-amber-vibrant/40"></span>
+        </div>
+        <!-- Hero Content Container -->
+        <div
+          class="relative z-10 w-full max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop py-space-xl">
+          <div class="max-w-3xl space-y-space-xl">
+            <!-- Eyebrow Pill -->
+            <div
+              class="inline-flex items-center gap-space-xs bg-surface-charcoal/90 px-4 py-1.5 rounded-full shadow-md backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-amber-vibrant animate-ping"></span>
+              <span class="w-2 h-2 rounded-full bg-amber-vibrant -ml-3"></span>
+              <span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">
+                LED SIGNAGE • BANGALORE ATELIER
+              </span>
+            </div>
+            <!-- Giant Expressive Editorial Headline -->
+            <h1 class="font-display text-display text-cream-pure tracking-tighter leading-[0.95] uppercase font-bold">
+              MAKE YOUR<br />
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-amber-vibrant via-primary-fixed-dim to-cream-pure">BRAND</span><br />
+              IMPOSSIBLE<br />
+              TO MISS.
+            </h1>
+            <!-- Supporting Narrative -->
+            <p class="font-body-lg text-body-lg text-cream-subdued max-w-xl font-normal leading-relaxed">
+              Custom LED signage, 3D letters and digital display solutions designed, manufactured, and installed for
+              businesses that demand architectural permanence and luminous presence.
+            </p>
+            <!-- CTA Cluster -->
+            <div class="flex flex-wrap items-center gap-space-md pt-space-xs">
+              <a class="inline-flex items-center justify-center bg-primary-container text-on-primary font-label-md text-label-md uppercase px-8 py-4 rounded-lg shadow-[0_0_32px_rgba(245,197,24,0.35)] hover:bg-primary-fixed hover:-translate-y-1 transition-all duration-300"
+                href="#services">
+                [ GET A FREE QUOTE ]
+              </a>
+              <a class="inline-flex items-center justify-center bg-surface-charcoal/80 text-cream-pure font-label-md text-label-md uppercase px-8 py-4 rounded-lg hover:bg-surface-olive-subtle hover:text-amber-vibrant hover:-translate-y-1 transition-all duration-300 shadow-md backdrop-blur-sm"
+                href="#projects">
+                [ EXPLORE OUR WORK ]
+              </a>
+            </div>
+            <!-- Micro Meta Strip -->
+            <div class="pt-space-lg flex items-center gap-space-xl text-cream-subdued/80">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-amber-vibrant text-base">verified</span>
+                <span class="font-label-sm text-label-sm uppercase tracking-wider">ISO 9001:2015 Precision
+                  Workshop</span>
+              </div>
+              <div class="hidden sm:flex items-center gap-2">
+                <span class="material-symbols-outlined text-amber-vibrant text-base">location_on</span>
+                <span class="font-label-sm text-label-sm uppercase tracking-wider">Yelahanka, Bengaluru</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Minimal Scroll Indicator -->
+        <div
+          class="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 opacity-70 hover:opacity-100 transition-opacity">
+          <span
+            class="font-label-sm text-label-sm tracking-widest uppercase text-cream-subdued text-[10px]">SCROLL</span>
+          <span class="material-symbols-outlined text-amber-vibrant animate-bounce text-sm">keyboard_arrow_down</span>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 2. TRUST & ARCHITECTURAL METRICS STRIP                           -->
+      <!-- ================================================================= -->
+      <section class="w-full bg-surface-charcoal py-space-xl shadow-xl relative z-20">
+        <div class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop">
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-y-space-lg gap-x-space-md items-center">
+            <div class="flex flex-col space-y-1 px-4">
+              <span class="font-headline-lg text-headline-lg font-bold text-amber-vibrant tracking-tight">2,000+</span>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-cream-subdued">Projects
+                Completed</span>
+            </div>
+            <div class="flex flex-col space-y-1 px-4">
+              <span class="font-headline-lg text-headline-lg font-bold text-cream-pure tracking-tight">30+</span>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-cream-subdued">Engineers &amp;
+                Craftsmen</span>
+            </div>
+            <div class="flex flex-col space-y-1 px-4">
+              <span class="font-headline-lg text-headline-lg font-bold text-cream-pure tracking-tight">5,000+</span>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-cream-subdued">Sq. Ft. Atelier
+                Space</span>
+            </div>
+            <div class="flex flex-col space-y-1 px-4">
+              <span class="font-headline-lg text-headline-lg font-bold text-amber-vibrant tracking-tight">5 YEAR</span>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-cream-subdued">Comprehensive
+                Warranty</span>
+            </div>
+            <div class="flex flex-col space-y-1 px-4 col-span-2 md:col-span-1">
+              <span class="font-headline-lg text-headline-lg font-bold text-cream-pure tracking-tight">48-72h</span>
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-cream-subdued">Field Support
+                Response</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 3. EDITORIAL INTRODUCTION SECTION                                -->
+      <!-- ================================================================= -->
+      <section class="w-full bg-surface py-space-5xl relative">
+        <div class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-3xl items-center">
+            <!-- Left Column: Heavy Swiss Manifesto Heading -->
+            <div class="lg:col-span-6 space-y-space-md">
+              <div class="inline-flex items-center gap-2">
+                <span class="w-8 h-[2px] bg-amber-vibrant"></span>
+                <span class="font-label-sm text-label-sm uppercase tracking-widest text-amber-vibrant">Atelier
+                  Manifesto</span>
+              </div>
+              <h2
+                class="font-headline-lg text-headline-lg font-bold uppercase text-cream-pure tracking-tight leading-[1.08]">
+                WE DON’T JUST MAKE SIGNBOARDS.<br />
+                <span class="text-amber-vibrant">WE BUILD BRAND EXPERIENCES.</span>
+              </h2>
+              <p class="font-body-md text-body-md text-cream-subdued leading-relaxed">
+                In an oversaturated urban landscape, your physical sign is your primary architectural signature. It
+                announces your standard of excellence before a client ever crosses your threshold.
+              </p>
+            </div>
+            <!-- Right Column: Narrative & Process Entry -->
+            <div class="lg:col-span-6 space-y-space-lg bg-surface-charcoal p-space-2xl rounded-2xl shadow-xl">
+              <p class="font-body-lg text-body-lg text-cream-pure font-normal leading-relaxed">
+                At The Board Company, we specialize in high-caliber custom architectural signage for premium retailers,
+                luxury hospitality, and progressive commercial headquarters across India.
+              </p>
+              <p class="font-body-md text-body-md text-cream-subdued leading-relaxed">
+                We focus on structural integrity, calibrated luminescence, accelerated speed-to-site, and immaculate
+                finishing to ensure that your business has the finest physical presence conceivable.
+              </p>
+              <div class="pt-space-sm flex flex-wrap items-center gap-space-lg">
+                <a class="inline-flex items-center gap-3 text-amber-vibrant font-label-md text-label-md uppercase tracking-wider group hover:text-cream-pure transition-colors"
+                  href="#process">
+                  <span>DISCOVER OUR PROCESS</span>
+                  <span
+                    class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </a>
+                <div class="h-4 w-[1px] bg-surface-bright"></div>
+                <span class="font-label-sm text-label-sm uppercase tracking-widest text-cream-subdued/70">
+                  Yelahanka New Town Production Hub
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 4. PREMIUM HORIZONTAL SERVICE SHOWCASE                           -->
+      <!-- ================================================================= -->
+      <section class="w-full bg-surface-container-lowest py-space-5xl" id="services">
+        <div
+          class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop space-y-space-3xl">
+          <!-- Section Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+            <div class="space-y-space-xs max-w-2xl">
+              <span
+                class="font-label-sm text-label-sm uppercase tracking-widest text-amber-vibrant font-semibold">ENGINEERING
+                PORTFOLIO</span>
+              <h2 class="font-headline-lg text-headline-lg font-bold uppercase text-cream-pure tracking-tight">OUR
+                SERVICES.</h2>
+              <p class="font-body-md text-body-md text-cream-subdued">From halo-lit brass letterforms to multi-story
+                curved digital video walls, we craft signage that commands absolute attention.</p>
+            </div>
+            <a class="inline-flex items-center gap-2 font-label-md text-label-md text-cream-pure uppercase hover:text-amber-vibrant transition-colors"
+              href="#contact">
+              <span>REQUEST ARCHITECTURAL SPEC SHEET</span>
+              <span class="material-symbols-outlined text-sm">download</span>
+            </a>
+          </div>
+          <!-- 6 Service Cards Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-xl">
+            <!-- Card 1: 3D Sign Boards -->
+            <div
+              class="group bg-surface-charcoal rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:bg-surface-olive-subtle transition-all duration-300 flex flex-col">
+              <div class="relative h-64 w-full overflow-hidden">
+                <img alt="Precision halo-lit architectural 3D signage lettering"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJsHtBhx45wd67qJ8E_bzkt1fPHU5rxjRIySAR-GW4OAgi4DyDcCuPm6PZIQR7CO8lb6y33gUrrlvHhVofgFq3RpD9ex77xAZuI43Tpk7p-Rr3SYsmm0OeNN5DO3vl8hLHPF90Z6untKj5P_vqkQzSKdvON7hotcOXU_b4O62eBcogydvirimeWPQ6mzF30hq4giCp0chyr4H5a8ctfxj0ndxzYvGIzh-t2CgYI8GgDFML-keiccwx" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-charcoal via-transparent to-transparent">
+                </div>
+                <span
+                  class="absolute top-4 left-4 bg-canvas-obsidian/80 backdrop-blur-md px-3 py-1 rounded-full font-label-sm text-label-sm text-amber-vibrant">01
+                  / ARCHITECTURAL</span>
+              </div>
+              <div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+                <div>
+                  <h3
+                    class="font-title-lg text-title-lg text-cream-pure font-semibold uppercase group-hover:text-amber-vibrant transition-colors">
+                    3D Sign Boards</h3>
+                  <p class="font-body-sm text-body-sm text-cream-subdued mt-2">Precision halo-lit and face-lit
+                    architectural letterforms engineered in brass, stainless steel, and cast acrylic with calibrated LED
+                    warmth.</p>
+                </div>
+                <div class="flex items-center justify-between pt-space-xs">
+                  <span class="font-label-sm text-label-sm text-primary uppercase">Halo &amp; Front Illumination</span>
+                  <span
+                    class="material-symbols-outlined text-amber-vibrant group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+              </div>
+            </div>
+            <!-- Card 2: Fabric Backlit Lightbox -->
+            <div
+              class="group bg-surface-charcoal rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:bg-surface-olive-subtle transition-all duration-300 flex flex-col">
+              <div class="relative h-64 w-full overflow-hidden">
+                <img alt="Seamless fabric backlit lightbox with edge-to-edge diffusion"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbVp4F-eGNAZrjHj9HANdgPT6kcCrGyrPaz0KXABVLqArTBtdZqS0dl7R3wRx6rO6uA9jSUySMuOOM9UlGWWN0EFiAAmeKoUfq1qNL2xkzmrAQJpqYXZg4EXV3kyREEUMCq5Hk35ErwgzFyNoZxUEdl_or8VBJtRH7E7L_YsdPgUxaLrNg5T9XTHUX0dtBeP-38S_VVRODz5nE9VERyC7W31LFR8ugCXUmIh3pIgMrXyH_drNdiXOJ" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-charcoal via-transparent to-transparent">
+                </div>
+                <span
+                  class="absolute top-4 left-4 bg-canvas-obsidian/80 backdrop-blur-md px-3 py-1 rounded-full font-label-sm text-label-sm text-amber-vibrant">02
+                  / LIGHTBOX</span>
+              </div>
+              <div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+                <div>
+                  <h3
+                    class="font-title-lg text-title-lg text-cream-pure font-semibold uppercase group-hover:text-amber-vibrant transition-colors">
+                    Fabric Backlit Lightbox</h3>
+                  <p class="font-body-sm text-body-sm text-cream-subdued mt-2">Ultra-slim silicone edge graphic (SEG)
+                    frames with uniform, zero-hotspot edge-to-edge optical light dispersion designed for luxury
+                    boutiques.</p>
+                </div>
+                <div class="flex items-center justify-between pt-space-xs">
+                  <span class="font-label-sm text-label-sm text-primary uppercase">Edge-to-Edge Diffusion</span>
+                  <span
+                    class="material-symbols-outlined text-amber-vibrant group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+              </div>
+            </div>
+            <!-- Card 3: 3D Aluminium Channel Letters -->
+            <div
+              class="group bg-surface-charcoal rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:bg-surface-olive-subtle transition-all duration-300 flex flex-col">
+              <div class="relative h-64 w-full overflow-hidden">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  data-alt="High precision machined aluminium channel letters with metallic brass trim and warm LED underglow mounted on a dark architectural facade"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyX_atJK7zjbs38V0SJkBR16EajycwWNAv-MBkTlCLevQgsOZsxUxseAWl7Bpcse9iE3ONe3ZcNsioby4QkCbWrWeFqgZyPADTgimQuj_TO8fv_sKa7qBNRxUmr8S6i5p0j240qNGxuU2-gVyo7fqAgsyRid_BbTrrt38K7BsWACR0QZGZxa2vWoGlcr7632EFqhyj21jZ47HeOXAxAtUcGqiuBnOXWHtjRiCjGHX6t2O0HOD4jlVx" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-charcoal via-transparent to-transparent">
+                </div>
+                <span
+                  class="absolute top-4 left-4 bg-canvas-obsidian/80 backdrop-blur-md px-3 py-1 rounded-full font-label-sm text-label-sm text-amber-vibrant">03
+                  / METALS</span>
+              </div>
+              <div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+                <div>
+                  <h3
+                    class="font-title-lg text-title-lg text-cream-pure font-semibold uppercase group-hover:text-amber-vibrant transition-colors">
+                    Aluminium Channel Letters</h3>
+                  <p class="font-body-sm text-body-sm text-cream-subdued mt-2">Solid metal CNC fabricated casing built
+                    for monsoon endurance, UV non-yellowing stability, and structural wind-load tolerance.</p>
+                </div>
+                <div class="flex items-center justify-between pt-space-xs">
+                  <span class="font-label-sm text-label-sm text-primary uppercase">CNC Machine Precision</span>
+                  <span
+                    class="material-symbols-outlined text-amber-vibrant group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+              </div>
+            </div>
+            <!-- Card 4: 2D LED Boards -->
+            <div
+              class="group bg-surface-charcoal rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:bg-surface-olive-subtle transition-all duration-300 flex flex-col">
+              <div class="relative h-64 w-full overflow-hidden">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  data-alt="Modern ultra-slim 2D LED illuminated acrylic board with sharp crisp typography glowing in evening architectural setting"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5W4UHvDu_U6JsqwQu6bReDkTq6xfdYGhO1Fcru2jJocRbIMiX8G0K7RhibBVf--xowQOxIuBG1f1SKkKgIEYyg4iHubx7JliPse1nUho1xzSenZDitHfjLLOpxIHmOr2brx27Z0T_5q9FH1WL65hVoAriXAeb2iLqVk94-kjxDjV5mBFEa5mVUwI8qWGyEYm6iIMRdg6TnKYGawt3J3DQtO3280EVnEY9BzNB5wPiaCvjHyjO0Dgk" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-charcoal via-transparent to-transparent">
+                </div>
+                <span
+                  class="absolute top-4 left-4 bg-canvas-obsidian/80 backdrop-blur-md px-3 py-1 rounded-full font-label-sm text-label-sm text-amber-vibrant">04
+                  / PROFILE</span>
+              </div>
+              <div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+                <div>
+                  <h3
+                    class="font-title-lg text-title-lg text-cream-pure font-semibold uppercase group-hover:text-amber-vibrant transition-colors">
+                    2D LED Boards</h3>
+                  <p class="font-body-sm text-body-sm text-cream-subdued mt-2">Crisp, ultra-slim profile illuminated
+                    boards with high lumen-per-watt efficiency, engineered for clean-lined retail and corporate lobbies.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-space-xs">
+                  <span class="font-label-sm text-label-sm text-primary uppercase">Minimalist 20mm Profile</span>
+                  <span
+                    class="material-symbols-outlined text-amber-vibrant group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+              </div>
+            </div>
+            <!-- Card 5: Digital Video Boards -->
+            <div
+              class="group bg-surface-charcoal rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:bg-surface-olive-subtle transition-all duration-300 flex flex-col">
+              <div class="relative h-64 w-full overflow-hidden">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  data-alt="Vibrant digital video board advertising screen integrated into modern luxury commercial atrium with rich deep colors"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqEyKxcwVkjscj4J7YUR9LW3mvFIpF6KJNsGDsctIAE4HY55iG5pCPfckyPao4AgPzJuP9ceja1kb3RGN7YBpUJET2oUWZPwfNn_w3HXCPqV3XCeqoVjL59eFhmgRj_w5uK7DDgwr5e6sHBHP0oBPmpO-ZU3APfWUNuuerShfx8n0aZW_Ca7SYv6uUJqKdqDzgTgO0IrdysTTfonyR_V4DVNi_94w82tl0QfGPYjvCg9V0FchKL8Le" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-charcoal via-transparent to-transparent">
+                </div>
+                <span
+                  class="absolute top-4 left-4 bg-canvas-obsidian/80 backdrop-blur-md px-3 py-1 rounded-full font-label-sm text-label-sm text-amber-vibrant">05
+                  / DYNAMIC</span>
+              </div>
+              <div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+                <div>
+                  <h3
+                    class="font-title-lg text-title-lg text-cream-pure font-semibold uppercase group-hover:text-amber-vibrant transition-colors">
+                    Digital Video Boards</h3>
+                  <p class="font-body-sm text-body-sm text-cream-subdued mt-2">Dynamic, cloud-programmable commercial
+                    retail display units with high refresh rates, daylight visibility, and smart CMS integration.</p>
+                </div>
+                <div class="flex items-center justify-between pt-space-xs">
+                  <span class="font-label-sm text-label-sm text-primary uppercase">Remote Cloud Management</span>
+                  <span
+                    class="material-symbols-outlined text-amber-vibrant group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+              </div>
+            </div>
+            <!-- Card 6: Video Walls -->
+            <div
+              class="group bg-surface-charcoal rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl hover:bg-surface-olive-subtle transition-all duration-300 flex flex-col">
+              <div class="relative h-64 w-full overflow-hidden">
+                <img alt="Curved high-resolution architectural video wall on commercial building facade at night"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcRDJ9bMWC5ju7WqNz7hEM3NtmS8HO2uFhmOB0v3eEqYoFmPWxSRJciPtD-VhGH0pB9gobrZWZ161ETGHzV5x8VpOdVXcaFataW2VWqAdyYwITewgQA0uKy27vLFiJjH7oIUm042bjigmEakr1itGjaVjkA-4m3ls17IAAHR9Uwzbr6dmVQV6QxSbp2pBmZ0tHK1Q4lHYqije9cVz579iu6ExSTP_tR6AlZG4jITbtFxGxNl3qBNRB" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-charcoal via-transparent to-transparent">
+                </div>
+                <span
+                  class="absolute top-4 left-4 bg-canvas-obsidian/80 backdrop-blur-md px-3 py-1 rounded-full font-label-sm text-label-sm text-amber-vibrant">06
+                  / MASSIVE SCALE</span>
+              </div>
+              <div class="p-space-lg flex-1 flex flex-col justify-between space-y-space-md">
+                <div>
+                  <h3
+                    class="font-title-lg text-title-lg text-cream-pure font-semibold uppercase group-hover:text-amber-vibrant transition-colors">
+                    Architectural Video Walls</h3>
+                  <p class="font-body-sm text-body-sm text-cream-subdued mt-2">Immersive curved stadium and high-rise
+                    commercial facade displays engineered for seamless viewing angles and extreme weather resilience.
+                  </p>
+                </div>
+                <div class="flex items-center justify-between pt-space-xs">
+                  <span class="font-label-sm text-label-sm text-primary uppercase">Bespoke Curved Radii</span>
+                  <span
+                    class="material-symbols-outlined text-amber-vibrant group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 5. FEATURED PROJECTS (EDITORIAL MASONRY)                          -->
+      <!-- ================================================================= -->
+      <section class="w-full bg-surface py-space-5xl" id="projects">
+        <div
+          class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop space-y-space-3xl">
+          <!-- Section Title & Narrative -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+            <div>
+              <div class="inline-flex items-center gap-2 mb-2">
+                <span class="w-8 h-[2px] bg-amber-vibrant"></span>
+                <span class="font-label-sm text-label-sm uppercase tracking-widest text-amber-vibrant">SELECTED
+                  ARCHIVE</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg font-bold uppercase text-cream-pure tracking-tight">WORK THAT
+                GETS NOTICED.</h2>
+            </div>
+            <p class="font-body-md text-body-md text-cream-subdued max-w-md">
+              A selection of signage monuments created for renowned hospitality, retail flagships, and commercial towers
+              across Bangalore.
+            </p>
+          </div>
+          <!-- Asymmetrical Editorial Showcase Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+            <!-- Large Feature 1: Gilly's (7 Cols) -->
+            <div
+              class="lg:col-span-7 group relative rounded-2xl overflow-hidden bg-surface-charcoal shadow-xl min-h-[460px] flex flex-col justify-end p-space-2xl">
+              <img alt="Gilly's warm glowing restaurant storefront with backlit channel lettering"
+                class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJsHtBhx45wd67qJ8E_bzkt1fPHU5rxjRIySAR-GW4OAgi4DyDcCuPm6PZIQR7CO8lb6y33gUrrlvHhVofgFq3RpD9ex77xAZuI43Tpk7p-Rr3SYsmm0OeNN5DO3vl8hLHPF90Z6untKj5P_vqkQzSKdvON7hotcOXU_b4O62eBcogydvirimeWPQ6mzF30hq4giCp0chyr4H5a8ctfxj0ndxzYvGIzh-t2CgYI8GgDFML-keiccwx" />
+              <div class="absolute inset-0 bg-gradient-to-t from-canvas-obsidian via-canvas-obsidian/60 to-transparent">
+              </div>
+              <div class="relative z-10 space-y-space-xs">
+                <div class="flex items-center gap-3">
+                  <span
+                    class="bg-amber-vibrant text-canvas-obsidian font-label-sm text-label-sm uppercase px-3 py-0.5 rounded-full font-semibold">Hospitality</span>
+                  <span class="text-cream-pure/80 font-label-sm text-label-sm uppercase tracking-wider">Koramangala,
+                    Bengaluru</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md font-bold uppercase text-cream-pure tracking-tight">Gilly’s
+                  High Street Restobar</h3>
+                <p class="font-body-sm text-body-sm text-cream-subdued max-w-lg">
+                  Warm 2700K halo-lit solid brass dimensional typography installed on classic architectural moulding.
+                </p>
+              </div>
+            </div>
+            <!-- Feature 2: Aura Salon & Spa (5 Cols) -->
+            <div
+              class="lg:col-span-5 group relative rounded-2xl overflow-hidden bg-surface-charcoal shadow-xl min-h-[460px] flex flex-col justify-end p-space-2xl">
+              <img alt="Aura Beauty Salon and Spa elegant soft white backlit fabric lightbox sign"
+                class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbVp4F-eGNAZrjHj9HANdgPT6kcCrGyrPaz0KXABVLqArTBtdZqS0dl7R3wRx6rO6uA9jSUySMuOOM9UlGWWN0EFiAAmeKoUfq1qNL2xkzmrAQJpqYXZg4EXV3kyREEUMCq5Hk35ErwgzFyNoZxUEdl_or8VBJtRH7E7L_YsdPgUxaLrNg5T9XTHUX0dtBeP-38S_VVRODz5nE9VERyC7W31LFR8ugCXUmIh3pIgMrXyH_drNdiXOJ" />
+              <div class="absolute inset-0 bg-gradient-to-t from-canvas-obsidian via-canvas-obsidian/60 to-transparent">
+              </div>
+              <div class="relative z-10 space-y-space-xs">
+                <div class="flex items-center gap-3">
+                  <span
+                    class="bg-primary-container text-on-primary font-label-sm text-label-sm uppercase px-3 py-0.5 rounded-full font-semibold">Luxury
+                    Retail</span>
+                  <span class="text-cream-pure/80 font-label-sm text-label-sm uppercase tracking-wider">Indiranagar,
+                    Bengaluru</span>
+                </div>
+                <h3 class="font-headline-sm text-headline-sm font-bold uppercase text-cream-pure tracking-tight">AURA
+                  Salon &amp; Wellness</h3>
+                <p class="font-body-sm text-body-sm text-cream-subdued">
+                  Seamless architectural soft-white backlit fascia lightbox framed in champagne anodized aluminium.
+                </p>
+              </div>
+            </div>
+            <!-- Hero Wide Feature 3: Aurum Tower Video Wall (12 Cols) -->
+            <div
+              class="lg:col-span-12 group relative rounded-2xl overflow-hidden bg-surface-charcoal shadow-2xl min-h-[500px] flex flex-col justify-end p-space-2xl md:p-space-3xl">
+              <img alt="Aurum Tower Bangalore giant curved architectural LED video wall"
+                class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcRDJ9bMWC5ju7WqNz7hEM3NtmS8HO2uFhmOB0v3eEqYoFmPWxSRJciPtD-VhGH0pB9gobrZWZ161ETGHzV5x8VpOdVXcaFataW2VWqAdyYwITewgQA0uKy27vLFiJjH7oIUm042bjigmEakr1itGjaVjkA-4m3ls17IAAHR9Uwzbr6dmVQV6QxSbp2pBmZ0tHK1Q4lHYqije9cVz579iu6ExSTP_tR6AlZG4jITbtFxGxNl3qBNRB" />
+              <div class="absolute inset-0 bg-gradient-to-t from-canvas-obsidian via-canvas-obsidian/70 to-transparent">
+              </div>
+              <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+                <div class="space-y-space-xs max-w-2xl">
+                  <div class="flex items-center gap-3">
+                    <span
+                      class="bg-amber-vibrant text-canvas-obsidian font-label-sm text-label-sm uppercase px-3 py-0.5 rounded-full font-semibold">Commercial
+                      Mega-Display</span>
+                    <span class="text-cream-pure/80 font-label-sm text-label-sm uppercase tracking-wider">CBD
+                      Bangalore</span>
+                  </div>
+                  <h3 class="font-headline-lg text-headline-lg font-bold uppercase text-cream-pure tracking-tight">Aurum
+                    Commercial Facade</h3>
+                  <p class="font-body-md text-body-md text-cream-subdued">
+                    Over 1,200 sq. ft. seamless curved high-density architectural video display engineered into a
+                    landmark tower corner envelope.
+                  </p>
+                </div>
+                <a class="inline-flex items-center gap-2 bg-surface-charcoal/90 hover:bg-amber-vibrant hover:text-canvas-obsidian text-cream-pure px-6 py-3 rounded-lg font-label-md text-label-md uppercase transition-all shadow-md"
+                  href="#contact">
+                  <span>EXPLORE CASE STUDY</span>
+                  <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <!-- Action Footer -->
+          <div class="pt-space-md text-center">
+            <a class="inline-flex items-center gap-3 bg-surface-olive-subtle text-cream-pure hover:text-amber-vibrant hover:bg-surface-charcoal px-8 py-4 rounded-lg font-label-md text-label-md uppercase tracking-wider transition-all shadow-md"
+              href="#contact">
+              <span>[ VIEW ALL 2,000+ INSTALLATIONS ]</span>
+              <span class="material-symbols-outlined text-base text-amber-vibrant">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 6. WHY THE BOARD COMPANY (PRECISION ADVANTAGE)                   -->
+      <!-- ================================================================= -->
+      <section class="w-full bg-surface-charcoal py-space-5xl relative">
+        <div
+          class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop space-y-space-3xl">
+          <div class="max-w-xl space-y-space-xs">
+            <span class="font-label-sm text-label-sm uppercase tracking-widest text-amber-vibrant font-semibold">THE
+              ATELIER STANDARD</span>
+            <h2 class="font-headline-lg text-headline-lg font-bold uppercase text-cream-pure tracking-tight">WHY BRANDS
+              CHOOSE US.</h2>
+            <p class="font-body-md text-body-md text-cream-subdued">Signage is an immovable investment. We engineer
+              every project to outlast extreme urban environments.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl">
+            <!-- Pillar 1 -->
+            <div
+              class="bg-surface-olive-subtle p-space-xl rounded-2xl space-y-space-md hover:bg-surface-container-high transition-colors shadow-md">
+              <span class="font-headline-md text-headline-md font-bold text-amber-vibrant">01</span>
+              <h3 class="font-title-lg text-title-lg font-bold uppercase text-cream-pure">Certified Quality</h3>
+              <p class="font-body-sm text-body-sm text-cream-subdued leading-relaxed">
+                ISO 9001:2015 certified manufacturing protocols, IP67 waterproof LED modules, and automotive-grade
+                powder coating finishes.
+              </p>
+            </div>
+            <!-- Pillar 2 -->
+            <div
+              class="bg-surface-olive-subtle p-space-xl rounded-2xl space-y-space-md hover:bg-surface-container-high transition-colors shadow-md">
+              <span class="font-headline-md text-headline-md font-bold text-amber-vibrant">02</span>
+              <h3 class="font-title-lg text-title-lg font-bold uppercase text-cream-pure">Fast Turnaround</h3>
+              <p class="font-body-sm text-body-sm text-cream-subdued leading-relaxed">
+                In-house rapid prototyping, dual CNC routing tables, and dedicated assembly teams accelerate delivery
+                without compromising tolerances.
+              </p>
+            </div>
+            <!-- Pillar 3 -->
+            <div
+              class="bg-surface-olive-subtle p-space-xl rounded-2xl space-y-space-md hover:bg-surface-container-high transition-colors shadow-md">
+              <span class="font-headline-md text-headline-md font-bold text-amber-vibrant">03</span>
+              <h3 class="font-title-lg text-title-lg font-bold uppercase text-cream-pure">Custom Design</h3>
+              <p class="font-body-sm text-body-sm text-cream-subdued leading-relaxed">
+                Bespoke industrial CAD drafting tailored specifically to viewing distance, facade materials, and sun
+                angle exposure.
+              </p>
+            </div>
+            <!-- Pillar 4 -->
+            <div
+              class="bg-surface-olive-subtle p-space-xl rounded-2xl space-y-space-md hover:bg-surface-container-high transition-colors shadow-md">
+              <span class="font-headline-md text-headline-md font-bold text-amber-vibrant">04</span>
+              <h3 class="font-title-lg text-title-lg font-bold uppercase text-cream-pure">Personalized Advisory</h3>
+              <p class="font-body-sm text-body-sm text-cream-subdued leading-relaxed">
+                Direct end-to-end guidance from structural calculations and city municipality compliance through
+                licensed crane installation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 7. PROCESS SECTION (FROM IDEA TO INSTALLATION)                   -->
+      <!-- ================================================================= -->
+      <section class="w-full bg-surface-container-lowest py-space-5xl" id="process">
+        <div
+          class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop space-y-space-3xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+            <div class="space-y-space-xs max-w-xl">
+              <span
+                class="font-label-sm text-label-sm uppercase tracking-widest text-amber-vibrant font-semibold">METHODOLOGY</span>
+              <h2 class="font-headline-lg text-headline-lg font-bold uppercase text-cream-pure tracking-tight">FROM
+                CONCEPT TO NIGHTFALL.</h2>
+            </div>
+            <p class="font-body-md text-body-md text-cream-subdued max-w-md">
+              Five orchestrated milestones guaranteeing zero surprises on installation night.
+            </p>
+          </div>
+          <!-- Horizontal Stepper Row -->
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-space-lg">
+            <!-- Step 1 -->
+            <div class="relative space-y-space-sm bg-surface-charcoal p-space-lg rounded-xl shadow-md">
+              <span class="font-label-sm text-label-sm uppercase text-amber-vibrant font-bold">STAGE 01</span>
+              <h4 class="font-title-lg text-title-lg font-bold uppercase text-cream-pure">Discover</h4>
+              <p class="font-body-sm text-body-sm text-cream-subdued">
+                Physical site survey, lux reading, wind analysis, and facade load assessment.
+              </p>
+            </div>
+            <!-- Step 2 -->
+            <div class="relative space-y-space-sm bg-surface-charcoal p-space-lg rounded-xl shadow-md">
+              <span class="font-label-sm text-label-sm uppercase text-amber-vibrant font-bold">STAGE 02</span>
+              <h4 class="font-title-lg text-title-lg font-bold uppercase text-cream-pure">Design &amp; CAD</h4>
+              <p class="font-body-sm text-body-sm text-cream-subdued">
+                Photorealistic daytime/nighttime 3D renders and detailed technical drawings.
+              </p>
+            </div>
+            <!-- Step 3 -->
+            <div class="relative space-y-space-sm bg-surface-charcoal p-space-lg rounded-xl shadow-md">
+              <span class="font-label-sm text-label-sm uppercase text-amber-vibrant font-bold">STAGE 03</span>
+              <h4 class="font-title-lg text-title-lg font-bold uppercase text-cream-pure">Manufacture</h4>
+              <p class="font-body-sm text-body-sm text-cream-subdued">
+                Precision fiber laser cutting, metal curving, and calibrated clean-room LED potting.
+              </p>
+            </div>
+            <!-- Step 4 -->
+            <div class="relative space-y-space-sm bg-surface-charcoal p-space-lg rounded-xl shadow-md">
+              <span class="font-label-sm text-label-sm uppercase text-amber-vibrant font-bold">STAGE 04</span>
+              <h4 class="font-title-lg text-title-lg font-bold uppercase text-cream-pure">Install</h4>
+              <p class="font-body-sm text-body-sm text-cream-subdued">
+                Engineered anchor rigging, electrical isolation, and dark illumination calibration.
+              </p>
+            </div>
+            <!-- Step 5 -->
+            <div class="relative space-y-space-sm bg-surface-charcoal p-space-lg rounded-xl shadow-md">
+              <span class="font-label-sm text-label-sm uppercase text-amber-vibrant font-bold">STAGE 05</span>
+              <h4 class="font-title-lg text-title-lg font-bold uppercase text-cream-pure">5-Yr Support</h4>
+              <p class="font-body-sm text-body-sm text-cream-subdued">
+                Proactive warranty visits, driver replacements, and guaranteed 48-72hr field turnaround.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 8. ABOUT THE ATELIER (SPLIT STORY)                               -->
+      <!-- ================================================================= -->
+      <section class="w-full bg-surface py-space-5xl" id="about">
+        <div class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-3xl items-center">
+            <!-- Left Image Composition -->
+            <div class="lg:col-span-6 relative">
+              <div class="rounded-2xl overflow-hidden shadow-2xl bg-surface-charcoal">
+                <img class="w-full h-[480px] object-cover"
+                  data-alt="High precision metal fabrication artisan welding and assembling custom LED letters in Bangalore signage workshop"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2Y89qheHsjd0vebRSsAghO8BE-FehbgrLgFqKLr36DTmBs2mltzBt9q4_mmQHxXdQpF-VeQd3hTesXJmpWdsnZUaEyjB2m_EmlIxnZwJ4iRPp4QH1VW1vjbSpoEvLLIddJSnGIltX6zxrvxHeN5W4tTr051RhlEDwy-fw5uoidyIqDAhw4u2HkZQP0TD3ObjX0xBFueIvgpUfwJyXq2eFZIEznfqQ767L_dJv3qNz9bLMEZEnIkQ5" />
+              </div>
+              <div
+                class="absolute -bottom-6 -right-6 bg-amber-vibrant text-canvas-obsidian p-space-lg rounded-xl shadow-2xl hidden sm:block max-w-xs">
+                <span class="font-headline-sm text-headline-sm font-bold block">SINCE 2020</span>
+                <span class="font-body-sm text-body-sm font-medium">Headquartered in Yelahanka New Town,
+                  Bengaluru.</span>
+              </div>
+            </div>
+            <!-- Right Narrative -->
+            <div class="lg:col-span-6 space-y-space-lg">
+              <div class="inline-flex items-center gap-2">
+                <span class="w-8 h-[2px] bg-amber-vibrant"></span>
+                <span class="font-label-sm text-label-sm uppercase tracking-widest text-amber-vibrant font-semibold">OUR
+                  HERITAGE</span>
+              </div>
+              <h2 class="font-headline-lg text-headline-lg font-bold uppercase text-cream-pure tracking-tight">
+                BUILT ON QUALITY.<br />
+                <span class="text-amber-vibrant">DRIVEN BY CREATIVITY.</span>
+              </h2>
+              <p class="font-body-md text-body-md text-cream-subdued leading-relaxed">
+                Founded with an uncompromising belief that signage is the highest-value permanent media asset a business
+                owns, The Board Company has grown from an artisanal Bangalore metal shop into South India’s most trusted
+                architectural signage atelier.
+              </p>
+              <p class="font-body-md text-body-md text-cream-subdued leading-relaxed">
+                Today, our 5,000+ square foot facility houses industrial fiber lasers, computerized letter benders, UV
+                printing chambers, and specialized digital LED diagnostic rigs.
+              </p>
+              <div class="pt-space-sm">
+                <a class="inline-flex items-center gap-3 bg-surface-olive-subtle text-cream-pure hover:bg-amber-vibrant hover:text-canvas-obsidian px-8 py-4 rounded-lg font-label-md text-label-md uppercase transition-all shadow-md"
+                  href="#contact">
+                  <span>[ SCHEDULE AN ATELIER VISIT ]</span>
+                  <span class="material-symbols-outlined text-sm">business</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 9. CLIENT SECTORS & TRUST BAR                                    -->
+      <!-- ================================================================= -->
+      <section class="w-full bg-surface-charcoal py-space-2xl">
+        <div class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop">
+          <p class="text-center font-label-sm text-label-sm uppercase tracking-[0.25em] text-cream-subdued mb-space-lg">
+            TRUSTED BY MARKET LEADERS ACROSS CORE INDUSTRIES
+          </p>
+          <div
+            class="flex flex-wrap items-center justify-center gap-x-space-xl gap-y-space-md text-cream-pure/60 font-label-md text-label-md uppercase tracking-wider">
+            <span class="hover:text-amber-vibrant transition-colors">HOSPITALITY &amp; DINING</span>
+            <span class="text-amber-vibrant/30">•</span>
+            <span class="hover:text-amber-vibrant transition-colors">LUXURY RETAIL</span>
+            <span class="text-amber-vibrant/30">•</span>
+            <span class="hover:text-amber-vibrant transition-colors">SALONS &amp; SPAS</span>
+            <span class="text-amber-vibrant/30">•</span>
+            <span class="hover:text-amber-vibrant transition-colors">COMMERCIAL PARKS</span>
+            <span class="text-amber-vibrant/30">•</span>
+            <span class="hover:text-amber-vibrant transition-colors">HEALTHCARE INSTITUTIONS</span>
+          </div>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 10. VERIFIED CLIENT TESTIMONIALS                                 -->
+      <!-- ================================================================= -->
+      <section class="w-full bg-surface-container-lowest py-space-5xl">
+        <div
+          class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop space-y-space-3xl">
+          <div class="text-center max-w-xl mx-auto space-y-space-xs">
+            <span
+              class="font-label-sm text-label-sm uppercase tracking-widest text-amber-vibrant font-semibold">TESTIMONIALS</span>
+            <h2 class="font-headline-lg text-headline-lg font-bold uppercase text-cream-pure tracking-tight">VERIFIED
+              CLIENT WORDS.</h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-space-xl">
+            <!-- Review 1 -->
+            <div
+              class="bg-surface-charcoal p-space-2xl rounded-2xl shadow-xl flex flex-col justify-between space-y-space-lg">
+              <div class="space-y-space-md">
+                <span class="material-symbols-outlined text-amber-vibrant text-3xl">format_quote</span>
+                <p class="font-body-md text-body-md text-cream-pure italic leading-relaxed">
+                  “Professional in their approach and always prompt with solutions. They delivered our flagship store
+                  signage ahead of schedule with flawless illumination and pristine metal joints.”
+                </p>
+              </div>
+              <div class="pt-space-md">
+                <h4 class="font-title-md text-title-md font-bold text-cream-pure uppercase">Jency Thomas</h4>
+                <span class="font-label-sm text-label-sm text-amber-vibrant">Tea Day Retail Outlets</span>
+              </div>
+            </div>
+            <!-- Review 2 -->
+            <div
+              class="bg-surface-charcoal p-space-2xl rounded-2xl shadow-xl flex flex-col justify-between space-y-space-lg">
+              <div class="space-y-space-md">
+                <span class="material-symbols-outlined text-amber-vibrant text-3xl">format_quote</span>
+                <p class="font-body-md text-body-md text-cream-pure italic leading-relaxed">
+                  “We have done our 5 boards and a neon sign with The Board Company. The finish and build quality
+                  surpassed every vendor we previously contracted in Karnataka.”
+                </p>
+              </div>
+              <div class="pt-space-md">
+                <h4 class="font-title-md text-title-md font-bold text-cream-pure uppercase">Bharat Ram</h4>
+                <span class="font-label-sm text-label-sm text-amber-vibrant">Founder, Bublee Brand</span>
+              </div>
+            </div>
+            <!-- Review 3 -->
+            <div
+              class="bg-surface-charcoal p-space-2xl rounded-2xl shadow-xl flex flex-col justify-between space-y-space-lg">
+              <div class="space-y-space-md">
+                <span class="material-symbols-outlined text-amber-vibrant text-3xl">format_quote</span>
+                <p class="font-body-md text-body-md text-cream-pure italic leading-relaxed">
+                  “Prompt delivery, very helpful executive and meticulous installation even in challenging monsoon
+                  weather. The warm halo effect is the highlight of our storefront.”
+                </p>
+              </div>
+              <div class="pt-space-md">
+                <h4 class="font-title-md text-title-md font-bold text-cream-pure uppercase">Mathew</h4>
+                <span class="font-label-sm text-label-sm text-amber-vibrant">The Hole in the Wall Cafe</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 11. DRAMATIC FULL-WIDTH IMMERSIVE CTA                            -->
+      <!-- ================================================================= -->
+      <section class="relative w-full bg-canvas-obsidian py-space-5xl overflow-hidden">
+        <!-- Atmospheric Background Image -->
+        <div class="absolute inset-0 z-0">
+          <img alt="The Board Company architectural installation illuminated in night scene"
+            class="w-full h-full object-cover opacity-25"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuB91U0HeTAuZjE_eZspMo4Q8GWZThCTLHgoxf6Eo_nJdqqLy4R6zN1kaaO5H9Fg4IpWidAvaNeqAhC_1ruApbn0fZ1p3Kvy00nqAd82-WL5HwKfo7GhaQY9-_NVbF_CGoBAGrfzRD1MG4ZkmPS5M39qSbp-Ots4S9z19LxOnteflDsmLPSNtZG-1XEZOznNU3GE-SVZ2a_O5mQJNYYupgtS4g3bwj5J3zxEL2CMc6mgeONRByUP5LJP" />
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-canvas-obsidian via-canvas-obsidian/90 to-canvas-obsidian/80">
+          </div>
+        </div>
+        <div
+          class="relative z-10 max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop text-center space-y-space-xl">
+          <div class="max-w-3xl mx-auto space-y-space-md">
+            <span class="font-label-sm text-label-sm uppercase tracking-widest text-amber-vibrant font-semibold">GET
+              STARTED TODAY</span>
+            <h2 class="font-display text-display font-bold uppercase text-cream-pure tracking-tight leading-[1.02]">
+              READY TO MAKE YOUR BRAND STAND OUT?
+            </h2>
+            <p class="font-body-lg text-body-lg text-cream-subdued max-w-xl mx-auto">
+              Let’s create signage that people remember. Discuss your drawings, site coordinates, or brand ideas with
+              our engineering leads.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-space-md">
+            <a class="inline-flex items-center justify-center bg-primary-container text-on-primary font-label-md text-label-md uppercase px-9 py-4 rounded-lg shadow-[0_0_32px_rgba(245,197,24,0.35)] hover:bg-primary-fixed hover:-translate-y-1 transition-all duration-300"
+              href="#contact">
+              [ START YOUR PROJECT ]
+            </a>
+            <a class="inline-flex items-center justify-center bg-surface-charcoal text-cream-pure font-label-md text-label-md uppercase px-8 py-4 rounded-lg hover:bg-surface-olive-subtle hover:text-amber-vibrant hover:-translate-y-1 transition-all duration-300 shadow-md"
+              href="tel:+919986640129">
+              <span class="material-symbols-outlined text-sm mr-2 text-amber-vibrant">call</span>
+              <span>+91 99866 40129</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 12. INTERACTIVE FAQ ACCORDION                                     -->
+      <!-- ================================================================= -->
+      <section class="w-full bg-surface py-space-5xl">
+        <div class="max-w-4xl mx-auto px-margin-mobile md:px-margin-tablet space-y-space-2xl">
+          <div class="text-center space-y-space-xs">
+            <span
+              class="font-label-sm text-label-sm uppercase tracking-widest text-amber-vibrant font-semibold">TRANSPARENCY</span>
+            <h2 class="font-headline-lg text-headline-lg font-bold uppercase text-cream-pure tracking-tight">FREQUENTLY
+              ASKED QUESTIONS.</h2>
+          </div>
+          <div class="space-y-space-md" id="faq-container">
+            <!-- FAQ 1 -->
+            <div class="faq-item bg-surface-charcoal rounded-xl overflow-hidden shadow-md">
+              <button
+                class="w-full p-space-lg flex items-center justify-between text-left text-cream-pure font-title-lg text-title-lg font-semibold hover:text-amber-vibrant transition-colors">
+                <span>What is the typical turnaround time for a 3D LED channel board?</span>
+                <span
+                  class="material-symbols-outlined text-amber-vibrant transition-transform duration-300">expand_more</span>
+              </button>
+              <div
+                class="faq-answer px-space-lg pb-space-lg hidden font-body-sm text-body-sm text-cream-subdued leading-relaxed">
+                From initial site measurement and approved CAD blueprints, custom 3D fabricated lettering typically
+                takes 6 to 10 working days. For urgent store openings, our rapid atelier pathway delivers expedited
+                completion within 5 working days.
+              </div>
+            </div>
+            <!-- FAQ 2 -->
+            <div class="faq-item bg-surface-charcoal rounded-xl overflow-hidden shadow-md">
+              <button
+                class="w-full p-space-lg flex items-center justify-between text-left text-cream-pure font-title-lg text-title-lg font-semibold hover:text-amber-vibrant transition-colors">
+                <span>What is the difference between Halo-Lit and Front-Lit letters?</span>
+                <span
+                  class="material-symbols-outlined text-amber-vibrant transition-transform duration-300">expand_more</span>
+              </button>
+              <div
+                class="faq-answer px-space-lg pb-space-lg hidden font-body-sm text-body-sm text-cream-subdued leading-relaxed">
+                Front-lit signs illuminate directly through a translucent acrylic face, offering maximum punch and
+                readable contrast from long distances. Halo-lit (reverse-lit) signs project light backward onto the
+                architectural mounting surface, creating a sophisticated luxury silhouette effect ideal for upscale
+                retail and dining.
+              </div>
+            </div>
+            <!-- FAQ 3 -->
+            <div class="faq-item bg-surface-charcoal rounded-xl overflow-hidden shadow-md">
+              <button
+                class="w-full p-space-lg flex items-center justify-between text-left text-cream-pure font-title-lg text-title-lg font-semibold hover:text-amber-vibrant transition-colors">
+                <span>How does your 5-Year Comprehensive Warranty operate?</span>
+                <span
+                  class="material-symbols-outlined text-amber-vibrant transition-transform duration-300">expand_more</span>
+              </button>
+              <div
+                class="faq-answer px-space-lg pb-space-lg hidden font-body-sm text-body-sm text-cream-subdued leading-relaxed">
+                Our warranty covers all structural mounting hardware, metal degradation, power supply transformers, and
+                LED luminescence degradation. Should an electrical component fail, our Bangalore mobile field team
+                responds within 48 to 72 hours for on-site diagnostic and replacement.
+              </div>
+            </div>
+            <!-- FAQ 4 -->
+            <div class="faq-item bg-surface-charcoal rounded-xl overflow-hidden shadow-md">
+              <button
+                class="w-full p-space-lg flex items-center justify-between text-left text-cream-pure font-title-lg text-title-lg font-semibold hover:text-amber-vibrant transition-colors">
+                <span>Do you handle electrical integration and municipal permits in Bangalore?</span>
+                <span
+                  class="material-symbols-outlined text-amber-vibrant transition-transform duration-300">expand_more</span>
+              </button>
+              <div
+                class="faq-answer px-space-lg pb-space-lg hidden font-body-sm text-body-sm text-cream-subdued leading-relaxed">
+                Yes. Our certified civil and electrical engineers oversee structural scaffolding, direct conduit
+                connection with built-in surge protection, and advise on BBMP outdoor display regulatory guidelines.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 13. INSIGHTS & EDITORIAL ATELIER JOURNAL                         -->
+      <!-- ================================================================= -->
+      <section class="w-full bg-surface-container-lowest py-space-5xl">
+        <div
+          class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop space-y-space-3xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+            <div class="space-y-space-xs">
+              <span
+                class="font-label-sm text-label-sm uppercase tracking-widest text-amber-vibrant font-semibold">ATELIER
+                JOURNAL</span>
+              <h2 class="font-headline-lg text-headline-lg font-bold uppercase text-cream-pure tracking-tight">KNOWLEDGE
+                &amp; CASE STUDIES.</h2>
+            </div>
+            <a class="font-label-md text-label-md text-amber-vibrant uppercase hover:text-cream-pure transition-colors"
+              href="#contact">READ ALL ARTICLES →</a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-space-xl">
+            <!-- Post 1 -->
+            <article
+              class="group bg-surface-charcoal rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between">
+              <div>
+                <div class="h-48 overflow-hidden">
+                  <img alt="Close-up of brass halo-lit channel letter fabrication"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJsHtBhx45wd67qJ8E_bzkt1fPHU5rxjRIySAR-GW4OAgi4DyDcCuPm6PZIQR7CO8lb6y33gUrrlvHhVofgFq3RpD9ex77xAZuI43Tpk7p-Rr3SYsmm0OeNN5DO3vl8hLHPF90Z6untKj5P_vqkQzSKdvON7hotcOXU_b4O62eBcogydvirimeWPQ6mzF30hq4giCp0chyr4H5a8ctfxj0ndxzYvGIzh-t2CgYI8GgDFML-keiccwx" />
+                </div>
+                <div class="p-space-lg space-y-space-xs">
+                  <span class="font-label-sm text-label-sm uppercase text-amber-vibrant">DESIGN ADVISORY</span>
+                  <h3
+                    class="font-title-lg text-title-lg font-bold uppercase text-cream-pure group-hover:text-amber-vibrant transition-colors">
+                    Halo-Lit Brass vs. Front-Lit Acrylic: Choosing for High-End Facades
+                  </h3>
+                  <p class="font-body-sm text-body-sm text-cream-subdued">
+                    An analysis of street-level viewing angles, ambient lighting contrast, and material longevity.
+                  </p>
+                </div>
+              </div>
+              <div class="px-space-lg pb-space-lg pt-space-xs">
+                <span class="font-label-sm text-label-sm text-cream-subdued uppercase">4 MIN READ • FEB 2026</span>
+              </div>
+            </article>
+            <!-- Post 2 -->
+            <article
+              class="group bg-surface-charcoal rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between">
+              <div>
+                <div class="h-48 overflow-hidden">
+                  <img alt="Fabric lightbox illumination dispersion test"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbVp4F-eGNAZrjHj9HANdgPT6kcCrGyrPaz0KXABVLqArTBtdZqS0dl7R3wRx6rO6uA9jSUySMuOOM9UlGWWN0EFiAAmeKoUfq1qNL2xkzmrAQJpqYXZg4EXV3kyREEUMCq5Hk35ErwgzFyNoZxUEdl_or8VBJtRH7E7L_YsdPgUxaLrNg5T9XTHUX0dtBeP-38S_VVRODz5nE9VERyC7W31LFR8ugCXUmIh3pIgMrXyH_drNdiXOJ" />
+                </div>
+                <div class="p-space-lg space-y-space-xs">
+                  <span class="font-label-sm text-label-sm uppercase text-amber-vibrant">RETAIL OPTICS</span>
+                  <h3
+                    class="font-title-lg text-title-lg font-bold uppercase text-cream-pure group-hover:text-amber-vibrant transition-colors">
+                    How Right Luminescence Levels Drive 40% Higher Walk-In Footfall
+                  </h3>
+                  <p class="font-body-sm text-body-sm text-cream-subdued">
+                    Balancing nit brightness levels to prevent visual glare while ensuring daylight prominence.
+                  </p>
+                </div>
+              </div>
+              <div class="px-space-lg pb-space-lg pt-space-xs">
+                <span class="font-label-sm text-label-sm text-cream-subdued uppercase">6 MIN READ • JAN 2026</span>
+              </div>
+            </article>
+            <!-- Post 3 -->
+            <article
+              class="group bg-surface-charcoal rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between">
+              <div>
+                <div class="h-48 overflow-hidden">
+                  <img alt="Structural engineering of curved outdoor video wall"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcRDJ9bMWC5ju7WqNz7hEM3NtmS8HO2uFhmOB0v3eEqYoFmPWxSRJciPtD-VhGH0pB9gobrZWZ161ETGHzV5x8VpOdVXcaFataW2VWqAdyYwITewgQA0uKy27vLFiJjH7oIUm042bjigmEakr1itGjaVjkA-4m3ls17IAAHR9Uwzbr6dmVQV6QxSbp2pBmZ0tHK1Q4lHYqije9cVz579iu6ExSTP_tR6AlZG4jITbtFxGxNl3qBNRB" />
+                </div>
+                <div class="p-space-lg space-y-space-xs">
+                  <span class="font-label-sm text-label-sm uppercase text-amber-vibrant">CASE STUDY</span>
+                  <h3
+                    class="font-title-lg text-title-lg font-bold uppercase text-cream-pure group-hover:text-amber-vibrant transition-colors">
+                    Engineering Bangalore’s Premier Curved LED Video Facade
+                  </h3>
+                  <p class="font-body-sm text-body-sm text-cream-subdued">
+                    Overcoming thermal dissipation and wind-shear challenges across an expansive corner tower.
+                  </p>
+                </div>
+              </div>
+              <div class="px-space-lg pb-space-lg pt-space-xs">
+                <span class="font-label-sm text-label-sm text-cream-subdued uppercase">8 MIN READ • DEC 2025</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- ================================================================= -->
+      <!-- 14. FINAL INQUIRY & CONTACT DIRECTORY                             -->
+      <!-- ================================================================= -->
+      <section class="w-full bg-surface py-space-5xl" id="contact">
+        <div class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-3xl">
+            <!-- Left Contact Info -->
+            <div class="lg:col-span-5 space-y-space-xl">
+              <div class="space-y-space-xs">
+                <span class="font-label-sm text-label-sm uppercase tracking-widest text-amber-vibrant font-semibold">GET
+                  IN TOUCH</span>
+                <h2 class="font-headline-lg text-headline-lg font-bold uppercase text-cream-pure tracking-tight">HAVE A
+                  PROJECT IN MIND?</h2>
+                <p class="font-body-md text-body-md text-cream-subdued">
+                  Visit our manufacturing atelier or request an on-site structural audit anywhere across Bangalore.
+                </p>
+              </div>
+              <div class="space-y-space-md pt-space-md">
+                <div class="flex items-start gap-4 p-space-md bg-surface-charcoal rounded-xl shadow-md">
+                  <span class="material-symbols-outlined text-amber-vibrant text-2xl">call</span>
+                  <div>
+                    <span class="font-label-sm text-label-sm uppercase text-cream-subdued block">Direct Telephone</span>
+                    <a class="font-title-md text-title-md text-cream-pure hover:text-amber-vibrant font-semibold"
+                      href="tel:+919986640129">+91 99866 40129</a>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4 p-space-md bg-surface-charcoal rounded-xl shadow-md">
+                  <span class="material-symbols-outlined text-amber-vibrant text-2xl">pin_drop</span>
+                  <div>
+                    <span class="font-label-sm text-label-sm uppercase text-cream-subdued block">Atelier &amp;
+                      Works</span>
+                    <p class="font-body-md text-body-md text-cream-pure font-semibold">Yelahanka New Town, Bengaluru,
+                      Karnataka, India</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-4 p-space-md bg-surface-charcoal rounded-xl shadow-md">
+                  <span class="material-symbols-outlined text-amber-vibrant text-2xl">schedule</span>
+                  <div>
+                    <span class="font-label-sm text-label-sm uppercase text-cream-subdued block">Operating Hours</span>
+                    <p class="font-body-md text-body-md text-cream-pure">Mon – Sat: 9:30 AM – 7:30 PM IST</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Right Quick Quotation Card -->
+            <div
+              class="lg:col-span-7 bg-surface-charcoal p-space-2xl md:p-space-3xl rounded-2xl shadow-2xl space-y-space-lg">
+              <div class="space-y-space-2xs">
+                <h3 class="font-headline-sm text-headline-sm font-bold uppercase text-cream-pure tracking-tight">Request
+                  Specification &amp; Pricing</h3>
+                <p class="font-body-sm text-body-sm text-cream-subdued">Fill in your requirements for a comprehensive
+                  architectural proposal within 24 hours.</p>
+              </div>
+              <form class="space-y-space-md"
+                onsubmit="event.preventDefault(); alert('Thank you. A Board Company senior signage engineer will contact you shortly.');">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+                  <div class="space-y-1">
+                    <label class="font-label-sm text-label-sm uppercase text-cream-subdued">Your Name</label>
+                    <input
+                      class="w-full bg-surface-olive-subtle text-cream-pure px-4 py-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-vibrant placeholder-cream-subdued/40"
+                      placeholder="e.g. Arjun Menon" required="" type="text" />
+                  </div>
+                  <div class="space-y-1">
+                    <label class="font-label-sm text-label-sm uppercase text-cream-subdued">Phone Number</label>
+                    <input
+                      class="w-full bg-surface-olive-subtle text-cream-pure px-4 py-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-vibrant placeholder-cream-subdued/40"
+                      placeholder="+91 98765 43210" required="" type="tel" />
+                  </div>
+                </div>
+                <div class="space-y-1">
+                  <label class="font-label-sm text-label-sm uppercase text-cream-subdued">Signage Type Required</label>
+                  <select
+                    class="w-full bg-surface-olive-subtle text-cream-pure px-4 py-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-vibrant">
+                    <option>3D Halo-Lit / Channel Letters</option>
+                    <option>Fabric Backlit Lightbox</option>
+                    <option>Large Format Curved LED Video Wall</option>
+                    <option>Commercial Digital Video Boards</option>
+                    <option>Wayfinding &amp; Internal Campus Signage</option>
+                    <option>Other Custom Requirement</option>
+                  </select>
+                </div>
+                <div class="space-y-1">
+                  <label class="font-label-sm text-label-sm uppercase text-cream-subdued">Project Details / Site
+                    Location</label>
+                  <textarea
+                    class="w-full bg-surface-olive-subtle text-cream-pure px-4 py-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-amber-vibrant placeholder-cream-subdued/40"
+                    placeholder="Approximate dimensions, facade material, store location in Bangalore..."
+                    rows="3"></textarea>
+                </div>
+                <button
+                  class="w-full bg-primary-container text-on-primary font-label-md text-label-md uppercase py-4 rounded-lg shadow-lg hover:bg-primary-fixed transition-all font-semibold tracking-wider"
+                  type="submit">
+                  [ SUBMIT FOR FREE ATELIER QUOTE ]
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Accordion Vanilla Script -->
+      <script>
+        document.querySelectorAll('.faq-item button').forEach(button => {
+          button.addEventListener('click', () => {
+            const answer = button.nextElementSibling;
+            const icon = button.querySelector('.material-symbols-outlined');
+            const isHidden = answer.classList.contains('hidden');
+
+            // Close all answers
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+            document.querySelectorAll('.faq-item .material-symbols-outlined').forEach(i => i.style.transform = 'rotate(0deg)');
+
+            if (isHidden) {
+              answer.classList.remove('hidden');
+              icon.style.transform = 'rotate(180deg)';
+            }
+          });
+        });
+      </script>
+    </div>
+  </main>
+  <footer class="w-full bg-surface-container-lowest text-on-surface-variant pt-space-4xl pb-space-2xl">
+    <div class="max-w-max-content-width mx-auto px-margin-mobile md:px-margin-tablet lg:px-margin-desktop">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-2xl pb-space-3xl">
+        <div class="lg:col-span-4 space-y-space-md"><span
+            class="font-headline-sm text-headline-sm uppercase tracking-tight text-cream-pure block font-semibold">The
+            Board Company</span>
+          <p class="font-body-md text-body-md text-cream-subdued max-w-sm">Precision LED &amp; Architectural Signage
+            Manufacturing Atelier based in Bangalore, India.</p>
+          <div class="space-y-space-2xs text-cream-subdued pt-space-xs">
+            <p class="font-body-sm text-body-sm"><span class="text-primary font-medium">Fabrication Atelier:</span>
+              Yelahanka New Town, Bengaluru, Karnataka, India</p>
+            <p class="font-body-sm text-body-sm"><span class="text-primary font-medium">Direct Line:</span> +91 99866
+              40129</p>
+          </div>
+        </div>
+        <div class="lg:col-span-2 space-y-space-md">
+          <p class="font-label-sm text-label-sm uppercase tracking-widest text-primary">Company</p>
+          <ul class="space-y-space-sm">
+            <li class="font-body-sm text-body-sm"><a class="hover:text-cream-pure transition-colors duration-150"
+                data-path="about" href="#">About Us</a></li>
+            <li class="font-body-sm text-body-sm"><a class="hover:text-cream-pure transition-colors duration-150"
+                data-path="our-process" href="#">Our Process</a></li>
+            <li class="font-body-sm text-body-sm"><a class="hover:text-cream-pure transition-colors duration-150"
+                data-path="blogs" href="#">Atelier Journal</a></li>
+            <li class="font-body-sm text-body-sm"><a class="hover:text-cream-pure transition-colors duration-150"
+                data-path="contact" href="#">Contact &amp; Visits</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2 space-y-space-md">
+          <p class="font-label-sm text-label-sm uppercase tracking-widest text-primary">Services</p>
+          <ul class="space-y-space-sm">
+            <li class="font-body-sm text-body-sm"><a class="hover:text-cream-pure transition-colors duration-150"
+                data-path="services" href="#">Architectural LED</a></li>
+            <li class="font-body-sm text-body-sm"><a class="hover:text-cream-pure transition-colors duration-150"
+                data-path="services" href="#">Metal Lettering</a></li>
+            <li class="font-body-sm text-body-sm"><a class="hover:text-cream-pure transition-colors duration-150"
+                data-path="services" href="#">Wayfinding Systems</a></li>
+            <li class="font-body-sm text-body-sm"><a class="hover:text-cream-pure transition-colors duration-150"
+                data-path="services" href="#">Bespoke Monoliths</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2 space-y-space-md">
+          <p class="font-label-sm text-label-sm uppercase tracking-widest text-primary">Portfolio</p>
+          <ul class="space-y-space-sm">
+            <li class="font-body-sm text-body-sm"><a class="hover:text-cream-pure transition-colors duration-150"
+                data-path="projects" href="#">Corporate Campuses</a></li>
+            <li class="font-body-sm text-body-sm"><a class="hover:text-cream-pure transition-colors duration-150"
+                data-path="projects" href="#">Luxury Retail Facades</a></li>
+            <li class="font-body-sm text-body-sm"><a class="hover:text-cream-pure transition-colors duration-150"
+                data-path="projects" href="#">Hospitality Signage</a></li>
+            <li class="font-body-sm text-body-sm"><a class="hover:text-cream-pure transition-colors duration-150"
+                data-path="projects" href="#">Civic Monuments</a></li>
+          </ul>
+        </div>
+        <div class="lg:col-span-2 space-y-space-md">
+          <p class="font-label-sm text-label-sm uppercase tracking-widest text-primary">Network</p>
+          <ul class="space-y-space-sm">
+            <li class="font-body-sm text-body-sm"><a
+                class="hover:text-cream-pure transition-colors duration-150 flex items-center gap-space-2xs"
+                href="https://instagram.com" rel="noreferrer" target="_blank">Instagram</a></li>
+            <li class="font-body-sm text-body-sm"><a
+                class="hover:text-cream-pure transition-colors duration-150 flex items-center gap-space-2xs"
+                href="https://facebook.com" rel="noreferrer" target="_blank">Facebook</a></li>
+            <li class="font-body-sm text-body-sm"><a
+                class="hover:text-cream-pure transition-colors duration-150 flex items-center gap-space-2xs"
+                href="https://linkedin.com" rel="noreferrer" target="_blank">LinkedIn</a></li>
+            <li class="font-body-sm text-body-sm"><a
+                class="hover:text-cream-pure transition-colors duration-150 flex items-center gap-space-2xs"
+                data-path="legal" href="#">Terms &amp; Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div
+        class="pt-space-xl flex flex-col md:flex-row items-center justify-between gap-space-md text-cream-subdued text-center md:text-left">
+        <p class="font-body-sm text-body-sm">© 2026 The Board Company. All rights reserved.</p>
+        <p class="font-label-sm text-label-sm uppercase tracking-widest text-outline">Bengaluru Atelier • Architectural
+          Grade</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

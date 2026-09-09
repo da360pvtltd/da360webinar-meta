@@ -108,7 +108,7 @@ export function BookingForm({ className }: { className?: string }) {
         toast.success("Seat reserved! Redirecting to payment...");
 
         window.location.href =
-          "https://rzp.io/rzp/98x2sdr5";
+          "https://rzp.io/rzp/meta-seminar-da360";
       } else {
         toast.error("Submission failed.");
       }
