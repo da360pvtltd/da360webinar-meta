@@ -31,7 +31,7 @@ export function BookingForm({ className }: { className?: string }) {
     const phoneRegex = /^[6-9]\d{9}$/;
 
     if (!phoneRegex.test(whatsapp)) {
-      return "Enter a valid WhatsApp number";
+      return "Enter a valid 10-digit WhatsApp number, with or without +91";
     }
 
     return null;
@@ -69,7 +69,9 @@ export function BookingForm({ className }: { className?: string }) {
     const values = {
       name: String(formData.get("name") || ""),
       email: String(formData.get("email") || ""),
-      whatsapp: String(formData.get("whatsapp") || ""),
+      whatsapp: String(formData.get("whatsapp") || "")
+        .replace(/\s+/g, "")
+        .replace(/^\+91/, ""),
     };
 
     const error = validateForm(values);
@@ -159,7 +161,7 @@ export function BookingForm({ className }: { className?: string }) {
       <form onSubmit={handleSubmit} className="mt-4 flex flex-col justify-start gap-3">
         <Field id="name" name="name" label="Full name" placeholder="e.g. Priya Sharma" />
         <Field id="email" name="email" label="Email address" type="email" placeholder="you@example.com" />
-        <Field id="whatsapp" name="whatsapp" label="WhatsApp number" placeholder="+91 98xxxxxxxx" />
+        <Field id="whatsapp" name="whatsapp" label="WhatsApp number" type="tel" placeholder="+91 98xxxxxxxx" />
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
           <Button
