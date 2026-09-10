@@ -161,7 +161,7 @@ export function BookingForm({ className }: { className?: string }) {
       <form onSubmit={handleSubmit} className="mt-4 flex flex-col justify-start gap-3">
         <Field id="name" name="name" label="Full name" placeholder="e.g. Priya Sharma" />
         <Field id="email" name="email" label="Email address" type="email" placeholder="you@example.com" />
-        <Field id="whatsapp" name="whatsapp" label="WhatsApp number" type="tel" placeholder="+91 98xxxxxxxx" />
+        <Field id="whatsapp" name="whatsapp" label="WhatsApp number" type="tel" prefix="+91" placeholder="98765 43210" />
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-1">
           <Button
@@ -205,12 +205,14 @@ function Field({
   label,
   type = "text",
   placeholder,
+  prefix,
 }: {
   id: string;
   name: string;
   label: string;
   type?: string;
   placeholder?: string;
+  prefix?: string;
 }) {
   return (
     <div className="space-y-1">
@@ -218,14 +220,27 @@ function Field({
         {label}
       </Label>
 
-      <Input
-        id={id}
-        name={name}
-        type={type}
-        placeholder={placeholder}
-        required
-        className="h-12 sm:h-14 rounded-xl border-white/10 bg-white/5 text-dark-surface-foreground placeholder:text-dark-surface-foreground/40 focus-visible:ring-primary"
-      />
+      <div className="relative">
+        {prefix && (
+          <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center">
+            <span id={`${id}-prefix`} className="border-r border-white/10 pr-3 text-sm text-dark-surface-foreground/80">
+              {prefix}
+            </span>
+          </span>
+        )}
+        <Input
+          id={id}
+          name={name}
+          type={type}
+          placeholder={placeholder}
+          aria-describedby={prefix ? `${id}-prefix` : undefined}
+          required
+          className={cn(
+            "h-12 sm:h-14 rounded-xl border-white/10 bg-white/5 text-dark-surface-foreground placeholder:text-dark-surface-foreground/40 focus-visible:ring-primary",
+            prefix && "pl-16",
+          )}
+        />
+      </div>
     </div>
   );
 }
