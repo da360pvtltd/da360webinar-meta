@@ -1,12 +1,12 @@
-import mentorAsset from "@/assets/satya.jpeg";
+import mentorAsset from "@/assets/Abhishek_B.png";
 
 const mentorPortrait = mentorAsset;
 
 const stats = [
-  { value: "5Cr+", label: "Budget Spent" },
-  { value: "80+", label: "Campaigns" },
+  { value: "10Cr+", label: "Budget Spent" },
+  { value: "100+", label: "Campaigns" },
   { value: "15,000+", label: "Leads Generated" },
-  { value: "25+", label: "Platforms Leveraged" },
+  { value: "5,000+", label: "Professionals Trained" },
 ];
 
 export function Mentor() {
@@ -19,7 +19,7 @@ export function Mentor() {
   <div className="rounded-3xl bg-secondary border border-border relative overflow-hidden min-h-[320px]">
     <img
       src={mentorPortrait}
-      alt="Sathiyaseelan S - your workshop mentor"
+      alt="Abhishek B - your workshop mentor"
       loading="lazy"
       className="absolute inset-0 h-full w-full object-cover object-top"
     />
@@ -29,20 +29,28 @@ export function Mentor() {
             <div>
               <p className="text-xs font-bold tracking-[0.2em] text-primary">YOUR MENTOR</p>
               <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-foreground">
-                SATHIYASEELAN S
+                Abhishek B
               </h3>
               <div className="mt-2 inline-flex items-center gap-2">
                 <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold">
-                  Performance Marketer
+                  Performance Marketing Specialist & Trainer
                 </span>
               </div>
             </div>
 
             <p>
-              Performance Marketing Specialist with proven expertise in driving sales, app installs, and lead generation across multiple industries. Over the past <strong className="text-foreground">three years</strong>, I've managed and optimized campaigns with monthly ad spends exceeding <strong className="text-foreground">₹5 crore</strong>, consistently maximizing ROAS.
+              A Performance Marketing Specialist and Trainer with 7+ years of 
+              experience in driving leads and sales through Meta Ads. I’ve managed  
+               <strong className="text-foreground"> 100+ campaigns</strong>, 
+                and helped businesses generate  
+               <strong className="text-foreground"> ₹10+ crore</strong>,
+                in revenue across multiple industries.
             </p>
             <p>
-              My core strength lies in <strong className="text-foreground">Google Ads</strong> and <strong className="text-foreground">Meta Ads</strong>, where I develop data-driven strategies, execute high-impact campaigns, and scale winning campaigns for sustainable growth.
+              My expertise lies in building <strong className="text-foreground">data-driven Meta Ads strategies</strong>
+                launching high-impact campaigns, and scaling winning ads for sustainable growth. Beyond managing campaigns,
+                 I’ve trained <strong className="text-foreground">5,000+ professionals</strong>, 
+               to master performance marketing and achieve real-world results.
             </p>
 
             <div>
