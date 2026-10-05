@@ -8,6 +8,7 @@ import { RealPractitioners } from "@/components/landing/RealPractitioners";
 import { WorkshopWorth } from "@/components/landing/WorkshopWorth";
 import { SocialProof } from "@/components/landing/SocialProof";
 import { Testimonial } from "@/components/landing/Testimonial";
+import { VideoTestimonial } from "@/components/landing/VideoTestimonial";
 import { ToolsGrid } from "@/components/landing/ToolsGrid";
 import { SkillStack } from "@/components/landing/SkillStack";
 import { Mentor } from "@/components/landing/Mentor";
@@ -44,6 +45,7 @@ function Index() {
         <RealPractitioners />
         <WorkshopWorth />
         <SocialProof />
+        <VideoTestimonial />
         <Testimonial /> 
         <ToolsGrid />
         <SkillStack />

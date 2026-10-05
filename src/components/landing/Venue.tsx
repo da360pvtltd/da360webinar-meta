@@ -21,6 +21,7 @@ export function Venue() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+            
           </div>
 
           <div className="rounded-3xl border border-border bg-secondary p-8 flex flex-col">
