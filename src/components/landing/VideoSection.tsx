@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import workshopIntro from "@/assets/mentor.mp4";
+import workshopIntro from "@/assets/AbhishekSeminarVideo.mp4";
 
 export function VideoSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
