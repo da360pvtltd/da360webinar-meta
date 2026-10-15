@@ -68,7 +68,7 @@ function ThankYou() {
 
         <div className="ty-details">
           <div className="ty-row"><span>📅 Date</span><strong>Saturday, 24th October 2026</strong></div>
-          <div className="ty-row"><span>🕙 Time</span><strong>10:00 AM to 1:00 PM</strong></div>
+          <div className="ty-row"><span>🕙 Time</span><strong>11:00 AM on words </strong></div>
           <div className="ty-row"><span>📍 Venue</span><strong>Digital Academy 360, J. P. Nagar, Bengaluru 560078
 </strong></div>
           <div className="ty-row"><strong>Please arrive a few minutes before the scheduled start time.</strong></div>
