@@ -29,7 +29,7 @@ export function Mentor() {
             <div>
               <p className="text-xs font-bold tracking-[0.2em] text-primary">YOUR MENTOR</p>
               <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-foreground">
-                SATHASEELAN S
+                SATHYASEELAN S
               </h3>
               <div className="mt-2 inline-flex items-center gap-2">
                 <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold">
