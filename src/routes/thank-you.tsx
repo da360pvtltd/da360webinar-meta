@@ -44,7 +44,7 @@ function ThankYou() {
         <div className="ty-kicker">Payment received</div>
         <h1>Your registration has been confirmed.</h1>
         <p className="ty-sub">
-          This is a reminder that you are scheduled to attend the Meta ads  workshop on 24th OCTOBER at 10:00 AM at Digital Academy 360, JP Nagar.
+          This is a reminder that you are scheduled to attend the Meta ads  workshop on 14th NOVEMBER at 10:00 AM at Digital Academy 360, JP Nagar.
         </p>
 
         {/* ── Video ── */}
@@ -67,8 +67,8 @@ function ThankYou() {
         </div>
 
         <div className="ty-details">
-          <div className="ty-row"><span>📅 Date</span><strong>Saturday, 24th October 2026</strong></div>
-          <div className="ty-row"><span>🕙 Time</span><strong>11:00 AM on words </strong></div>
+          <div className="ty-row"><span>📅 Date</span><strong>Saturday, 14th November 2026</strong></div>
+          <div className="ty-row"><span>🕙 Time</span><strong>10:00 AM on words </strong></div>
           <div className="ty-row"><span>📍 Venue</span><strong>Digital Academy 360, J. P. Nagar, Bengaluru 560078
 </strong></div>
           <div className="ty-row"><strong>Please arrive a few minutes before the scheduled start time.</strong></div>

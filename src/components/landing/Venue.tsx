@@ -34,7 +34,7 @@ export function Venue() {
               </div>
               <div className="flex gap-3">
                 <span aria-hidden className="text-lg">🚇</span>
-                <p>Nearest Metro: Jayadeva Hospital (Yellow Line) 3 min auto</p>
+                <p>Nearest Metro: Jayadeva Hospital</p>
               </div>
               <div className="flex gap-3">
                 <span aria-hidden className="text-lg">🅿️</span>
