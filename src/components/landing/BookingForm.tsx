@@ -110,7 +110,7 @@ export function BookingForm({ className }: { className?: string }) {
         toast.success("Seat reserved! Redirecting to payment...");
 
         window.location.href =
-          "https://pages.razorpay.com/meta-seminar-nov26";
+          "https://rzp.io/rzp/BCH4EgfT";
       } else {
         toast.error("Submission failed.");
       }

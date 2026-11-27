@@ -1,4 +1,4 @@
-import mentorAsset from "@/assets/satya.jpeg";
+import mentorAsset from "@/assets/Abhishek_B.png";
 
 const mentorPortrait = mentorAsset;
 
@@ -29,7 +29,7 @@ export function Mentor() {
             <div>
               <p className="text-xs font-bold tracking-[0.2em] text-primary">YOUR MENTOR</p>
               <h3 className="mt-2 text-2xl sm:text-3xl font-bold text-foreground">
-                SATHYASEELAN S
+                ABHISHEK B
               </h3>
               <div className="mt-2 inline-flex items-center gap-2">
                 <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold">
@@ -39,9 +39,11 @@ export function Mentor() {
             </div>
 
             <p>
-              Performance Marketing Specialist with proven expertise in driving sales, app installs,
-              and lead generation across multiple industries. Over the past three years, I've managed 
-              and optimized campaigns with monthly ad spends exceeding <strong className="text-foreground">5 crore</strong>, consistently maximizing ROAS.
+             Performance Marketing Specialist and Trainer with proven expertise in driving
+              leads and sales through Meta Ads. Over the past seven years, I've handled 
+              100+ campaigns and generated over  <strong className="text-foreground">₹10 crore</strong>
+              in revenue for businesses across multiple industries
+          
             </p>
             <p>
              My core strength lies in <strong className="text-foreground">Google Ads</strong> and <strong className="text-foreground">Meta Ads</strong>, where I develop data-driven strategies,
