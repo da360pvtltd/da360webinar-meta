@@ -1,0 +1,317 @@
+import { googleAppsScriptUrl, workshopName } from "./payment-config";
+
+export type WebhookEnv = {
+  RAZORPAY_WEBHOOK_SECRET: string;
+  INTERNAL_SHARED_SECRET: string;
+  RAZORPAY_PAYMENT_LINK_ID?: string;
+  RAZORPAY_PAYMENT_PAGE_ID?: string;
+  RAZORPAY_EXPECTED_AMOUNT_PAISE?: string;
+  GOOGLE_APPS_SCRIPT_URL?: string;
+};
+
+type LooseRecord = Record<string, unknown>;
+
+const SUPPORTED_PAID_EVENTS = new Set([
+  "payment_link.paid",
+  "payment.captured",
+  "order.paid",
+]);
+
+function asRecord(value: unknown): LooseRecord {
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    return value as LooseRecord;
+  }
+  return {};
+}
+
+function asString(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function pickNoteValue(notes: LooseRecord, keys: string[]): string {
+  for (const key of keys) {
+    const direct = asString(notes[key]);
+    if (direct) return direct;
+  }
+  const lowerMap = new Map<string, string>();
+  for (const [k, v] of Object.entries(notes)) {
+    const str = asString(v);
+    if (str) lowerMap.set(k.toLowerCase(), str);
+  }
+  for (const key of keys) {
+    const found = lowerMap.get(key.toLowerCase());
+    if (found) return found;
+  }
+  return "";
+}
+
+export async function handleRazorpayWebhook(
+  request: Request,
+  env: WebhookEnv,
+): Promise<Response> {
+  if (request.method !== "POST") {
+    return Response.json(
+      {
+        status: "Webhook endpoint active",
+        message: "Use POST for Razorpay events",
+      },
+      {
+        status: 405,
+        headers: { Allow: "POST" },
+      },
+    );
+  }
+
+  try {
+    if (!env?.RAZORPAY_WEBHOOK_SECRET || !env?.INTERNAL_SHARED_SECRET) {
+      return Response.json(
+        {
+          success: false,
+          error: "Missing webhook configuration",
+        },
+        { status: 500 },
+      );
+    }
+
+    const rawBody = await request.arrayBuffer();
+    const signature = request.headers.get("x-razorpay-signature");
+
+    if (!signature || !/^[a-fA-F0-9]{64}$/.test(signature)) {
+      return Response.json(
+        {
+          success: false,
+          error: "Invalid or missing signature",
+        },
+        { status: 401 },
+      );
+    }
+
+    const encoder = new TextEncoder();
+    const key = await crypto.subtle.importKey(
+      "raw",
+      encoder.encode(env.RAZORPAY_WEBHOOK_SECRET),
+      {
+        name: "HMAC",
+        hash: "SHA-256",
+      },
+      false,
+      ["verify"],
+    );
+
+    const signatureBytes = Uint8Array.from(
+      signature.match(/.{2}/g)!.map((hex) => parseInt(hex, 16)),
+    );
+
+    const valid = await crypto.subtle.verify("HMAC", key, signatureBytes, rawBody);
+
+    if (!valid) {
+      return Response.json(
+        {
+          success: false,
+          error: "Invalid Razorpay signature",
+        },
+        { status: 401 },
+      );
+    }
+
+    const body = asRecord(JSON.parse(new TextDecoder().decode(rawBody)));
+    const event = asString(body.event);
+
+    // Supports both Razorpay Payment Links (payment_link.paid)
+    // and Razorpay Payment Pages / Orders (payment.captured, order.paid).
+    if (!SUPPORTED_PAID_EVENTS.has(event)) {
+      return Response.json({
+        success: true,
+        ignored: true,
+        event,
+      });
+    }
+
+    const bodyPayload = asRecord(body.payload);
+    const payment = asRecord(asRecord(bodyPayload.payment).entity);
+    const paymentLink = asRecord(asRecord(bodyPayload.payment_link).entity);
+    const order = asRecord(asRecord(bodyPayload.order).entity);
+
+    const paymentId = asString(payment.id);
+    const paymentStatus = asString(payment.status);
+    const orderId = asString(payment.order_id) || asString(order.id);
+    const paymentLinkId = asString(paymentLink.id);
+    const eventId =
+      request.headers.get("x-razorpay-event-id") || (paymentId ? `${event}:${paymentId}` : "");
+
+    // Optional campaign filter for Payment Links
+    if (
+      event === "payment_link.paid" &&
+      env.RAZORPAY_PAYMENT_LINK_ID &&
+      paymentLinkId !== env.RAZORPAY_PAYMENT_LINK_ID
+    ) {
+      return Response.json({
+        success: true,
+        ignored: true,
+        reason: "payment_link_mismatch",
+      });
+    }
+
+    const notes: LooseRecord = {
+      ...asRecord(order.notes),
+      ...asRecord(paymentLink.notes),
+      ...asRecord(payment.notes),
+    };
+
+    // Optional campaign filter for Payment Pages
+    if (env.RAZORPAY_PAYMENT_PAGE_ID && event !== "payment_link.paid") {
+      const candidatePageRefs = [
+        pickNoteValue(notes, ["payment_page_id", "page_id"]),
+        asString(payment.description),
+        asString(order.receipt),
+        asString(payment.invoice_id),
+      ].join(" ");
+
+      if (!candidatePageRefs.includes(env.RAZORPAY_PAYMENT_PAGE_ID)) {
+        return Response.json({
+          success: true,
+          ignored: true,
+          reason: "payment_page_mismatch",
+        });
+      }
+    }
+
+    const amountPaise = Number(payment.amount ?? order.amount_paid ?? paymentLink.amount_paid ?? 0);
+
+    // Optional amount filter (in paise, e.g. "7900" for ₹79)
+    if (
+      env.RAZORPAY_EXPECTED_AMOUNT_PAISE &&
+      Number.isFinite(Number(env.RAZORPAY_EXPECTED_AMOUNT_PAISE)) &&
+      amountPaise !== Number(env.RAZORPAY_EXPECTED_AMOUNT_PAISE)
+    ) {
+      return Response.json({
+        success: true,
+        ignored: true,
+        reason: "amount_mismatch",
+      });
+    }
+
+    const isPaymentConfirmed =
+      Boolean(paymentId) &&
+      (event === "payment_link.paid"
+        ? paymentStatus === "captured" &&
+          asString(paymentLink.status) === "paid" &&
+          Number(paymentLink.amount_paid ?? 0) >= Number(paymentLink.amount ?? 0)
+        : event === "payment.captured"
+          ? paymentStatus === "captured"
+          : paymentStatus === "captured" || asString(order.status) === "paid");
+
+    if (!eventId || !isPaymentConfirmed) {
+      return Response.json(
+        {
+          success: false,
+          error: "Payment confirmation incomplete",
+        },
+        { status: 422 },
+      );
+    }
+
+    const linkCustomer = asRecord(paymentLink.customer);
+
+    const contact =
+      asString(payment.contact) ||
+      asString(linkCustomer.contact) ||
+      pickNoteValue(notes, ["phone", "whatsapp", "whatsapp_number", "mobile", "contact"]);
+
+    const email =
+      asString(payment.email) ||
+      asString(linkCustomer.email) ||
+      pickNoteValue(notes, ["email", "email_address"]);
+
+    const customerName =
+      asString(linkCustomer.name) ||
+      pickNoteValue(notes, ["name", "full_name", "fullname", "customer_name"]);
+
+    if (!contact && !email) {
+      return Response.json(
+        {
+          success: false,
+          error: "Customer phone and email missing",
+        },
+        { status: 422 },
+      );
+    }
+
+    const payload = {
+      action: "razorpay_event",
+      token: env.INTERNAL_SHARED_SECRET,
+      event_id: eventId,
+      event,
+      lead_id: pickNoteValue(notes, ["lead_id"]),
+      order_id: orderId,
+      payment_id: paymentId,
+      payment_ref_id:
+        paymentLinkId ||
+        pickNoteValue(notes, ["payment_page_id", "page_id"]) ||
+        asString(payment.invoice_id),
+      amount: amountPaise,
+      currency: asString(payment.currency) || asString(order.currency) || "INR",
+      method: asString(payment.method),
+      name: customerName,
+      email,
+      contact,
+      workshop: workshopName,
+      created_at: payment.created_at ?? body.created_at ?? Math.floor(Date.now() / 1000),
+      error_description: "",
+    };
+
+    const targetAppsScriptUrl = env.GOOGLE_APPS_SCRIPT_URL || googleAppsScriptUrl;
+
+    const response = await fetch(targetAppsScriptUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+      redirect: "follow",
+    });
+
+    const responseText = await response.text();
+    let result: LooseRecord = {};
+    try {
+      result = asRecord(JSON.parse(responseText));
+    } catch {
+      console.error("Google Sheets returned non-JSON response", response.status);
+      return Response.json(
+        {
+          success: false,
+          error: "Google Sheets returned invalid response",
+        },
+        { status: 502 },
+      );
+    }
+
+    if (!response.ok || result.success !== true) {
+      console.error("Google Sheets payment update failed", response.status, asString(result.error));
+      return Response.json(
+        {
+          success: false,
+          error: "Google Sheets update failed",
+        },
+        { status: 502 },
+      );
+    }
+
+    return Response.json({
+      success: true,
+      message: "Payment processed successfully",
+      payment_id: paymentId,
+      matched: Boolean(result.matched),
+      duplicate: Boolean(result.duplicate),
+    });
+  } catch (error) {
+    console.error("Razorpay webhook processing failed", error);
+    return Response.json(
+      {
+        success: false,
+        error: "Webhook processing failed",
+      },
+      { status: 500 },
+    );
+  }
+}

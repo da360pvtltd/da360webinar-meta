@@ -1,11 +1,13 @@
 import "./lib/error-capture";
-
+import { handleRazorpayWebhook, type WebhookEnv } from "./lib/razorpay-webhook";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
 };
+
+type WorkerEnv = WebhookEnv;
 
 let serverEntryPromise: Promise<ServerEntry> | undefined;
 
@@ -37,8 +39,15 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
   });
 }
 
+const RAZORPAY_WEBHOOK_PATH = "/api/payments-webinar/webhook";
+
 export default {
-  async fetch(request: Request, env: unknown, ctx: unknown) {
+  async fetch(request: Request, env: WorkerEnv, ctx: unknown) {
+    const pathname = new URL(request.url).pathname.replace(/\/+$/, "");
+    if (pathname === RAZORPAY_WEBHOOK_PATH) {
+      return handleRazorpayWebhook(request, env);
+    }
+
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

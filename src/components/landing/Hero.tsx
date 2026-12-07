@@ -19,7 +19,7 @@ export function Hero() {
 
             <div className="mt-5 space-y-4">
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight text-dark-surface-foreground">
-                Get ready to create your  <span className="text-accent">Meta.</span>
+                Get ready to create your  <span className="text-accent">Meta Ads.</span>
               </h1>
               <p className="text-sm sm:text-base lg:text-lg text-dark-surface-foreground/75 leading-relaxed">
                 Learn to run high-performing Meta ads, reach the right audience, and grow your business all in one live workshop.
