@@ -45,10 +45,33 @@ function pickNoteValue(notes: LooseRecord, keys: string[]): string {
   return "";
 }
 
+function readEnvVar(env: Partial<WebhookEnv> | undefined, key: keyof WebhookEnv): string {
+  const fromWorkerEnv = env?.[key];
+  if (typeof fromWorkerEnv === "string" && fromWorkerEnv.trim()) {
+    return fromWorkerEnv.trim();
+  }
+  const procEnv =
+    typeof process !== "undefined" && process?.env ? process.env : undefined;
+  const fromProcessEnv = procEnv?.[key];
+  return typeof fromProcessEnv === "string" ? fromProcessEnv.trim() : "";
+}
+
+function resolveWebhookEnv(env: Partial<WebhookEnv> | undefined): WebhookEnv {
+  return {
+    RAZORPAY_WEBHOOK_SECRET: readEnvVar(env, "RAZORPAY_WEBHOOK_SECRET"),
+    INTERNAL_SHARED_SECRET: readEnvVar(env, "INTERNAL_SHARED_SECRET"),
+    RAZORPAY_PAYMENT_LINK_ID: readEnvVar(env, "RAZORPAY_PAYMENT_LINK_ID") || undefined,
+    RAZORPAY_PAYMENT_PAGE_ID: readEnvVar(env, "RAZORPAY_PAYMENT_PAGE_ID") || undefined,
+    RAZORPAY_EXPECTED_AMOUNT_PAISE: readEnvVar(env, "RAZORPAY_EXPECTED_AMOUNT_PAISE") || undefined,
+    GOOGLE_APPS_SCRIPT_URL: readEnvVar(env, "GOOGLE_APPS_SCRIPT_URL") || undefined,
+  };
+}
+
 export async function handleRazorpayWebhook(
   request: Request,
-  env: WebhookEnv,
+  rawEnv?: Partial<WebhookEnv>,
 ): Promise<Response> {
+  const env = resolveWebhookEnv(rawEnv);
   if (request.method !== "POST") {
     return Response.json(
       {

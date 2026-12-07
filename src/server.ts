@@ -42,7 +42,7 @@ async function normalizeCatastrophicSsrResponse(response: Response): Promise<Res
 const RAZORPAY_WEBHOOK_PATH = "/api/payments-webinar/webhook";
 
 export default {
-  async fetch(request: Request, env: WorkerEnv, ctx: unknown) {
+  async fetch(request: Request, env?: Partial<WorkerEnv>, ctx?: unknown) {
     const pathname = new URL(request.url).pathname.replace(/\/+$/, "");
     if (pathname === RAZORPAY_WEBHOOK_PATH) {
       return handleRazorpayWebhook(request, env);
