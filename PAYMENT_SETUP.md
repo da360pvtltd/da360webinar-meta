@@ -9,10 +9,13 @@
    - Redirects to Razorpay only after Apps Script returns `{ "success": true }`.
 
 2. **Razorpay payment confirmation (`src/lib/razorpay-webhook.ts` → `google-apps-script/Code.gs`)**:
+   - **Workshop-only filtering (built in by default):**
+     - Accepts **only** ₹79 (`7900` paise) payments (`defaultWorkshopAmountPaise` in `src/lib/payment-config.ts`, overridable via `RAZORPAY_EXPECTED_AMOUNT_PAISE` in Vercel or `EXPECTED_AMOUNT_INR` in Apps Script; set `0` to disable).
+     - Filters to your workshop Payment Page ID **`pl_U4iGtO2TDSuCEZ`** (`https://rzp.io/rzp/BCH4EgfT`, overridable via `RAZORPAY_PAYMENT_PAGE_ID` in Vercel or `ALLOWED_PAYMENT_PAGE_IDS` in Apps Script).
+     - In Apps Script, payments that do **not** match an existing workshop form lead in `Leads` are **ignored** unless explicitly tagged with `pl_U4iGtO2TDSuCEZ` — preventing unrelated DA360 course/product payments on the shared Razorpay account from entering your workshop sheet.
    - Supports **both** Razorpay Payment Links (`payment_link.paid`) and Razorpay Payment Pages (`payment.captured`, `order.paid`).
    - Matches the existing lead row by `Lead ID`, normalized last-10-digit `Phone`, or lowercase `Email`, and updates that **same row** from `Unpaid` → `Paid` with `Amount (INR)` (auto-converted from paise), `Payment Method`, `Payment ID`, `Order ID`, and `Paid At (IST)`.
    - Deduplicates retries via `Payment ID` and `Razorpay Event ID`.
-   - If someone pays directly on Razorpay without a matching form submission, appends 1 new `Paid` row so no paying attendee is lost.
 
 ---
 

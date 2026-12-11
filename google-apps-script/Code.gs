@@ -25,6 +25,8 @@
  */
 
 const DEFAULT_SHEET_NAME = "Leads";
+const DEFAULT_EXPECTED_AMOUNT_INR = 79;
+const DEFAULT_ALLOWED_PAGE_IDS = ["pl_U4iGtO2TDSuCEZ"];
 const TIMEZONE = "Asia/Kolkata";
 const LOCK_TIMEOUT_MS = 15000;
 
@@ -310,6 +312,7 @@ function handleWorkerRazorpayEvent_(data, queryToken) {
     paymentId: paymentId,
     orderId: cleanString_(data.order_id),
     paymentRefId: cleanString_(data.payment_ref_id),
+    workshopPageVerified: data.workshop_page_verified === true || data.workshop_page_verified === "true",
     amountInr: paiseToRupees_(data.amount),
     currency: cleanString_(data.currency) || "INR",
     method: cleanString_(data.method),
@@ -407,16 +410,27 @@ function handleDirectRazorpayWebhook_(body, queryToken) {
         ? order.amount_paid
         : paymentLink.amount_paid;
 
+  const paymentRefId =
+    cleanString_(paymentLink.id) ||
+    cleanString_(verifiedPayment.payment_link_id) ||
+    pickNote_(notes, ["payment_page_id", "page_id", "payment_link_id"]) ||
+    cleanString_(verifiedPayment.invoice_id);
+
+  const directSearchText = [
+    paymentRefId,
+    cleanString_(verifiedPayment.description),
+    cleanString_(order.receipt),
+    cleanString_(paymentLink.title),
+  ].join(" ");
+
   return recordConfirmedPayment_({
     event: event,
     eventId: event + ":" + paymentId,
     leadId: pickNote_(notes, ["lead_id"]),
     paymentId: paymentId,
     orderId: cleanString_(verifiedPayment.order_id) || cleanString_(order.id),
-    paymentRefId:
-      cleanString_(paymentLink.id) ||
-      pickNote_(notes, ["payment_page_id", "page_id"]) ||
-      cleanString_(verifiedPayment.invoice_id),
+    paymentRefId: paymentRefId,
+    workshopPageVerified: isAllowedPageRef_(directSearchText, config.allowedPageIds),
     amountInr: paiseToRupees_(amountPaise),
     currency: cleanString_(verifiedPayment.currency) || cleanString_(order.currency) || "INR",
     method: cleanString_(verifiedPayment.method),
@@ -433,6 +447,7 @@ function recordConfirmedPayment_(paymentInfo) {
 
   if (
     config.expectedAmountInr !== null &&
+    config.expectedAmountInr > 0 &&
     paymentInfo.amountInr !== "" &&
     Number(paymentInfo.amountInr) !== config.expectedAmountInr
   ) {
@@ -440,6 +455,20 @@ function recordConfirmedPayment_(paymentInfo) {
       success: true,
       ignored: true,
       reason: "amount_mismatch",
+    });
+  }
+
+  // Reject payments explicitly carrying a DIFFERENT Razorpay Payment Page / Link ID
+  const refIdsInPayload = extractPageIds_(paymentInfo.paymentRefId);
+  if (
+    config.allowedPageIds.length > 0 &&
+    refIdsInPayload.length > 0 &&
+    !isAllowedPageRef_(paymentInfo.paymentRefId, config.allowedPageIds)
+  ) {
+    return jsonResponse_({
+      success: true,
+      ignored: true,
+      reason: "payment_page_mismatch",
     });
   }
 
@@ -514,7 +543,24 @@ function recordConfirmedPayment_(paymentInfo) {
     }
   }
 
-  // 3. No matching unpaid lead found -> append 1 Paid row so no paying attendee is ever lost.
+  // 3. No matching unpaid lead found:
+  //    ONLY append a direct Paid row if this payment is verified to belong to this workshop's
+  //    Razorpay Payment Page (or ALLOW_UNMATCHED_PAYMENTS="true"). Otherwise ignore so unrelated
+  //    payments on the shared Razorpay account never pollute this workshop sheet.
+  const isVerifiedWorkshopPayment =
+    paymentInfo.workshopPageVerified === true ||
+    isAllowedPageRef_(paymentInfo.paymentRefId, config.allowedPageIds);
+
+  if (!existing && !isVerifiedWorkshopPayment && !config.allowUnmatchedPayments) {
+    return jsonResponse_({
+      success: true,
+      ignored: true,
+      matched: false,
+      payment_id: paymentInfo.paymentId,
+      reason: "no_matching_workshop_lead",
+    });
+  }
+
   const leadId = generateLeadId_();
   const newRow = createEmptyRow_(ctx.totalCols);
   const note = existing
@@ -561,7 +607,19 @@ function recordConfirmedPayment_(paymentInfo) {
 function getConfig_() {
   const props = PropertiesService.getScriptProperties();
   const expectedAmountRaw = cleanString_(props.getProperty("EXPECTED_AMOUNT_INR"));
-  const expectedAmountNum = expectedAmountRaw ? Number(expectedAmountRaw) : null;
+  const expectedAmountNum =
+    expectedAmountRaw !== "" ? Number(expectedAmountRaw) : DEFAULT_EXPECTED_AMOUNT_INR;
+
+  const allowedPagesRaw = cleanString_(props.getProperty("ALLOWED_PAYMENT_PAGE_IDS"));
+  let allowedPageIds = DEFAULT_ALLOWED_PAGE_IDS.slice();
+  if (allowedPagesRaw === "*") {
+    allowedPageIds = [];
+  } else if (allowedPagesRaw) {
+    allowedPageIds = allowedPagesRaw
+      .split(",")
+      .map(cleanString_)
+      .filter(Boolean);
+  }
 
   return {
     internalSecret: cleanString_(props.getProperty("INTERNAL_SHARED_SECRET")),
@@ -570,8 +628,29 @@ function getConfig_() {
     razorpayKeyId: cleanString_(props.getProperty("RAZORPAY_KEY_ID")),
     razorpayKeySecret: cleanString_(props.getProperty("RAZORPAY_KEY_SECRET")),
     expectedAmountInr:
-      expectedAmountNum !== null && isFinite(expectedAmountNum) ? expectedAmountNum : null,
+      expectedAmountNum !== null && isFinite(expectedAmountNum) && expectedAmountNum > 0
+        ? expectedAmountNum
+        : null,
+    allowedPageIds: allowedPageIds,
+    allowUnmatchedPayments:
+      cleanString_(props.getProperty("ALLOW_UNMATCHED_PAYMENTS")).toLowerCase() === "true",
   };
+}
+
+function extractPageIds_(text) {
+  const str = cleanString_(text);
+  if (!str) return [];
+  const matches = str.match(/\b(?:plink|pl)_[A-Za-z0-9]+\b/g);
+  return matches ? matches : [];
+}
+
+function isAllowedPageRef_(text, allowedPageIds) {
+  const str = cleanString_(text);
+  if (!str || !allowedPageIds || allowedPageIds.length === 0) return false;
+  for (let i = 0; i < allowedPageIds.length; i++) {
+    if (str.indexOf(allowedPageIds[i]) !== -1) return true;
+  }
+  return false;
 }
 
 function getSheetContext_() {
@@ -989,7 +1068,8 @@ function testFullFlow() {
       event: "payment.captured",
       payment_id: "pay_test_001",
       order_id: "order_test_001",
-      payment_ref_id: "plink_test_001",
+      payment_ref_id: "pl_U4iGtO2TDSuCEZ",
+      workshop_page_verified: true,
       amount: 7900,
       currency: "INR",
       method: "upi",

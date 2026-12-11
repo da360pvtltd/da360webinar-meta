@@ -1,4 +1,10 @@
-import { googleAppsScriptUrl, workshopName } from "./payment-config";
+import {
+  defaultWorkshopAmountPaise,
+  defaultWorkshopPaymentPageIds,
+  defaultWorkshopTitleKeywords,
+  googleAppsScriptUrl,
+  workshopName,
+} from "./payment-config";
 
 export type WebhookEnv = {
   RAZORPAY_WEBHOOK_SECRET: string;
@@ -65,6 +71,32 @@ function resolveWebhookEnv(env: Partial<WebhookEnv> | undefined): WebhookEnv {
     RAZORPAY_EXPECTED_AMOUNT_PAISE: readEnvVar(env, "RAZORPAY_EXPECTED_AMOUNT_PAISE") || undefined,
     GOOGLE_APPS_SCRIPT_URL: readEnvVar(env, "GOOGLE_APPS_SCRIPT_URL") || undefined,
   };
+}
+
+function parseCommaList(raw: string | undefined): string[] {
+  if (!raw) return [];
+  return raw
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
+function resolveAllowedPageIds(env: WebhookEnv): string[] {
+  const configured = [
+    ...parseCommaList(env.RAZORPAY_PAYMENT_PAGE_ID),
+    ...parseCommaList(env.RAZORPAY_PAYMENT_LINK_ID),
+  ];
+  if (configured.includes("*")) return [];
+  if (configured.length > 0) return Array.from(new Set(configured));
+  return defaultWorkshopPaymentPageIds;
+}
+
+function resolveExpectedAmountPaise(env: WebhookEnv): number {
+  if (env.RAZORPAY_EXPECTED_AMOUNT_PAISE !== undefined) {
+    const parsed = Number(env.RAZORPAY_EXPECTED_AMOUNT_PAISE);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return defaultWorkshopAmountPaise;
 }
 
 export async function handleRazorpayWebhook(
@@ -159,21 +191,9 @@ export async function handleRazorpayWebhook(
     const paymentStatus = asString(payment.status);
     const orderId = asString(payment.order_id) || asString(order.id);
     const paymentLinkId = asString(paymentLink.id);
+    const paymentLinkIdOnPayment = asString(payment.payment_link_id);
     const eventId =
       request.headers.get("x-razorpay-event-id") || (paymentId ? `${event}:${paymentId}` : "");
-
-    // Optional campaign filter for Payment Links
-    if (
-      event === "payment_link.paid" &&
-      env.RAZORPAY_PAYMENT_LINK_ID &&
-      paymentLinkId !== env.RAZORPAY_PAYMENT_LINK_ID
-    ) {
-      return Response.json({
-        success: true,
-        ignored: true,
-        reason: "payment_link_mismatch",
-      });
-    }
 
     const notes: LooseRecord = {
       ...asRecord(order.notes),
@@ -181,38 +201,83 @@ export async function handleRazorpayWebhook(
       ...asRecord(payment.notes),
     };
 
-    // Optional campaign filter for Payment Pages
-    if (env.RAZORPAY_PAYMENT_PAGE_ID && event !== "payment_link.paid") {
-      const candidatePageRefs = [
-        pickNoteValue(notes, ["payment_page_id", "page_id"]),
-        asString(payment.description),
-        asString(order.receipt),
-        asString(payment.invoice_id),
-      ].join(" ");
-
-      if (!candidatePageRefs.includes(env.RAZORPAY_PAYMENT_PAGE_ID)) {
-        return Response.json({
-          success: true,
-          ignored: true,
-          reason: "payment_page_mismatch",
-        });
-      }
-    }
-
+    const allowedPageIds = resolveAllowedPageIds(env);
+    const expectedAmountPaise = resolveExpectedAmountPaise(env);
     const amountPaise = Number(payment.amount ?? order.amount_paid ?? paymentLink.amount_paid ?? 0);
 
-    // Optional amount filter (in paise, e.g. "7900" for ₹79)
-    if (
-      env.RAZORPAY_EXPECTED_AMOUNT_PAISE &&
-      Number.isFinite(Number(env.RAZORPAY_EXPECTED_AMOUNT_PAISE)) &&
-      amountPaise !== Number(env.RAZORPAY_EXPECTED_AMOUNT_PAISE)
-    ) {
+    // 1. Amount filter: ignore all non-workshop payments (defaults to ₹79 = 7900 paise)
+    if (expectedAmountPaise > 0 && amountPaise !== expectedAmountPaise) {
+      console.info("Ignored Razorpay event: amount mismatch", {
+        event,
+        paymentId,
+        amountPaise,
+        expectedAmountPaise,
+      });
       return Response.json({
         success: true,
         ignored: true,
         reason: "amount_mismatch",
       });
     }
+
+    const notesPageId = pickNoteValue(notes, ["payment_page_id", "page_id", "payment_link_id"]);
+    const paymentDescription = asString(payment.description);
+    const orderReceipt = asString(order.receipt);
+    const paymentLinkTitle = asString(paymentLink.title) || asString(paymentLink.description);
+
+    const explicitIds = [paymentLinkId, paymentLinkIdOnPayment, notesPageId].filter(Boolean);
+    const searchableText = [
+      ...explicitIds,
+      paymentDescription,
+      orderReceipt,
+      paymentLinkTitle,
+      asString(payment.invoice_id),
+      JSON.stringify(notes),
+    ].join(" ");
+
+    const detectedPageIds = Array.from(
+      new Set(searchableText.match(/\b(?:plink|pl)_[A-Za-z0-9]+\b/g) || []),
+    );
+
+    const matchesAllowedPageId =
+      allowedPageIds.length > 0 &&
+      allowedPageIds.some(
+        (id) => explicitIds.includes(id) || detectedPageIds.includes(id) || searchableText.includes(id),
+      );
+
+    const matchesWorkshopTitle = defaultWorkshopTitleKeywords.some((kw) =>
+      searchableText.toLowerCase().includes(kw.toLowerCase()),
+    );
+
+    // 2. Payment Link / Payment Page ID filter
+    if (event === "payment_link.paid" && allowedPageIds.length > 0 && !matchesAllowedPageId) {
+      console.info("Ignored payment_link.paid: wrong link/page ID", {
+        paymentId,
+        paymentLinkId,
+        allowedPageIds,
+      });
+      return Response.json({
+        success: true,
+        ignored: true,
+        reason: "payment_link_mismatch",
+      });
+    }
+
+    if (allowedPageIds.length > 0 && detectedPageIds.length > 0 && !matchesAllowedPageId) {
+      console.info("Ignored Razorpay event: different payment page/link ID", {
+        event,
+        paymentId,
+        detectedPageIds,
+        allowedPageIds,
+      });
+      return Response.json({
+        success: true,
+        ignored: true,
+        reason: "payment_page_mismatch",
+      });
+    }
+
+    const workshopPageVerified = matchesAllowedPageId || matchesWorkshopTitle;
 
     const isPaymentConfirmed =
       Boolean(paymentId) &&
@@ -270,8 +335,11 @@ export async function handleRazorpayWebhook(
       payment_id: paymentId,
       payment_ref_id:
         paymentLinkId ||
-        pickNoteValue(notes, ["payment_page_id", "page_id"]) ||
+        paymentLinkIdOnPayment ||
+        notesPageId ||
+        detectedPageIds[0] ||
         asString(payment.invoice_id),
+      workshop_page_verified: workshopPageVerified,
       amount: amountPaise,
       currency: asString(payment.currency) || asString(order.currency) || "INR",
       method: asString(payment.method),
@@ -322,10 +390,12 @@ export async function handleRazorpayWebhook(
 
     return Response.json({
       success: true,
-      message: "Payment processed successfully",
+      message: result.ignored ? "Payment ignored (not this workshop)" : "Payment processed successfully",
       payment_id: paymentId,
       matched: Boolean(result.matched),
       duplicate: Boolean(result.duplicate),
+      ignored: Boolean(result.ignored),
+      reason: asString(result.reason) || undefined,
     });
   } catch (error) {
     console.error("Razorpay webhook processing failed", error);
