@@ -8,7 +8,7 @@ export const Route = createFileRoute("/thank-you")({
       {
         name: "description",
         content:
-          "Your seat for the n8n Automation Workshop is reserved. See you on May 30 in JP Nagar, Bangalore.",
+          "Your seat for the Meta Ads Workshop is reserved. See you on 19th December in JP Nagar, Bangalore.",
       },
       { name: "robots", content: "noindex, nofollow" },
     ],
@@ -38,14 +38,14 @@ function ThankYou() {
           Please keep your Razorpay payment confirmation for your records.
         </p>
         <p className="ty-sub">
-          This is a reminder that you are scheduled to attend the Meta ads workshop on 12th DECEMBER
+          This is a reminder that you are scheduled to attend the Meta ads workshop on 19th DECEMBER
           at 10:00 AM at Digital Academy 360, JP Nagar.
         </p>
 
         <div className="ty-details">
           <div className="ty-row">
             <span>📅 Date</span>
-            <strong>Saturday, 12th December 2026</strong>
+            <strong>Saturday, 19th December 2026</strong>
           </div>
           <div className="ty-row">
             <span>🕙 Time</span>

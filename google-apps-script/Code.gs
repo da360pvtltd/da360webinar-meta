@@ -1047,7 +1047,7 @@ function testFullFlow() {
     page_url: "https://example.com/?utm_source=meta&utm_campaign=meta_ads_dec12",
     referrer: "https://l.instagram.com/",
     userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)",
-    workshop: "Meta Ads Workshop - 12 Dec 2026",
+    workshop: "Meta Ads Workshop - 19 Dec 2026",
   });
   Logger.log("1. Form Submit: %s", formRes.getContent());
 

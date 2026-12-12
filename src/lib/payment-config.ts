@@ -13,4 +13,4 @@ export const defaultWorkshopAmountPaise = 7900; // ₹79
 export const googleAppsScriptUrl =
   "https://script.google.com/macros/s/AKfycbzXYi0fXDA1FqOZ1m53Gx2gezWxWhf6Zk6aR62HoG6bL0PaC3YxtJ-sokvFAeOU1_jm/exec";
 
-export const workshopName = "Meta Ads Workshop - 12 Dec 2026";
+export const workshopName = "Meta Ads Workshop - 19 Dec 2026";
