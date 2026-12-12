@@ -23,7 +23,7 @@ export function Footer() {
               <img src={da360Logo} alt="Digital Academy 360" className="h-10 w-auto brightness-0 invert" />
             </a>
             <span className="text-dark-surface-foreground/60 text-sm">
-              © 2026 Sisinty Pvt. Ltd. All rights reserved
+              © 2026 DA360 Private Limited. All rights reserved
             </span>
           </div>
 
