@@ -1,17 +1,43 @@
 import { useEffect, useRef } from "react";
 import workshopIntro from "@/assets/mentor.mp4";
 
+const MENTOR_VIDEO_START_SECONDS = 9;
+
 export function VideoSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const hasAppliedStartOffsetRef = useRef(false);
 
   useEffect(() => {
     const video = videoRef.current;
 
     if (!video) return;
 
+    const applyStartOffset = () => {
+      if (hasAppliedStartOffsetRef.current) return;
+      if (video.readyState < 1) return;
+      if (Number.isFinite(video.duration) && video.duration <= MENTOR_VIDEO_START_SECONDS) {
+        hasAppliedStartOffsetRef.current = true;
+        return;
+      }
+      if (video.currentTime < MENTOR_VIDEO_START_SECONDS) {
+        video.currentTime = MENTOR_VIDEO_START_SECONDS;
+      }
+      hasAppliedStartOffsetRef.current = true;
+    };
+
+    const handleEnded = () => {
+      hasAppliedStartOffsetRef.current = false;
+    };
+
+    applyStartOffset();
+    video.addEventListener("loadedmetadata", applyStartOffset);
+    video.addEventListener("play", applyStartOffset);
+    video.addEventListener("ended", handleEnded);
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          applyStartOffset();
           video.play().catch(() => {});
         } else {
           video.pause();
@@ -24,7 +50,12 @@ export function VideoSection() {
 
     observer.observe(video);
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("loadedmetadata", applyStartOffset);
+      video.removeEventListener("play", applyStartOffset);
+      video.removeEventListener("ended", handleEnded);
+    };
   }, []);
 
   return (
@@ -48,7 +79,7 @@ export function VideoSection() {
           <div className="relative w-full max-w-5xl aspect-[16/10] overflow-hidden rounded-3xl ring-1 ring-border shadow-2xl bg-black">
             <video
               ref={videoRef}
-              src={workshopIntro}
+              src={`${workshopIntro}#t=${MENTOR_VIDEO_START_SECONDS}`}
               controls
               playsInline
               preload="metadata"
