@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Lock, MapPin, Flame } from "lucide-react";
+import { Lock, MapPin } from "lucide-react";
 import { toast } from "sonner";
 import { PriceTag } from "./PriceTag";
 import razorpayLogo from "@/assets/razorpay-logo.png";
@@ -202,13 +202,10 @@ export function BookingForm({ className }: { className?: string }) {
       )}
     >
       {/* Top status bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 rounded-xl border border-primary/30 bg-primary/10 px-3 py-2">
+      <div className="flex items-center rounded-xl border border-primary/30 bg-primary/10 px-3 py-2">
         <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-wider text-primary">
           <MapPin className="h-3 w-3 shrink-0" />
           <span className="truncate">IN-PERSON · JP NAGAR, BLR</span>
-        </span>
-        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-primary">
-          <Flame className="h-3 w-3 shrink-0" />5 seats left
         </span>
       </div>
 
