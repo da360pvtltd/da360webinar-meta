@@ -112,7 +112,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "stylesheet", href: appCss },
     ],
-    headScripts: [
+    scripts: [
       {
         children: META_PIXEL_SCRIPT,
       },
