@@ -15,10 +15,10 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="bg-dark-surface text-dark-surface-foreground">
-      <div className="mx-auto max-w-7xl px-5 lg:px-8 py-8">
+    <footer id="site-footer" className="mt-16 bg-dark-surface text-dark-surface-foreground">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8 py-10">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
             <a href="#" className="flex items-center">
               <img src={da360Logo} alt="Digital Academy 360" className="h-10 w-auto brightness-0 invert" />
             </a>

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import workshopIntro from "@/assets/mentor.mp4";
+import workshopIntro from "@/assets/mentor-1.mp4";
 
 export function VideoSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -45,7 +45,7 @@ export function VideoSection() {
         </p>
 
         <div className="mt-8 flex justify-center">
-          <div className="relative w-full max-w-5xl aspect-[16/10] overflow-hidden rounded-3xl ring-1 ring-border shadow-2xl bg-black">
+          <div className="relative w-full max-w-4xl aspect-[18/13] overflow-hidden rounded-3xl ring-1 ring-border shadow-2xl bg-black">
             <video
               ref={videoRef}
               src={workshopIntro}
@@ -53,7 +53,7 @@ export function VideoSection() {
               playsInline
               preload="metadata"
               muted
-              className="absolute inset-0 w-full h-full object-cover object-[center_85%]"
+              className="absolute inset-0 w-full h-full object-cover object-center"
             />
           </div>
         </div>

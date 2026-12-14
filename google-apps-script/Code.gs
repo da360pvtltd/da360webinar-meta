@@ -1,5 +1,5 @@
 /**
- * Google Apps Script — Landing Page Lead Capture + Razorpay Payment Sync
+ * Google Apps Script - Landing Page Lead Capture + Razorpay Payment Sync
  *
  * Behavior:
  * 1. Form submission captures ALL form details + IST timestamp + IP + UTMs + FBCLID/GCLID +
@@ -10,18 +10,18 @@
  *    normalized 10-digit Phone, or lowercase Email) and fills Payment ID, Order ID, Amount (INR),
  *    Method, and Paid At (IST).
  *    - Idempotent on Payment ID & Razorpay Event ID (webhook retries never create duplicates).
- *    - If someone pays directly on Razorpay without a matching form row, appends 1 "Paid" row
- *      so no paying attendee is lost.
+ *    - Only accepts INR 79 workshop payments (pl_U4iGtO2TDSuCEZ) and ignores unrelated
+ *      unmatched payments on the shared Razorpay account.
  *
  * Setup (Project Settings -> Script Properties):
- * - INTERNAL_SHARED_SECRET : Required. Must match your Cloudflare Worker's INTERNAL_SHARED_SECRET
- *                            (or the ?token=... query param if calling Apps Script directly).
- * - SHEET_NAME             : Optional. Defaults to "Leads".
- * - SPREADSHEET_ID         : Optional. Needed only for standalone scripts not bound to a Sheet.
- * - EXPECTED_AMOUNT_INR    : Optional. E.g. "79" to ignore payments for other products/amounts.
- * - RAZORPAY_KEY_ID        : Optional. Only if pointing Razorpay directly to Apps Script (enables
- *                            server-to-server verification against Razorpay Payments API).
- * - RAZORPAY_KEY_SECRET    : Optional. Pair with RAZORPAY_KEY_ID for direct webhook verification.
+ * - INTERNAL_SHARED_SECRET   : Required. Must match Vercel's INTERNAL_SHARED_SECRET.
+ * - SHEET_NAME               : Optional. Defaults to "Leads".
+ * - SPREADSHEET_ID           : Optional. Needed only for standalone scripts not bound to a Sheet.
+ * - EXPECTED_AMOUNT_INR      : Optional. Defaults to 79 (set "0" to disable).
+ * - ALLOWED_PAYMENT_PAGE_IDS : Optional. Defaults to "pl_U4iGtO2TDSuCEZ" (comma-separated, or "*").
+ * - ALLOW_UNMATCHED_PAYMENTS : Optional. Defaults to "false" (set "true" to append unmatched rows).
+ * - RAZORPAY_KEY_ID          : Optional. Only for direct-to-Apps-Script webhook mode.
+ * - RAZORPAY_KEY_SECRET      : Optional. Pair with RAZORPAY_KEY_ID for direct webhook mode.
  */
 
 const DEFAULT_SHEET_NAME = "Leads";

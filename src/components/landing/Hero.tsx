@@ -14,7 +14,7 @@ export function Hero() {
         <div className="relative grid lg:grid-cols-[1.35fr_1fr] gap-6 lg:gap-10 items-center">
           <div className="flex flex-col justify-center h-full">
             <span className="inline-flex items-center rounded-full bg-transparent text-primary border border-primary/50 px-4 py-1.5 text-[11px] font-bold tracking-[0.18em] uppercase w-fit">
-              Offline Seminar — Bangalore
+              Offline Seminar · Bangalore
             </span>
 
             <div className="mt-5 space-y-4">
@@ -29,7 +29,7 @@ export function Hero() {
             <div className="mt-5 flex flex-wrap gap-2">
               <Pill icon={<Hourglass className="h-3 w-3" />} label="3 HOURS" />
               <Pill icon={<Calendar className="h-3 w-3" />} label="ON 19TH DECEMBER" />
-              <Pill icon={<Clock className="h-3 w-3" />} label="START FROM 10AM" />
+              <Pill icon={<Clock className="h-3 w-3" />} label="STARTS AT 10 AM" />
               <Pill icon={<MapPin className="h-3 w-3" />} label="OFFLINE WORKSHOP" />
             </div>
 

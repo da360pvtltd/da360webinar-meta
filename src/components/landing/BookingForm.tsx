@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from "react";
+import { Fragment, useEffect, useId, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -213,27 +213,23 @@ export function BookingForm({ className }: { className?: string }) {
       </div>
 
       {/* Steps */}
-      <div className="mt-3 flex items-center gap-1.5">
+      <div className="mt-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-1.5 gap-y-1.5">
         {[
-          { n: 1, t: "Fill details", s: "Details" },
-          { n: 2, t: "Pay via Razorpay", s: "Pay" },
-          { n: 3, t: "WhatsApp confirmation", s: "Confirm" },
+          { n: 1, t: "Fill details" },
+          { n: 2, t: "Pay via Razorpay" },
+          { n: 3, t: "WhatsApp confirmation" },
         ].map((s, i) => (
-          <div key={s.n} className="flex items-center gap-1.5 flex-1 min-w-0">
-            <div className="flex items-center gap-1.5 min-w-0">
+          <Fragment key={s.n}>
+            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               <div className="shrink-0 h-5 w-5 rounded-full bg-primary grid place-items-center text-primary-foreground text-[10px] font-bold">
                 {s.n}
               </div>
-              <p
-                className="text-[10px] font-semibold text-dark-surface-foreground/90 truncate"
-                title={s.t}
-              >
-                <span className="sm:hidden">{s.s}</span>
-                <span className="hidden sm:inline">{s.t}</span>
+              <p className="text-[10px] font-semibold text-dark-surface-foreground/90 leading-tight whitespace-nowrap">
+                {s.t}
               </p>
             </div>
-            {i < 2 && <div className="flex-1 h-px bg-white/10 min-w-[6px]" />}
-          </div>
+            {i < 2 && <div className="hidden sm:block flex-1 h-px bg-white/10 min-w-[6px]" />}
+          </Fragment>
         ))}
       </div>
 
@@ -299,7 +295,8 @@ export function BookingForm({ className }: { className?: string }) {
       </div>
 
       <p className="mt-2 text-center text-[10px] text-dark-surface-foreground/55 leading-relaxed">
-        Instant confirmation on WhatsApp & Email · Full refund if cancelled at least 48 hrs before
+        Instant confirmation on WhatsApp & Email · Full refund if cancelled at least 48 hours before
+        the workshop
       </p>
     </div>
   );

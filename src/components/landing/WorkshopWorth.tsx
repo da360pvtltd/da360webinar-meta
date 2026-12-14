@@ -1,7 +1,7 @@
 const steps = [
   { step: "STEP 1", title: "Register and Attend\u00a0" },
   { step: "STEP 2", title: "Participate in Hands-on Learning" },
-  { step: "STEP 3", title: "Level with Practical, Actionable Skills" },
+  { step: "STEP 3", title: "Level Up with Practical, Actionable Skills" },
 ];
 
 export function WorkshopWorth() {
@@ -22,7 +22,7 @@ export function WorkshopWorth() {
               className="rounded-2xl border border-border bg-secondary/60 p-6"
             >
               <p className="text-xs font-bold tracking-[0.2em] text-muted-foreground">{s.step}</p>
-              <p className="mt-3 text-lg font-semibold text-foreground whitespace-nowrap">{s.title}</p>
+              <p className="mt-3 text-lg font-semibold text-foreground">{s.title}</p>
             </div>
           ))}
         </div>

@@ -37,7 +37,7 @@ export function StickyCTA() {
       ([entry]) => {
         setFooterVisible(entry.isIntersecting);
       },
-      { threshold: 0 },
+      { threshold: 0, rootMargin: "0px 0px 80px 0px" },
     );
 
     observer.observe(footer);
