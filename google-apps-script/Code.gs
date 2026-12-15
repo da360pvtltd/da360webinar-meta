@@ -1,9 +1,9 @@
 /**
- * Google Apps Script - Landing Page Lead Capture + Razorpay Payment Sync
+ * Google Apps Script - Landing Page Lead Capture + Razorpay Payment Sync + WhatsApp Automation
  *
  * Behavior:
- * 1. Form submission captures ALL form details + IST timestamp + IP + UTMs + FBCLID/GCLID +
- *    device/page metadata into a SINGLE row marked "Unpaid".
+ * 1. Form submission captures ALL form details + IST timestamp + IP (+ City/Region/Country/Lat/Lon)
+ *    + UTMs + FBCLID/GCLID + device/page metadata into a SINGLE row marked "Unpaid".
  *    - Re-submitting the form updates the existing "Unpaid" row in place (no duplicate rows).
  *    - If the person is already "Paid", re-submitting never downgrades "Paid" to "Unpaid".
  * 2. Razorpay confirmation updates that SAME row from "Unpaid" -> "Paid" (matching by Lead ID,
@@ -12,9 +12,23 @@
  *    - Idempotent on Payment ID & Razorpay Event ID (webhook retries never create duplicates).
  *    - Only accepts INR 79 workshop payments (pl_U4iGtO2TDSuCEZ) and ignores unrelated
  *      unmatched payments on the shared Razorpay account.
+ * 3. WhatsApp automation via SendMsg (https://media.sendmsg.in/mediasend):
+ *    - Paid (`dec_paid`): Sent immediately when Razorpay confirms payment (and caught/retried
+ *      by the 5-minute trigger `checkPaidAndSendWhatsApp` if a row is marked Paid manually or
+ *      if an immediate attempt fails).
+ *    - Unpaid (`dec_unpaid`): Sent once by the 5-minute trigger `checkPaidAndSendWhatsApp`
+ *      after a 5-minute grace period (so people actively completing Razorpay checkout are not
+ *      messaged prematurely).
+ *    - Tracks Status, Sent At (IST), and HTTP Response per row and never double-sends once SENT.
  *
  * Setup (Project Settings -> Script Properties):
  * - INTERNAL_SHARED_SECRET   : Required. Must match Vercel's INTERNAL_SHARED_SECRET.
+ * - WA_USERNAME              : Required for WhatsApp. Your SendMsg username.
+ * - WA_PASSWORD              : Required for WhatsApp. Your SendMsg password.
+ * - WA_PHONE_NUMBER_ID       : Optional. Defaults to "918861148636".
+ * - WA_TEMPLATE_PAID         : Optional. Defaults to "dec_paid".
+ * - WA_TEMPLATE_UNPAID       : Optional. Defaults to "dec_unpaid".
+ * - WA_UNPAID_DELAY_MINUTES  : Optional. Defaults to "5" (set "0" to send on next trigger run).
  * - SHEET_NAME               : Optional. Defaults to "Leads".
  * - SPREADSHEET_ID           : Optional. Needed only for standalone scripts not bound to a Sheet.
  * - EXPECTED_AMOUNT_INR      : Optional. Defaults to 79 (set "0" to disable).
@@ -22,6 +36,10 @@
  * - ALLOW_UNMATCHED_PAYMENTS : Optional. Defaults to "false" (set "true" to append unmatched rows).
  * - RAZORPAY_KEY_ID          : Optional. Only for direct-to-Apps-Script webhook mode.
  * - RAZORPAY_KEY_SECRET      : Optional. Pair with RAZORPAY_KEY_ID for direct webhook mode.
+ *
+ * One-time Setup (Apps Script Editor -> Run):
+ * 1. Run `setupSheet` once to initialize headers, filters, and color formatting.
+ * 2. Run `createTimeTrigger` once to schedule `checkPaidAndSendWhatsApp` every 5 minutes.
  */
 
 const DEFAULT_SHEET_NAME = "Leads";
@@ -29,6 +47,14 @@ const DEFAULT_EXPECTED_AMOUNT_INR = 79;
 const DEFAULT_ALLOWED_PAGE_IDS = ["pl_U4iGtO2TDSuCEZ"];
 const TIMEZONE = "Asia/Kolkata";
 const LOCK_TIMEOUT_MS = 15000;
+
+// WhatsApp (SendMsg) defaults
+const DEFAULT_WA_API_URL = "https://media.sendmsg.in/mediasend";
+const DEFAULT_WA_PHONE_NUMBER_ID = "918861148636";
+const DEFAULT_WA_TEMPLATE_PAID = "dec_paid";
+const DEFAULT_WA_TEMPLATE_UNPAID = "dec_unpaid";
+const DEFAULT_WA_UNPAID_DELAY_MINUTES = 5;
+const MAX_WA_SEND_ATTEMPTS = 3;
 
 const SUPPORTED_PAID_EVENTS = {
   "payment_link.paid": true,
@@ -67,6 +93,18 @@ const HEADERS = [
   "Razorpay Event ID",
   "Updated At (IST)",
   "Notes",
+  "City",
+  "Region",
+  "Country",
+  "IP Timezone",
+  "Latitude",
+  "Longitude",
+  "WA Unpaid Status",
+  "WA Unpaid Sent At (IST)",
+  "WA Unpaid Response",
+  "WA Paid Status",
+  "WA Paid Sent At (IST)",
+  "WA Paid Response",
 ];
 
 const TEXT_FORMAT_HEADERS = [
@@ -79,16 +117,36 @@ const TEXT_FORMAT_HEADERS = [
   "GCLID",
   "IP Address",
   "Razorpay Event ID",
+  "WA Unpaid Response",
+  "WA Paid Response",
 ];
 
 /**
  * Run this once from the Apps Script Editor to initialize headers, formatting,
- * and Paid (green) / Unpaid (red) conditional styling on the sheet.
+ * and Paid/Unpaid + WhatsApp SENT/FAILED conditional styling on the sheet.
  */
 function setupSheet() {
   const ctx = getSheetContext_();
   applySheetFormatting_(ctx.sheet, ctx.colMap);
   Logger.log("Sheet initialized: %s (%s columns)", ctx.sheet.getName(), ctx.totalCols);
+}
+
+/**
+ * Run this once from the Apps Script Editor to create the 5-minute WhatsApp trigger.
+ */
+function createTimeTrigger() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === "checkPaidAndSendWhatsApp") {
+      ScriptApp.deleteTrigger(t);
+    }
+  });
+
+  ScriptApp.newTrigger("checkPaidAndSendWhatsApp")
+    .timeBased()
+    .everyMinutes(5)
+    .create();
+
+  Logger.log("5-minute trigger created for checkPaidAndSendWhatsApp");
 }
 
 /**
@@ -98,7 +156,7 @@ function doGet() {
   return jsonResponse_({
     success: true,
     status: "ok",
-    service: "workshop-leads-razorpay-sync",
+    service: "workshop-leads-razorpay-whatsapp-sync",
     timestamp_ist: formatIst_(new Date()),
   });
 }
@@ -106,7 +164,7 @@ function doGet() {
 /**
  * Main POST handler for:
  * 1. Landing page form submissions (application/x-www-form-urlencoded or JSON)
- * 2. Verified Razorpay events forwarded by Cloudflare Worker (/api/payments-webinar/webhook)
+ * 2. Verified Razorpay events forwarded by Vercel/Cloudflare webhook (/api/payments-webinar/webhook)
  * 3. Direct Razorpay webhooks (with ?token=INTERNAL_SHARED_SECRET)
  */
 function doPost(e) {
@@ -169,6 +227,12 @@ function handleLeadSubmit_(data) {
     preferUnpaid: true,
   });
 
+  const ip = cleanString_(data.ip);
+  const existingCity = existing ? cleanString_(getCol_(existing.values, ctx.colMap, "City")) : "";
+  const existingIp = existing ? cleanString_(getCol_(existing.values, ctx.colMap, "IP Address")) : "";
+  const shouldFetchGeo = Boolean(ip) && (!existing || !existingCity || (existingIp && existingIp !== ip));
+  const geo = shouldFetchGeo ? fetchIpGeo_(ip) : {};
+
   const incomingFields = {
     "Name": name,
     "Email": email,
@@ -180,12 +244,18 @@ function handleLeadSubmit_(data) {
     "UTM Content": cleanString_(data.utm_content),
     "FBCLID": cleanString_(data.fbclid),
     "GCLID": cleanString_(data.gclid),
-    "IP Address": cleanString_(data.ip),
+    "IP Address": ip,
     "Device Type": cleanString_(data.device_type) || detectDeviceType_(data.userAgent),
     "Page URL": cleanString_(data.page_url),
     "Referrer": cleanString_(data.referrer),
     "User Agent": cleanString_(data.userAgent),
     "Workshop": cleanString_(data.workshop),
+    "City": cleanString_(geo.city),
+    "Region": cleanString_(geo.regionName),
+    "Country": cleanString_(geo.country),
+    "IP Timezone": cleanString_(geo.timezone),
+    "Latitude": cleanString_(geo.lat),
+    "Longitude": cleanString_(geo.lon),
   };
 
   if (existing) {
@@ -210,7 +280,6 @@ function handleLeadSubmit_(data) {
       if (email) setCol_(row, ctx.colMap, "Email", sanitizeCell_(email));
       if (phone10) setCol_(row, ctx.colMap, "Phone", sanitizeCell_(phone10));
 
-      // Keep original first-touch UTMs/click IDs unless they were blank or new ones were provided.
       [
         "UTM Source",
         "UTM Medium",
@@ -225,6 +294,12 @@ function handleLeadSubmit_(data) {
         "Referrer",
         "User Agent",
         "Workshop",
+        "City",
+        "Region",
+        "Country",
+        "IP Timezone",
+        "Latitude",
+        "Longitude",
       ].forEach(function (header) {
         if (incomingFields[header]) {
           setCol_(row, ctx.colMap, header, sanitizeCell_(incomingFields[header]));
@@ -312,7 +387,8 @@ function handleWorkerRazorpayEvent_(data, queryToken) {
     paymentId: paymentId,
     orderId: cleanString_(data.order_id),
     paymentRefId: cleanString_(data.payment_ref_id),
-    workshopPageVerified: data.workshop_page_verified === true || data.workshop_page_verified === "true",
+    workshopPageVerified:
+      data.workshop_page_verified === true || data.workshop_page_verified === "true",
     amountInr: paiseToRupees_(data.amount),
     currency: cleanString_(data.currency) || "INR",
     method: cleanString_(data.method),
@@ -321,6 +397,7 @@ function handleWorkerRazorpayEvent_(data, queryToken) {
     phone10: normalizePhone_(data.contact || data.phone),
     workshop: cleanString_(data.workshop),
     paidAtIst: formatIst_(data.created_at),
+    skipWhatsApp: data._skip_whatsapp === true,
   });
 }
 
@@ -439,6 +516,7 @@ function handleDirectRazorpayWebhook_(body, queryToken) {
     phone10: normalizePhone_(contact),
     workshop: "",
     paidAtIst: formatIst_(verifiedPayment.created_at || body.created_at),
+    skipWhatsApp: false,
   });
 }
 
@@ -516,7 +594,7 @@ function recordConfirmedPayment_(paymentInfo) {
       setCol_(existingRow, ctx.colMap, "Razorpay Event ID", sanitizeCell_(paymentInfo.eventId));
       setCol_(existingRow, ctx.colMap, "Updated At (IST)", nowIst);
 
-      // Backfill blank identity fields only — never overwrite form-captured values.
+      // Backfill blank identity fields only - never overwrite form-captured values.
       if (!cleanString_(getCol_(existingRow, ctx.colMap, "Name")) && paymentInfo.name) {
         setCol_(existingRow, ctx.colMap, "Name", sanitizeCell_(paymentInfo.name));
       }
@@ -532,6 +610,11 @@ function recordConfirmedPayment_(paymentInfo) {
 
       formatRowTextColumns_(ctx.sheet, ctx.colMap, existing.rowNumber);
       ctx.sheet.getRange(existing.rowNumber, 1, 1, ctx.totalCols).setValues([existingRow]);
+      SpreadsheetApp.flush();
+
+      const waPaidStatus = paymentInfo.skipWhatsApp
+        ? "SKIPPED_TEST"
+        : tryImmediatePaidWhatsApp_(ctx, config, existing.rowNumber, existingRow);
 
       return jsonResponse_({
         success: true,
@@ -539,6 +622,7 @@ function recordConfirmedPayment_(paymentInfo) {
         lead_id: cleanString_(getCol_(existingRow, ctx.colMap, "Lead ID")),
         payment_id: paymentInfo.paymentId,
         payment_status: "Paid",
+        wa_paid_status: waPaidStatus,
       });
     }
   }
@@ -589,6 +673,11 @@ function recordConfirmedPayment_(paymentInfo) {
   const nextRowNumber = ctx.sheet.getLastRow() + 1;
   formatRowTextColumns_(ctx.sheet, ctx.colMap, nextRowNumber);
   ctx.sheet.getRange(nextRowNumber, 1, 1, ctx.totalCols).setValues([newRow]);
+  SpreadsheetApp.flush();
+
+  const waPaidStatus = paymentInfo.skipWhatsApp
+    ? "SKIPPED_TEST"
+    : tryImmediatePaidWhatsApp_(ctx, config, nextRowNumber, newRow);
 
   return jsonResponse_({
     success: true,
@@ -597,11 +686,237 @@ function recordConfirmedPayment_(paymentInfo) {
     lead_id: leadId,
     payment_id: paymentInfo.paymentId,
     payment_status: "Paid",
+    wa_paid_status: waPaidStatus,
   });
 }
 
 /* ========================================================================== *
- * 3. SHEET INITIALIZATION, MATCHING & FORMATTING HELPERS
+ * 3. WHATSAPP AUTOMATION (SendMsg API + 5-Minute Scheduled Trigger)
+ * ========================================================================== */
+
+/**
+ * Scheduled trigger (runs every 5 minutes via createTimeTrigger):
+ * - Sends `dec_unpaid` once for leads still Unpaid after WA_UNPAID_DELAY_MINUTES (default 5 min).
+ * - Sends `dec_paid` once for any Paid lead that has not yet received confirmation
+ *   (e.g., manual Paid updates or retries after a temporary API hiccup).
+ */
+function checkPaidAndSendWhatsApp() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) {
+    Logger.log("Could not acquire lock, another run is in progress.");
+    return;
+  }
+
+  try {
+    const config = getConfig_();
+    if (!config.waUsername || !config.waPassword) {
+      Logger.log("WhatsApp skipped: set WA_USERNAME and WA_PASSWORD in Project Settings -> Script Properties.");
+      return;
+    }
+
+    const ctx = getSheetContext_();
+    if (ctx.rows.length === 0) return;
+
+    const nowMs = Date.now();
+    const delayMs = Math.max(config.waUnpaidDelayMinutes, 0) * 60 * 1000;
+    let sentCount = 0;
+    let failedCount = 0;
+
+    for (let i = 0; i < ctx.rows.length; i++) {
+      const row = ctx.rows[i];
+      const rowNum = i + 2;
+      const status = cleanString_(getCol_(row, ctx.colMap, "Payment Status")).toUpperCase();
+      const phone = cleanString_(getCol_(row, ctx.colMap, "Phone"));
+
+      if (!phone) continue;
+
+      if (status === "UNPAID") {
+        const unpaidState = parseWaAttemptState_(getCol_(row, ctx.colMap, "WA Unpaid Status"));
+        if (unpaidState.done) continue;
+
+        if (delayMs > 0) {
+          const submittedMs =
+            parseIstTimestampMs_(getCol_(row, ctx.colMap, "Submitted At (IST)")) ||
+            parseIstTimestampMs_(getCol_(row, ctx.colMap, "Updated At (IST)"));
+          if (submittedMs !== null && nowMs - submittedMs < delayMs) {
+            continue;
+          }
+        }
+
+        const unpaidStatus = sendAndPersistWhatsApp_(ctx, config, rowNum, row, "unpaid", unpaidState.attempts);
+        if (unpaidStatus === "SENT") sentCount++;
+        else if (unpaidStatus && unpaidStatus.indexOf("FAILED") === 0) failedCount++;
+      } else if (status === "PAID") {
+        const paidState = parseWaAttemptState_(getCol_(row, ctx.colMap, "WA Paid Status"));
+        if (paidState.done) continue;
+
+        const paidStatus = sendAndPersistWhatsApp_(ctx, config, rowNum, row, "paid", paidState.attempts);
+        if (paidStatus === "SENT") sentCount++;
+        else if (paidStatus && paidStatus.indexOf("FAILED") === 0) failedCount++;
+      }
+    }
+
+    Logger.log("checkPaidAndSendWhatsApp finished: sent=%s, failed=%s", sentCount, failedCount);
+  } catch (err) {
+    Logger.log("checkPaidAndSendWhatsApp error: %s", err && err.stack ? err.stack : String(err));
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function tryImmediatePaidWhatsApp_(ctx, config, rowNumber, rowValues) {
+  try {
+    if (!config.waUsername || !config.waPassword) {
+      Logger.log("Immediate Paid WhatsApp skipped: WA_USERNAME or WA_PASSWORD not set.");
+      return "SKIPPED_NO_CREDS";
+    }
+    const phone = cleanString_(getCol_(rowValues, ctx.colMap, "Phone"));
+    if (!phone) return "SKIPPED_NO_PHONE";
+
+    const paidState = parseWaAttemptState_(getCol_(rowValues, ctx.colMap, "WA Paid Status"));
+    if (paidState.done) return "ALREADY_SENT";
+
+    return sendAndPersistWhatsApp_(ctx, config, rowNumber, rowValues, "paid", paidState.attempts);
+  } catch (err) {
+    Logger.log("Immediate Paid WhatsApp error (will retry via 5-min trigger): %s", String(err));
+    return "DEFERRED_TO_TRIGGER";
+  }
+}
+
+function sendAndPersistWhatsApp_(ctx, config, rowNumber, rowValues, mode, priorAttempts) {
+  const isPaid = mode === "paid";
+  const templateId = isPaid ? config.waTemplatePaid : config.waTemplateUnpaid;
+  const statusHeader = isPaid ? "WA Paid Status" : "WA Unpaid Status";
+  const sentAtHeader = isPaid ? "WA Paid Sent At (IST)" : "WA Unpaid Sent At (IST)";
+  const responseHeader = isPaid ? "WA Paid Response" : "WA Unpaid Response";
+
+  const phone = cleanString_(getCol_(rowValues, ctx.colMap, "Phone"));
+  const result = sendWhatsAppMessage_(config, phone, templateId, rowNumber);
+
+  if (result.skipped) {
+    return "SKIPPED";
+  }
+
+  const nowIst = formatIst_(new Date());
+  const responseText = sanitizeCell_("HTTP " + result.code + " | " + result.body);
+  let nextStatus;
+
+  if (result.success) {
+    nextStatus = "SENT";
+    writeRowCell_(ctx.sheet, ctx.colMap, rowNumber, statusHeader, nextStatus, false);
+    writeRowCell_(ctx.sheet, ctx.colMap, rowNumber, sentAtHeader, nowIst, false);
+    writeRowCell_(ctx.sheet, ctx.colMap, rowNumber, responseHeader, responseText, true);
+  } else {
+    const attempts = (priorAttempts || 0) + 1;
+    nextStatus =
+      attempts >= MAX_WA_SEND_ATTEMPTS
+        ? "FAILED (MAX)"
+        : "FAILED (" + attempts + "/" + MAX_WA_SEND_ATTEMPTS + ")";
+    writeRowCell_(ctx.sheet, ctx.colMap, rowNumber, statusHeader, nextStatus, false);
+    writeRowCell_(ctx.sheet, ctx.colMap, rowNumber, responseHeader, responseText, true);
+  }
+
+  writeRowCell_(ctx.sheet, ctx.colMap, rowNumber, "Updated At (IST)", nowIst, false);
+  SpreadsheetApp.flush();
+  return nextStatus;
+}
+
+function sendWhatsAppMessage_(config, phone, templateId, rowNum) {
+  if (!config.waUsername || !config.waPassword) {
+    return {
+      skipped: true,
+      success: false,
+      code: 0,
+      body: "Missing WA_USERNAME or WA_PASSWORD in Script Properties",
+    };
+  }
+
+  const normalizedPhone = formatWhatsAppPhone_(phone);
+  if (!normalizedPhone || normalizedPhone.length < 10) {
+    return {
+      skipped: false,
+      success: false,
+      code: 0,
+      body: "Invalid phone number: " + cleanString_(phone),
+    };
+  }
+
+  const payload = {
+    user: config.waUsername,
+    pass: config.waPassword,
+    whatsapptosend: [
+      {
+        from: config.waPhoneNumberId,
+        to: normalizedPhone,
+        templateid: templateId,
+        smsgid: "row" + rowNum + "_" + templateId + "_" + new Date().getTime(),
+        placeholders: [{}],
+        buttons: [{}],
+      },
+    ],
+  };
+
+  const options = {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify(payload),
+    muteHttpExceptions: true,
+  };
+
+  try {
+    const response = UrlFetchApp.fetch(config.waApiUrl, options);
+    const code = response.getResponseCode();
+    const body = response.getContentText();
+    return {
+      skipped: false,
+      success: code >= 200 && code < 300,
+      code: code,
+      body: body,
+    };
+  } catch (err) {
+    return {
+      skipped: false,
+      success: false,
+      code: 0,
+      body: "EXCEPTION: " + String(err),
+    };
+  }
+}
+
+function parseWaAttemptState_(rawFlag) {
+  const flag = cleanString_(rawFlag).toUpperCase();
+  if (!flag) return { done: false, attempts: 0 };
+  if (flag === "SENT" || flag === "FAILED (MAX)") return { done: true, attempts: MAX_WA_SEND_ATTEMPTS };
+  const match = flag.match(/FAILED\s*\((\d+)\s*\/\s*\d+\)/);
+  if (match) {
+    const count = Number(match[1]);
+    return {
+      done: count >= MAX_WA_SEND_ATTEMPTS,
+      attempts: isFinite(count) ? count : 1,
+    };
+  }
+  if (flag === "FAILED") return { done: false, attempts: 1 };
+  return { done: false, attempts: 0 };
+}
+
+function formatWhatsAppPhone_(phone) {
+  const digits = cleanString_(phone).replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.length === 10) return "91" + digits;
+  if (digits.length === 11 && digits.charAt(0) === "0") return "91" + digits.slice(1);
+  return digits;
+}
+
+function writeRowCell_(sheet, colMap, rowNumber, header, value, isText) {
+  const idx = colMap[header];
+  if (idx === undefined) return;
+  const cell = sheet.getRange(rowNumber, idx + 1);
+  if (isText) cell.setNumberFormat("@");
+  cell.setValue(value === undefined || value === null ? "" : value);
+}
+
+/* ========================================================================== *
+ * 4. SHEET INITIALIZATION, MATCHING & FORMATTING HELPERS
  * ========================================================================== */
 
 function getConfig_() {
@@ -621,6 +936,9 @@ function getConfig_() {
       .filter(Boolean);
   }
 
+  const delayRaw = cleanString_(props.getProperty("WA_UNPAID_DELAY_MINUTES"));
+  const delayNum = delayRaw !== "" ? Number(delayRaw) : DEFAULT_WA_UNPAID_DELAY_MINUTES;
+
   return {
     internalSecret: cleanString_(props.getProperty("INTERNAL_SHARED_SECRET")),
     sheetName: cleanString_(props.getProperty("SHEET_NAME")) || DEFAULT_SHEET_NAME,
@@ -634,6 +952,17 @@ function getConfig_() {
     allowedPageIds: allowedPageIds,
     allowUnmatchedPayments:
       cleanString_(props.getProperty("ALLOW_UNMATCHED_PAYMENTS")).toLowerCase() === "true",
+    waApiUrl: cleanString_(props.getProperty("WA_API_URL")) || DEFAULT_WA_API_URL,
+    waPhoneNumberId:
+      cleanString_(props.getProperty("WA_PHONE_NUMBER_ID")) || DEFAULT_WA_PHONE_NUMBER_ID,
+    waTemplatePaid:
+      cleanString_(props.getProperty("WA_TEMPLATE_PAID")) || DEFAULT_WA_TEMPLATE_PAID,
+    waTemplateUnpaid:
+      cleanString_(props.getProperty("WA_TEMPLATE_UNPAID")) || DEFAULT_WA_TEMPLATE_UNPAID,
+    waUsername: cleanString_(props.getProperty("WA_USERNAME")),
+    waPassword: cleanString_(props.getProperty("WA_PASSWORD")),
+    waUnpaidDelayMinutes:
+      isFinite(delayNum) && delayNum >= 0 ? delayNum : DEFAULT_WA_UNPAID_DELAY_MINUTES,
   };
 }
 
@@ -734,32 +1063,65 @@ function applySheetFormatting_(sheet, colMap) {
     sheet.getRange(1, 1, Math.max(sheet.getLastRow(), 1), totalCols).createFilter();
   }
 
+  const rules = [];
+  const dataRowCount = Math.max(sheet.getMaxRows() - 1, 1);
+
   const statusIdx = colMap["Payment Status"];
   if (statusIdx !== undefined) {
-    const statusColRange = sheet.getRange(2, statusIdx + 1, Math.max(sheet.getMaxRows() - 1, 1), 1);
-    const paidRule = SpreadsheetApp.newConditionalFormatRule()
-      .whenTextEqualTo("Paid")
-      .setBackground("#dcfce7")
-      .setFontColor("#166534")
-      .setBold(true)
-      .setRanges([statusColRange])
-      .build();
+    const statusColRange = sheet.getRange(2, statusIdx + 1, dataRowCount, 1);
+    rules.push(
+      SpreadsheetApp.newConditionalFormatRule()
+        .whenTextEqualTo("Paid")
+        .setBackground("#dcfce7")
+        .setFontColor("#166534")
+        .setBold(true)
+        .setRanges([statusColRange])
+        .build(),
+    );
+    rules.push(
+      SpreadsheetApp.newConditionalFormatRule()
+        .whenTextEqualTo("Unpaid")
+        .setBackground("#fee2e2")
+        .setFontColor("#991b1b")
+        .setBold(true)
+        .setRanges([statusColRange])
+        .build(),
+    );
+  }
 
-    const unpaidRule = SpreadsheetApp.newConditionalFormatRule()
-      .whenTextEqualTo("Unpaid")
-      .setBackground("#fee2e2")
-      .setFontColor("#991b1b")
-      .setBold(true)
-      .setRanges([statusColRange])
-      .build();
+  ["WA Unpaid Status", "WA Paid Status"].forEach(function (waHeader) {
+    const waIdx = colMap[waHeader];
+    if (waIdx !== undefined) {
+      const waRange = sheet.getRange(2, waIdx + 1, dataRowCount, 1);
+      rules.push(
+        SpreadsheetApp.newConditionalFormatRule()
+          .whenTextEqualTo("SENT")
+          .setBackground("#dcfce7")
+          .setFontColor("#166534")
+          .setBold(true)
+          .setRanges([waRange])
+          .build(),
+      );
+      rules.push(
+        SpreadsheetApp.newConditionalFormatRule()
+          .whenTextContains("FAILED")
+          .setBackground("#fee2e2")
+          .setFontColor("#991b1b")
+          .setBold(true)
+          .setRanges([waRange])
+          .build(),
+      );
+    }
+  });
 
-    sheet.setConditionalFormatRules([paidRule, unpaidRule]);
+  if (rules.length > 0) {
+    sheet.setConditionalFormatRules(rules);
   }
 
   TEXT_FORMAT_HEADERS.forEach(function (header) {
     const idx = colMap[header];
     if (idx !== undefined) {
-      sheet.getRange(2, idx + 1, Math.max(sheet.getMaxRows() - 1, 1), 1).setNumberFormat("@");
+      sheet.getRange(2, idx + 1, dataRowCount, 1).setNumberFormat("@");
     }
   });
 }
@@ -831,7 +1193,7 @@ function findBestMatchingRow_(ctx, criteria) {
 }
 
 /* ========================================================================== *
- * 4. UTILITY & SECURITY HELPERS
+ * 5. UTILITY & SECURITY HELPERS
  * ========================================================================== */
 
 function parseRequest_(e) {
@@ -855,6 +1217,35 @@ function parseRequest_(e) {
     data: data,
     queryToken: cleanString_(params.token),
   };
+}
+
+function fetchIpGeo_(ip) {
+  const cleanIp = cleanString_(ip);
+  if (!cleanIp) return {};
+  if (/^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1$|localhost$)/i.test(cleanIp)) {
+    return {};
+  }
+  try {
+    const res = UrlFetchApp.fetch(
+      "http://ip-api.com/json/" +
+        encodeURIComponent(cleanIp) +
+        "?fields=status,city,regionName,country,timezone,lat,lon",
+      { muteHttpExceptions: true },
+    );
+    if (res.getResponseCode() !== 200) return {};
+    const parsed = JSON.parse(res.getContentText());
+    if (!parsed || parsed.status !== "success") return {};
+    return {
+      city: cleanString_(parsed.city),
+      regionName: cleanString_(parsed.regionName),
+      country: cleanString_(parsed.country),
+      timezone: cleanString_(parsed.timezone),
+      lat: parsed.lat !== undefined && parsed.lat !== null ? String(parsed.lat) : "",
+      lon: parsed.lon !== undefined && parsed.lon !== null ? String(parsed.lon) : "",
+    };
+  } catch (err) {
+    return {};
+  }
 }
 
 function fetchRazorpayPayment_(paymentId, keyId, keySecret) {
@@ -945,6 +1336,34 @@ function formatIst_(input) {
   return Utilities.formatDate(date, TIMEZONE, "yyyy-MM-dd HH:mm:ss");
 }
 
+function parseIstTimestampMs_(value) {
+  if (value instanceof Date && !isNaN(value.getTime())) {
+    return value.getTime();
+  }
+  const str = cleanString_(value);
+  if (!str) return null;
+  const match = str.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if (match) {
+    const isoIst =
+      match[1] +
+      "-" +
+      match[2] +
+      "-" +
+      match[3] +
+      "T" +
+      match[4] +
+      ":" +
+      match[5] +
+      ":" +
+      (match[6] || "00") +
+      "+05:30";
+    const ms = Date.parse(isoIst);
+    return isNaN(ms) ? null : ms;
+  }
+  const parsed = Date.parse(str);
+  return isNaN(parsed) ? null : parsed;
+}
+
 function generateLeadId_() {
   const datePart = Utilities.formatDate(new Date(), TIMEZONE, "yyyyMMdd");
   const randPart = Utilities.getUuid().replace(/-/g, "").slice(0, 6).toUpperCase();
@@ -1015,15 +1434,12 @@ function jsonResponse_(payload) {
 }
 
 /* ========================================================================== *
- * 5. BUILT-IN SELF-TEST (Run from Apps Script Editor after setting Secret)
+ * 6. BUILT-IN SELF-TESTS (Run from Apps Script Editor)
  * ========================================================================== */
 
 /**
- * Simulates:
- * 1. Form submit -> creates 1 "Unpaid" row with UTMs/IP/FBCLID
- * 2. Form re-submit -> updates SAME row (still 1 row, "Unpaid")
- * 3. Razorpay payment confirmation (+91 format phone) -> updates SAME row to "Paid"
- * 4. Duplicate webhook retry -> ignored safely (no duplicate row)
+ * Simulates form submit, re-submit, Razorpay Paid confirmation, and retry
+ * without sending real WhatsApp messages to a fake number.
  */
 function testFullFlow() {
   const secret = PropertiesService.getScriptProperties().getProperty("INTERNAL_SHARED_SECRET");
@@ -1037,14 +1453,14 @@ function testFullFlow() {
     phone: "9876543210",
     utm_source: "meta",
     utm_medium: "paid_social",
-    utm_campaign: "meta_ads_dec12",
+    utm_campaign: "meta_ads_dec19",
     utm_term: "bangalore",
     utm_content: "video_v1",
     fbclid: "IwAR_test_fbclid_123",
     gclid: "",
     ip: "103.21.58.12",
     device_type: "Mobile",
-    page_url: "https://example.com/?utm_source=meta&utm_campaign=meta_ads_dec12",
+    page_url: "https://webinar.da360.ai/?utm_source=meta&utm_campaign=meta_ads_dec19",
     referrer: "https://l.instagram.com/",
     userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)",
     workshop: "Meta Ads Workshop - 19 Dec 2026",
@@ -1077,6 +1493,7 @@ function testFullFlow() {
       email: "test-priya@example.com",
       contact: "+919876543210",
       created_at: Math.floor(Date.now() / 1000),
+      _skip_whatsapp: true,
     },
     "",
   );
@@ -1096,8 +1513,26 @@ function testFullFlow() {
       email: "test-priya@example.com",
       contact: "+919876543210",
       created_at: Math.floor(Date.now() / 1000),
+      _skip_whatsapp: true,
     },
     "",
   );
   Logger.log("4. Webhook Retry: %s", retryRes.getContent());
+}
+
+/**
+ * Optional manual WhatsApp test: set TEST_WA_PHONE (10-digit Indian number) in
+ * Script Properties and run this function to test sending `dec_paid` / `dec_unpaid`.
+ */
+function testWhatsAppSend() {
+  const props = PropertiesService.getScriptProperties();
+  const testPhone = cleanString_(props.getProperty("TEST_WA_PHONE"));
+  if (!testPhone) {
+    throw new Error("Set TEST_WA_PHONE in Project Settings -> Script Properties first.");
+  }
+  const config = getConfig_();
+  const unpaidRes = sendWhatsAppMessage_(config, testPhone, config.waTemplateUnpaid, 999);
+  Logger.log("Unpaid template (%s) result: %s", config.waTemplateUnpaid, JSON.stringify(unpaidRes));
+  const paidRes = sendWhatsAppMessage_(config, testPhone, config.waTemplatePaid, 999);
+  Logger.log("Paid template (%s) result: %s", config.waTemplatePaid, JSON.stringify(paidRes));
 }
